@@ -44,16 +44,12 @@ $\eps\approx \exp_{10}(-\exp_{10}(\exp_{10}(5782.77)))$, in the sense that
 $\log_{10}\log_{10}\log_{10}(1/\eps)\approx5782.77$.
 
 We follow the same overall strategy, with new work at almost every
-quantitative step. The largest gain is the use of $72$ slots (positions at which
-the Fourier transform is evaluated) in
+quantitative step. The largest gain is the use of $72$ slots (positions at which the Fourier transform is evaluated) in
 place of $(24!)^{161}$: the exponent is roughly a fixed constant
 divided by the number of slots, so this alone gains many orders of
 magnitude, but leaves far less room for loss elsewhere. Other
 savings come from the local construction at each prime.
-Small primes are handled jointly rather than one by one;
-and errors are measured in the actual half-distributions of the
-laws being compared, not bounded term by term against a product
-model. Where sums over the primes of a block of
+Small primes are handled jointly rather than one by one. Where sums over the primes of a block of
 Weil-type error terms of size $O(p^{-1/2})$ would be too weak, we
 prove bounds of order $O(p^{-1})$ for the same error terms
 using \'etale cohomology over finite fields (Deligne's theorems
@@ -61,15 +57,10 @@ and Katz--Sarnak monodromy for families of curves), the
 representation theory of $\mathrm{GL}_2(\mathbf F_p)$, exact counts
 at $p\equiv3\pmod4$, and a modular evaluation of Ahlgren and Ono.
 Dependence in our distributions is controlled by the correlation
-inequalities of Peyre and Kassabov. The text gives the analytic proof.
-The numerical certificates use exact rational arithmetic and
-outward-rounded intervals.
+inequalities of Peyre and Kassabov.
 
-The Lean~4 companion (over 1.25 million lines including generated data)
-verifies the main result conditional on the cited theorems, two finite
-certificate checks and one energy inequality for intermediate primes.
-Both checks passed in exhaustive computations. The paper gives the argument for the
-inequality (\cref{subsec:intro:status}).
+
+The public github repository includes a conditional Lean~4 companion proof that is over 1.25 million lines, and formalizes the most critical parts of the proof. This lean certificate verifies the main result conditional on the cited theorems, two finite numerical certificate checks and one energy inequality for intermediate primes. The paper gives the argument for the inequality (\cref{subsec:intro:status}). 
 \end{abstract}
 \maketitle
 
@@ -98,10 +89,7 @@ computational checks.
 
 \section*{Acknowledgements}
 {\small
-I thank Andrew Lott for pointing out that the vertex order printed in an earlier version of
-\cref{cert:upper-root-caps} did not reproduce the first LL20 bound and for
-requesting a reproducible check of the nonstar coefficients. When we improved
-the bound, we inadvertently left the earlier order in the text.\par}
+I would like to thank Andrew Lott for pointing on that out that the vertex order printed in an earlier version of Certificate 27.9 did not reproduce correctly what was written in the text. This was due to stale text in a previous preliminary draft not getting correctly updated as new work was done to push bound the further. This has been updated and corrected.\par}
 
 \clearpage
 \setcounter{tocdepth}{2}
