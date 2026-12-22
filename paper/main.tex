@@ -65,12 +65,7 @@ inequalities of Peyre and Kassabov. The text gives the analytic proof.
 The numerical certificates use exact rational arithmetic and
 outward-rounded intervals.
 
-Lean~4 verifies a conditional form of the same cardinality bound.
-Besides the stated results from the literature, it assumes that two
-finite certificates pass their checks and that one energy inequality
-holds for the distributions used at intermediate primes. The certificates
-have been checked exhaustively by computation, and the paper gives the
-argument for the energy inequality (\cref{subsec:intro:status}).
+A Lean 4 companion of 1.25 million lines verifies a conditional form of the main result that assumes that two finite certificates pass their checks and that one energy inequality holds for the distributions used at intermediate primes. The certificates have been checked exhaustively by computation, and the paper gives the argument for the energy inequality (\cref{subsec:intro:status}).
 
 
 \end{abstract}
@@ -101,10 +96,8 @@ computational checks.
 
 \section*{Acknowledgements}
 {\small
-I thank the reviewer who pointed out that the vertex order printed in an
-earlier version of \cref{cert:upper-root-caps} did not reproduce the
-first LL20 bound and asked for a reproducible check of the nonstar
-coefficients.\par}
+I would like to thank Andrew Lott for pointing on that out that the vertex order printed in an earlier version of \cref{cert:upper-root-caps} did not reproduce the first LL20 bound and asked for a reproducible check of the nonstar
+coefficients. This was due to some text in a previous preliminary draft not getting correctly updated as new work was done to push bound the further. \par}
 
 \clearpage
 \setcounter{tocdepth}{2}
