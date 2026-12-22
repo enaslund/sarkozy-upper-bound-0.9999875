@@ -26525,7 +26525,7 @@
       "bytes": 8314
     },
     "paper/build_record.json": {
-      "sha256": "cabb70890defc4f34748ff5610b158e6cc36e2326da19f7f7e663c9d3fd52025",
+      "sha256": "fd5b12449ce1695048f1f5f51125c83fb54ebe18184bd40f4cc6a421af3145b0",
       "bytes": 7108
     },
     "paper/codex_values.tex": {
@@ -26565,8 +26565,8 @@
       "bytes": 5149913
     },
     "paper/hexagon-source.zip": {
-      "sha256": "6572ab2a66a8e6f735b8977a9751f9be7c3851c1db32364ef9171a1f47269c71",
-      "bytes": 1130162
+      "sha256": "de95b5084d8ecc843151a20673b1a1dbf5bd13a73607a811163d0181c56a71b2",
+      "bytes": 1130077
     },
     "paper/hexagon-standalone-basic-file.pdf": {
       "sha256": "c669316d221a664f0731da7708a4f97fa27559e9f94399e1646780008573aa6c",
@@ -26577,12 +26577,12 @@
       "bytes": 3162472
     },
     "paper/hexagon-standalone.pdf": {
-      "sha256": "4dc6cc2c42a8b42b39ae2859594f2e070408646f1ca684a344ac2a19d38368b9",
-      "bytes": 7593232
+      "sha256": "597bb34881104b01fcffb2c6862b35ea2a125c96364f217093a463c280c7efeb",
+      "bytes": 7595553
     },
     "paper/hexagon-standalone.tex": {
-      "sha256": "bed0acd812094eaf8024dd2f6185500dd1b40244772b18988d338104b1e852bd",
-      "bytes": 3198711
+      "sha256": "632268a64bdc9c71f8aafb0e318ac84ddda707cf18dd3d62ed27f48f960661d2",
+      "bytes": 3198583
     },
     "paper/improvement_values.tex": {
       "sha256": "b7aeba6c84241d4944a9caedd3c554d7e67a40dbcc14ee9bd159af39d03a0e5e",
@@ -26593,12 +26593,12 @@
       "bytes": 9167
     },
     "paper/main.pdf": {
-      "sha256": "5a2ee68d4d94badbc06cb6b022149167495135f44faf312132620668a66e45f8",
-      "bytes": 7611910
+      "sha256": "ba2dec6ab4cca613357a317814577bbe3f27bf84e1d4ab119fa417d232f2f64f",
+      "bytes": 7614336
     },
     "paper/main.tex": {
-      "sha256": "b996e6b24c18fafd7da2dfc26a53049782802c2e20e0bb62e6f5dbc65f8cb47c",
-      "bytes": 6667
+      "sha256": "ea04dfcb580ba996527d7f680e9022d8633ecfdcdbf5ec0e568baf038deedcf8",
+      "bytes": 6539
     },
     "paper/math_unicode.tex": {
       "sha256": "68dc22c1a57a923e741e365dd572c17750f5529aaa7e1514f29d2dfbd0a46bdf",
@@ -26609,7 +26609,7 @@
       "bytes": 6277
     },
     "paper/publication_manifest.json": {
-      "sha256": "c429c4ab4b56aa06710f7c46fc3ff6a5790c75c1c4ca752e27b98fba8e71d68b",
+      "sha256": "a529609019f564d80cf19a82cef69b3a99640db17cd717ba7a25961218553b78",
       "bytes": 11418
     },
     "paper/push_values.tex": {
