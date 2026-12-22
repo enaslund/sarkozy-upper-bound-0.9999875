@@ -1076,13 +1076,28 @@ itself is specified in \cref{sec:design} (\cref{def:record:parameters}), and
 statement of Part~V that verifies it.
 
 \subsection{Proof inputs and verification}\label{subsec:intro:status}
-The Lean theorem \path{cardinality_of_retained_middle} proves \cref{thm:main}
-assuming the stated literature results, a passing integer witness for each
-of LL20 and LL22, and the signed middle-prime energy bound of
-\cref{prop:joint-middle-mean,sec:four-routes-closing}. Both finite checks
-have been run exhaustively outside the proof kernel. The companion guide
-\path{lean/PALOMAR.md} gives the exact hypotheses, and \cref{cert:upper-root-caps}
-gives the vertex orders and the command \texttt{make root-caps} for this revision.
+The Lean theorem \path{cardinality_of_first_failure} derives the bound
+in \cref{thm:main} from the cited literature results, a passing
+integer witness for each of LL20 and LL22, and a joint energy estimate.
+At each possible first failure of the induction, the third hypothesis,
+\path{FirstFailureEnergy}, requires the joint comparison and mean bound
+of \cref{cor:joint-closing} with $k=6$ for the laws constructed in Lean.
+
+In the paper, \cref{prop:joint-middle-mean,prop:joint-upper-mean} treat
+the middle and finite-upper contributions together. In
+\eqref{eq:final-joint-closing}, the joint coefficient is
+\[
+ \mathcal H=\frac{63}{64}\mathcal E+\frac{1-m_1}{64}
+            -\Delta_{\rm mid}-\Delta_u+\mathcal R_u.
+\]
+The outward bounds in \cref{tab:four-routes-ledger} give
+$\mathcal H<0.735207460597109375$. Lean uses this upper endpoint and
+takes the joint energy estimate as a hypothesis.
+
+Both finite checks have been run exhaustively outside the proof kernel.
+The companion guide \path{lean/PALOMAR.md} gives the exact hypotheses,
+and \cref{cert:upper-root-caps} gives the vertex orders and the command
+\texttt{make root-caps} for this revision.
 
 The proof has three kinds of input, and the paper keeps them separate.
 

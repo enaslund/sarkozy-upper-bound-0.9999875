@@ -1,13 +1,13 @@
 {
   "status": "PASS",
   "pages": 612,
-  "pdf_sha256": "ba2dec6ab4cca613357a317814577bbe3f27bf84e1d4ab119fa417d232f2f64f",
+  "pdf_sha256": "7ca0d0ba4dcd4c1b77e253b5e5c7dcc7241b04f6e965ca3d3ed5df5f7c7f0fd0",
   "structured_text": {
     "command": "pdftotext -bbox-layout",
     "valid_xml": true,
     "pages": 612,
-    "words": 521547,
-    "bytes": 58422657
+    "words": 521655,
+    "bytes": 58434055
   },
   "inputs_unchanged": true,
   "pdf_version": "1.4",
@@ -34,11 +34,11 @@
     "paper/further_values.tex": "5dc73e6c39c64128b2a4dc1d099a9fdaa2f2d6f99d7e3126ddfdd46a8623aff8",
     "paper/improvement_values.tex": "b7aeba6c84241d4944a9caedd3c554d7e67a40dbcc14ee9bd159af39d03a0e5e",
     "paper/macros.tex": "946a487f6669c4b7452bd3b31c6d96765f936f0694d7e4cd5e5a9562e0c146ef",
-    "paper/main.tex": "ea04dfcb580ba996527d7f680e9022d8633ecfdcdbf5ec0e568baf038deedcf8",
+    "paper/main.tex": "c9064c2f0ece8a82fed114dd66654c246086dfebb5ee9b91a12c768746f0cf08",
     "paper/math_unicode.tex": "68dc22c1a57a923e741e365dd572c17750f5529aaa7e1514f29d2dfbd0a46bdf",
     "paper/push_values.tex": "ce9a998cafeeb37792ffa8008393c74285420c662e6fd381d740946a210adac1",
     "paper/references.bib": "451cd1e575c0806c28e5d085865efb92a5ddad888b56a27c81d98ab9adc85dff",
-    "paper/sections/01_introduction.tex": "3b09b276a0f37cabab90af3185cf0fc525b8ac45d3fae0000d682bfa371f56bd",
+    "paper/sections/01_introduction.tex": "8990f9830072d5b590e3d5ff12b288a1a25dc7d2d0db3d316b4eb44193e11385",
     "paper/sections/02_mechanism.tex": "c83dcd362fd5f6d80b843c4e691c838d5751a428f73271164686a76b6954d441",
     "paper/sections/03_design_walk.tex": "31c6e876d7bd1f8cabf73f81ad4f9cb0cec3fa22ddcb96a61626428a990c5f68",
     "paper/sections/04_notation.tex": "29a67bfa15e266135444013b5e9c2d050a2b73b00cbab5b3c0d23a5b93ef989e",

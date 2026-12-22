@@ -5,7 +5,7 @@ that exact filename. Its matching **[hexagon-standalone.pdf](hexagon-standalone.
 is provided for inspection. No copying or renaming is required.
 
 The default export includes the complete 612-page paper, bibliography and vector
-diagram, with the same clickable contents, 292 bookmarks and 8,435 links as
+diagram, with the same clickable contents, 292 bookmarks and 8,437 links as
 [main.pdf](main.pdf). It retains the Unicode delimiter mappings, PDF 1.4
 compatibility settings, longtable repair and PDF bookmark text corrections.
 It needs standard TeX packages but no other manuscript files or shell escape.

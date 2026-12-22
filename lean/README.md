@@ -1,15 +1,18 @@
 # Lean companion for the published exponent
 
-The theorem [`cardinality_of_retained_middle`](Supplement/PublishedRetainedMiddle.lean)
+The theorem [`cardinality_of_first_failure`](Supplement/PublishedResult.lean) cited in §1.7
 proves the paper’s bound $|A|\le C N^{1-1814179/141970826000}$ for every
 square-difference-free $A\subseteq [1,N]$ under three explicit hypotheses.
 
 1. [`Literature`](Supplement/PublishedAssumptions.lean) supplies the curve and sheaf results, the Ahlgren–Ono estimate and the explicit progression estimate modulo four.
 2. [`HistoricalCertificates`](Supplement/PublishedAssumptions.lean) supplies accepted witnesses for LL20 and LL22. The kernel proves what an accepted witness implies. The complete partition calculations run externally.
-3. [`RetainedMiddleComparison`](Supplement/PublishedRetainedMiddle.lean) bounds the signed middle-prime comparison after the upper terms and the explicit mean credits have been accounted for. See the [joint mean argument](../paper/sections/24a_joint_mean.tex) and [final closing](../paper/sections/32_four_routes_closing.tex).
+3. [`FirstFailureEnergy`](Supplement/PublishedResult.lean) bounds the comparison loss and the two mean energies jointly at each possible first failure of the induction. It uses the [Table 13 coefficient](Supplement/SelectedClosingTable13.lean) $H=0.735207460597109375$. See the [joint mean argument](../paper/sections/24a_joint_mean.tex) and [final closing](../paper/sections/32_four_routes_closing.tex).
 
-The [first-failure formulation](Supplement/PublishedResult.lean) states the
-combined energy condition before this reduction. Lean constructs the eight
+The alternative theorem [`cardinality_of_retained_middle`](Supplement/PublishedRetainedMiddle.lean)
+requires a separate estimate for the middle contribution with allowance
+$44.579453384831$. The paper uses the joint estimate throughout the final closing.
+
+Lean constructs the eight
 corrected LR/RL laws, proves both signed prices for every selected prime,
 and checks all 35 parts of the prime histogram. The [reviewer’s guide](PALOMAR.md)
 details these results and the outstanding obligations.

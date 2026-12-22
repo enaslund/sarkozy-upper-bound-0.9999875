@@ -16,7 +16,7 @@ uses the cyclic construction with 72 slots and 863,660 intervals.
 | Corrections to Certificate 27.9 | [Vertex orders, partitions and first LL20 row](certificates/root_caps/README.md) |
 | Joint mean estimate and numerical conclusion | [Signed allocation](paper/sections/24a_joint_mean.tex) · [Final closing](paper/sections/32_four_routes_closing.tex) · [Table 13](paper/four_routes_ledger.tex) |
 | Reproduction from the included data | [Verification guide](research/README.md) |
-| Lean theorem and its assumptions | [Cardinality theorem](lean/Supplement/PublishedRetainedMiddle.lean) · [Lean guide](lean/README.md) · [Detailed hypotheses](lean/PALOMAR.md) |
+| Lean theorem and its assumptions | [Cardinality theorem](lean/Supplement/PublishedResult.lean) · [Lean guide](lean/README.md) · [Detailed hypotheses](lean/PALOMAR.md) |
 | Typesetting and single-file submission | [Standalone TeX](paper/hexagon-standalone.tex) · [Source ZIP](paper/hexagon-source.zip) · [Build instructions](paper/PUBLICATION.md) |
 
 ### What changed since the November 12 companion
@@ -35,10 +35,11 @@ The exponent is unchanged.
 
 **The Lean proof is conditional.** It derives the exact exponent above
 from the [literature inputs and two certificate acceptances](lean/Supplement/PublishedAssumptions.lean)
-and a [signed energy estimate for the middle primes](lean/Supplement/PublishedRetainedMiddle.lean).
+and a [joint estimate for the comparison and mean energies at a possible first failure](lean/Supplement/PublishedResult.lean).
 The certificate checks run externally. Their full replay in the Lean kernel
 and the formalization of the remaining energy estimate are outstanding.
-The manuscript gives the analytic argument. See the [trust map](lean/TRUST_MAP.md)
+Section 1.7 relates this hypothesis to the paper’s joint estimate in §33.
+See the [trust map](lean/TRUST_MAP.md)
 for the separate, earlier reductions.
 
 ## Reproduce the results

@@ -1,8 +1,8 @@
 # What the Lean companion proves and assumes
 
-For the exact published exponent, see the current list of hypotheses and the proof on the selected prime partition. The earlier target and route-specific audits below have their own hypotheses. [Published theorem](Supplement/PublishedRetainedMiddle.lean) · [First-failure formulation](Supplement/PublishedResult.lean) · [Current assumptions](PALOMAR.md)
+For the exact published exponent, see the current list of hypotheses and the proof on the selected prime partition. The earlier target and route-specific audits below have their own hypotheses. [Theorem cited in §1.7](Supplement/PublishedResult.lean) · [Alternative middle estimate](Supplement/PublishedRetainedMiddle.lean) · [Current assumptions](PALOMAR.md)
 
-The published cardinality theorem now derives the four-cycle estimate directly for all odd primes. The finite-field inputs imply all selected middle-prime operator estimates, including the final coherent layer. Lean also derives the ordinary and reserved upper row estimates. The two historical witness streams and the signed middle comparison remain explicit hypotheses. The three literature inputs are the curve interface, Ahlgren–Ono and the BMOR progression estimate. [Elementary four-cycle theorem](Supplement/FourCycleElementary.lean) · [Selected middle operators](Supplement/SelectedMiddleAnalyticRemainders.lean)
+The published cardinality theorem now derives the four-cycle estimate directly for all odd primes. The finite-field inputs imply all selected middle-prime operator estimates, including the final coherent layer. Lean also derives the ordinary and reserved upper row estimates. The two historical witness streams and the joint comparison and mean estimate at a possible first failure remain explicit hypotheses. The three literature inputs are the curve interface, Ahlgren–Ono and the BMOR progression estimate. [Elementary four-cycle theorem](Supplement/FourCycleElementary.lean) · [Selected middle operators](Supplement/SelectedMiddleAnalyticRemainders.lean)
 
 
 ## Earlier conditional theorem for the saving `1/100000`
