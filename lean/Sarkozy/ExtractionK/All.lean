@@ -38,5 +38,6 @@ public import Sarkozy.ExtractionK.SoftCollision
 public import Sarkozy.ExtractionK.SoftCollision2
 public import Sarkozy.ExtractionK.SoftCollision3
 public import Sarkozy.ExtractionK.SoftCollisionGeneral
+public import Sarkozy.ExtractionK.TwoSided
 public import Sarkozy.ExtractionK.Sanity
 public import Sarkozy.ExtractionK.SanityLeaf

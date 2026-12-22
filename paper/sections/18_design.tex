@@ -209,10 +209,10 @@ the upper range, whose ledger was built for $\mathcal E_{12}$
 (\cref{sec:frontier:upper-oneway}), the dense comparison of the two EL records (field type ${\rm E}$ in one
 chamber coordinate and ${\rm L}$ in the other; \cref{def:dense-comparison},
 and \cref{subsec:push:layer72spectral} for the codes), and the tail law with its one-way repairs
-(\cref{lem:tail-prices}). Others accept $\mathcal E_6$ but not all of
-$\mathcal E_{12}$: the mirror merge repairs and accepting two-layer
-constants (\cref{lem:merge-repair,lem:record:accepting-c2}),
-the signed fold records of the middle (\cref{def:record:mixture}), the positive mixture of the six LE records (the field types
+(\cref{lem:tail-prices}). The two accepting two-layer constants and the
+$G_{00},G_{11}$ merge repairs also accept all twelve queries
+(\cref{lem:merge-repair,lem:record:accepting-c2}). The six-query
+construction further uses the signed fold records of the middle (\cref{def:record:mixture}), the positive mixture of the six LE records (the field types
 ${\rm L}$ and ${\rm E}$ exchanged; \cref{prop:le-mixture}), and the upper records $G_{01}L$, $G_{10}L$ with their
 reserved one-layer companions, which accept $\mathcal E_6$ and are retained
 (\cref{lem:six-query-retention}). So $\mathcal E_{12}$ is only an acceptance set
@@ -243,8 +243,9 @@ The comparison data of Part~V, at the parameters of
  $r_e$ is the square of a uniform residue conditioned so that the residue
  itself has $p$-adic valuation less than $64$. The independent depths $J_p$ have tails
  $\Pr(J_p\ge j)=\delta_{p,j}$ of \cref{lem:imp:padic-envelope}; the interval
- coordinate $b_e$ is always revealed (conditioned on, not averaged over;
- \cref{def:hyb:coupled,prop:imp:padic-price}).
+ coordinate $b_e$ is always revealed by the index projection. The
+ resulting energy averages over each uniformly chosen $b_e$ and keeps
+ prescribed wrap intervals fixed (\cref{def:hyb:coupled,lem:envelope-energy}).
 \item \emph{Reference} $\mu=\bigotimes_{\Blk}\mu_{\Blk}$ (\cref{def:cp1}): at a
  prefix atom the square-clique law (\cref{def:clique-law}); on a middle block
  the twelve-label five-type completion of \cref{lem:front12:reference}, a law
@@ -312,8 +313,10 @@ after the block products, so its total variation is at most $1+\tlaw$ whatever
 the number of primes; $F_2$ is the reflected transpose of $F_1$, and the case
 $\tlaw=0$ is the mirror pairing of \cref{lem:mirror}. It replaces the two
 two-layer matching records by the exact-marginal law $K_1$
-(\cref{lem:record:exact-marginal-e}), repairs every two-layer merge record
-by its actual-marginal mirror law (\cref{lem:merge-repair}), replaces
+(\cref{lem:record:exact-marginal-e}). Of the six two-layer merges, four
+use the mirror repair and two use the first-coordinate edge repair with
+conditional filling of the other labels. Both repairs preserve the actual
+marginals (\cref{def:merge-records,lem:merge-repair}). The construction replaces
 the two-layer constants by the accepting edge law
 (\cref{lem:record:accepting-c2}), and, relative to the first-stage law
 $\lambda$, deletes the folded merge and constant
@@ -489,7 +492,7 @@ upper and tail comparison laws: one-way repairs, the dense EL comparison, the
 & \cref{prop:record:upper}, \cref{prop:dense-comparison},
  \cref{prop:le-mixture}, \cref{lem:tail-prices}\\
 deleted records (middle, upper, tail)
-& records of the reference
+& reference records and the middle first-stage polarization correction $G$
 & none; charged by mass (\cref{rem:cp:charging})
 & \cref{lem:middle-comparison-prices}, \cref{prop:record:upper},
  \cref{lem:tail-prices}\\
@@ -561,15 +564,14 @@ tail atoms are infinitely many and their prices are summable
 only at the finitely many middle atoms. The robustness clause (CP8)(b) follows
 from \cref{lem:record:rec}(i) (\cref{rem:cp:robust-final}):
 under the inflation of \cref{def:robust} (multiplying structured
-energy bounds by $1+z$ and adding remainders at most $zY$), every
-certified inequality (gate) whose left side changes is strict,
-except two: the orbit saving of
-\cref{lem:orbit-coupon}, which is a nonnegativity condition on a
-coefficient that only grows under inflation, and the hypothesis
-$\chi<1$ selecting the branch of the restoration function
-\eqref{eq:density:restoration}, which inflation preserves. The
-remaining non-strict gates concern fixed numbers of the
-construction. Only the
+energy bounds by $1+z$ and adding remainders at most $zY$), strict
+gates persist for all sufficiently small $z$. The orbit-coupon
+coefficient in \cref{lem:orbit-coupon} can only grow. In a credited
+class the cost can only grow and the subtracted gain can only
+decrease. The clipped restoration margin $\max(0,1-(C-1)h)$
+decreases as $C$ increases, preserving its upper bound $C/2$.
+The other non-strict gates concern fixed construction parameters.
+Only the
 finitely many middle blocks carry signed comparison laws
 (\cref{def:construction}(d)), so the variation factor of \cref{def:cp4} is
 finite and independent of the scale.

@@ -593,13 +593,14 @@ $\sqrt p\ne0$, which gives both claims.
 
 \subsection{The square shift and the Paley matrix}\label{subsec:notation:square-shift}
 
-The square shift adds a uniformly chosen nonzero square. At the primes $p\equiv3\pmod4$ dividing
-the small modulus $\Mzero$ it is the one-coordinate kernel of the external index
-(\cref{def:hyb:coupled}), so its centred norm is the inclusion probability of
-that coordinate; its tensor products over a set of primes give the
-strict-square pair law, which the
-cancellation along an accepted query expands in characters; and the Paley
-matrix is the signed part of both.
+The square shift adds a uniformly chosen nonzero square. Its centred norm
+at $p\equiv3\pmod4$ gives the inclusion probability in the single-level
+strict-square comparison used in \cref{cor:imp:padic-majorant}. The selected
+external index uses a conditioned root modulo a prime power and the
+conductor-depth tails of \cref{lem:imp:padic-envelope}. A tensor product of
+field square shifts gives the strict-square pair law used in the
+character expansion for an accepted query. In each field factor the Paley
+matrix supplies the character term.
 
 \begin{lemma}[The square shift and the Paley matrix]\label{lem:square-shift}
 Let $p$ be an odd prime, $q=1/p$ and $r=p^{-1/2}$. Let $T_p$ be the
@@ -741,8 +742,8 @@ Multiply over $p\mid q(\xi)$.
 
 The optimality in (b) concerns this specified class of transitions, the
 doubly stochastic kernels supported on square shifts; it places no
-restriction on a different construction of the indices. The index law uses
-(b), the Paley channels of the local laws use (c) (\cref{lem:paley-triple}),
+restriction on a different construction of the indices. The single-level
+comparison product uses (b), the Paley channels of the local laws use (c) (\cref{lem:paley-triple}),
 the pinned pair bounds (bounds with prescribed labels fixed) use
 the second statement of (a) (\cref{lem:mid:pinpair}), and the
 cancellation uses (d).

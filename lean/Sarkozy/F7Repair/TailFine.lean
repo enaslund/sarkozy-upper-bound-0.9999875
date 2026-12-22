@@ -105,16 +105,24 @@ theorem feasible_congr {F : Type*} [Field F] [Fintype F] [DecidableEq F] (G : Or
   · rw [← hxx _ h1, ← hxx _ h2]
     exact h.2 e he h1 h2
 
-/-- Cross neighbours: a vertex of layer `0` of `G^new` has at most `|Q|` neighbours in layer `1`. -/
-theorem nbrCount_cross_le (f₀ f₁ : FType) (Q : Finset ((f₀.Obj × f₁.Obj) × (f₀.Obj × f₁.Obj)))
-    (S : Finset (f₀.Obj × f₁.Obj × Fin 2)) (v : f₀.Obj × f₁.Obj × Fin 2) (hv : v.2.2 = 0) :
-    nbrCount (newGraph f₀ f₁ Q) (layerSet 1 ∪ S) v ≤ nbrCount (newGraph f₀ f₁ Q) S v + Q.card := by
+omit [Fintype W] in
+/-- Neighbours in a union are counted at most once from each set. -/
+theorem nbrCount_union_le (G : OrientedGraph W) (A B : Finset W) (v : W) :
+    nbrCount G (A ∪ B) v ≤ nbrCount G A v + nbrCount G B v := by
   classical
   unfold nbrCount
   rw [filter_union]
-  refine (card_union_le _ _).trans ?_
-  rw [add_comm]
-  refine Nat.add_le_add_left ?_ _
+  exact card_union_le _ _
+
+/-- Each neighbour in layer one of a layer-zero vertex comes from a query
+with that vertex as its projected source. -/
+theorem newGraph_cross_degree_le_source (f₀ f₁ : FType)
+    (Q : Finset ((f₀.Obj × f₁.Obj) × (f₀.Obj × f₁.Obj)))
+    (v : f₀.Obj × f₁.Obj × Fin 2) (hv : v.2.2 = 0) :
+    nbrCount (newGraph f₀ f₁ Q) (layerSet 1) v ≤
+      (Q.filter fun e => e.1 = (v.1, v.2.1)).card := by
+  classical
+  unfold nbrCount
   refine (card_le_card ?_).trans (card_image_le (f := fun q' => (q'.2.1, q'.2.2, (1 : Fin 2))))
   intro u hu
   rw [mem_filter] at hu
@@ -135,10 +143,16 @@ theorem nbrCount_cross_le (f₀ f₁ : FType) (Q : Finset ((f₀.Obj × f₁.Obj
     · simp only at hl
       rw [hu1', hv] at hl
       exact absurd hl (by decide)
-    · refine ⟨q', hq'Q, ?_⟩
-      have := congrArg Prod.snd hq'
-      simp only [crossEdge] at this
-      exact this
+    · refine ⟨q', mem_filter.mpr ⟨hq'Q, ?_⟩, congrArg Prod.snd hq'⟩
+      exact congrArg (fun e => (e.1.1, e.1.2.1)) hq'
+
+/-- Adding the opposite layer adds at most the number of projected queries. -/
+theorem nbrCount_cross_le (f₀ f₁ : FType) (Q : Finset ((f₀.Obj × f₁.Obj) × (f₀.Obj × f₁.Obj)))
+    (S : Finset (f₀.Obj × f₁.Obj × Fin 2)) (v : f₀.Obj × f₁.Obj × Fin 2) (hv : v.2.2 = 0) :
+    nbrCount (newGraph f₀ f₁ Q) (layerSet 1 ∪ S) v ≤ nbrCount (newGraph f₀ f₁ Q) S v + Q.card := by
+  rw [add_comm]
+  exact (nbrCount_union_le _ _ _ _).trans (Nat.add_le_add_right
+    ((newGraph_cross_degree_le_source f₀ f₁ Q v hv).trans (card_filter_le _ _)) _)
 
 theorem card_recQ_le (t : PType × PType) (φ : t.1.Pat × t.2.Pat) : (recQ t φ).card ≤ 6 := by
   unfold recQ queryPairs
@@ -159,24 +173,25 @@ theorem card_layerSet_le (f₀ f₁ : FType) (k : Fin 2) :
   rw [Fintype.card_prod]
   exact (Nat.mul_le_mul (PartVLaws.card_obj_le f₀) (PartVLaws.card_obj_le f₁)).trans (by norm_num)
 
-/-- **The `L^∞` bound of the tail new law**: `π^new(x, y) ≤ (2¹⁴⁴)² π^new_X(x) π^new_Y(y)`. -/
-theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t.1.Pat × t.2.Pat)
-    (x y : t.1.field.Obj × t.2.field.Obj → ZMod q) :
-    (pairLaw (crudeLam hW h4 t φ) lay0 lay1).weight (x, y) ≤
-      ((2 : ℝ) ^ 144) ^ 2 * mX (pairLaw (crudeLam hW h4 t φ) lay0 lay1) x *
-        mY (pairLaw (crudeLam hW h4 t φ) lay0 lay1) y := by
+/-- A two-layer graph with at most six opposite-layer neighbours per source
+has joint-density ratio at most `(2^144)^2` at every tail prime. -/
+theorem pair_density_of_cross_degree (hWeil : WeilBound (ZMod q))
+    (hq : (2 : ℝ) ^ 512 ≤ Fintype.card (ZMod q)) {f₀ f₁ : FType}
+    (N : OrientedGraph (f₀.Obj × f₁.Obj × Fin 2)) (hN : (injLabellings (ZMod q) N).Nonempty)
+    (degree : ∀ v, v.2.2 = 0 → nbrCount N (layerSet 1) v ≤ 6)
+    (x y : f₀.Obj × f₁.Obj → ZMod q) :
+    (pairLaw (graphLaw N hN) lay0 lay1).weight (x, y) ≤
+      ((2 : ℝ) ^ 144) ^ 2 * mX (pairLaw (graphLaw N hN) lay0 lay1) x *
+        mY (pairLaw (graphLaw N hN) lay0 lay1) y := by
   classical
-  set N := newGraph t.1.field t.2.field (recQ t φ)
-  have hWeil := weilBound_of_target hW q (ne_two_of_P4 q h4)
-  have hq := card_zmod_large h4
-  have hcard := card_two_le t.1.field t.2.field
+  have hcard := card_two_le f₀ f₁
   set Q : ℝ := ((Fintype.card (ZMod q) : ℕ) : ℝ)
-  set n := Fintype.card (t.1.field.Obj × t.2.field.Obj × Fin 2)
-  set A₀ : Finset (t.1.field.Obj × t.2.field.Obj × Fin 2) := layerSet 0
-  set A₁ : Finset (t.1.field.Obj × t.2.field.Obj × Fin 2) := layerSet 1
+  set n := Fintype.card (f₀.Obj × f₁.Obj × Fin 2)
+  set A₀ : Finset (f₀.Obj × f₁.Obj × Fin 2) := layerSet 0
+  set A₁ : Finset (f₀.Obj × f₁.Obj × Fin 2) := layerSet 1
   set l₀ := A₀.toList
   set l₁ := A₁.toList
-  have hlay : ∀ w : t.1.field.Obj × t.2.field.Obj × Fin 2, w.2.2 = 0 ∨ w.2.2 = 1 := by
+  have hlay : ∀ w : f₀.Obj × f₁.Obj × Fin 2, w.2.2 = 0 ∨ w.2.2 = 1 := by
     intro w
     rcases w with ⟨a, b, k⟩
     fin_cases k <;> simp
@@ -197,12 +212,13 @@ theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t
   have hI := card_inj_le_upper hWeil N l₀ l₁ hnd hcov
   rw [show l₀.toFinset = A₀ from toList_toFinset _] at hI
   -- the two products
-  have hD : ∀ S : Finset (t.1.field.Obj × t.2.field.Obj × Fin 2), ∀ v ∈ l₀,
+  have hD : ∀ S : Finset (f₀.Obj × f₁.Obj × Fin 2), ∀ v ∈ l₀,
       nbrCount N (A₁ ∪ S) v ≤ nbrCount N (∅ ∪ S) v + 6 := by
     intro S v hv
     rw [empty_union]
     have hv0 : v.2.2 = 0 := (mem0 v).mp (mem_toList.mp hv)
-    exact (nbrCount_cross_le _ _ _ S v hv0).trans (Nat.add_le_add_left (card_recQ_le t φ) _)
+    rw [Nat.add_comm]
+    exact (nbrCount_union_le N A₁ S v).trans (Nat.add_le_add_right (degree v hv0) _)
   obtain ⟨hU₀, hL₁pos⟩ := prod_fine N hq le_rfl hcard 6 l₀ ∅ A₁ (empty_subset _) hD
   obtain ⟨hU₁, hL₀pos⟩ := prod_fine N hq le_rfl hcard 0 l₁ A₀ A₀ subset_rfl
     (fun _ _ _ => le_rfl)
@@ -233,7 +249,7 @@ theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t
       _ = ((2 : ℝ) ^ 144) ^ 2 * L₀ * L₁ := by ring
   -- the pair weight and the marginals
   have hIpos : (0 : ℝ) < (injLabellings (ZMod q) N).card := by
-    exact_mod_cast card_pos.mpr (recN hW h4 t φ)
+    exact_mod_cast card_pos.mpr hN
   rw [pairLaw_weight_glue]
   change (if glue x y ∈ injLabellings (ZMod q) N then
     1 / ((injLabellings (ZMod q) N).card : ℝ) else 0) ≤ _
@@ -241,7 +257,7 @@ theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t
   swap
   · exact mul_nonneg (mul_nonneg (by positivity) (mX_nonneg _ _)) (mY_nonneg _ _)
   have hfe := (mem_injLabellings_iff_feasible N _).mp hg
-  have hres : ∀ B : Finset (t.1.field.Obj × t.2.field.Obj × Fin 2), Feasible (ZMod q) N B (glue x y) :=
+  have hres : ∀ B : Finset (f₀.Obj × f₁.Obj × Fin 2), Feasible (ZMod q) N B (glue x y) :=
     fun B => ⟨fun a _ b _ hab => hfe.1 a (mem_univ _) b (mem_univ _) hab,
       fun e he _ _ => hfe.2 e he (mem_univ _) (mem_univ _)⟩
   have hx : Feasible (ZMod q) N A₀ (liftL x) := feasible_congr N A₀ (fun a ha => by
@@ -269,13 +285,13 @@ theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t
   have hcX := (extCount_bounds hWeil N le_rfl l₁ A₀ _ (nodup_toList _) hcov0 hdisj0 hx).1
   have hcY := (extCount_bounds hWeil N le_rfl l₀ A₁ _ (nodup_toList _) hcov1 hdisj1 hy).1
   rw [mX_pairLaw, mY_pairLaw]
-  have e0 := graphLaw_layer_weight N (recN hW h4 t φ) 0 x
-  have e1 := graphLaw_layer_weight N (recN hW h4 t φ) 1 y
-  change ((graphLaw N (recN hW h4 t φ)).map (fun y => layerOf y 0)).weight x = _ at e0
-  change ((graphLaw N (recN hW h4 t φ)).map (fun y => layerOf y 1)).weight y = _ at e1
-  rw [show (crudeLam hW h4 t φ).map lay0 = (graphLaw N (recN hW h4 t φ)).map
-    (fun y => layerOf y 0) from rfl, show (crudeLam hW h4 t φ).map lay1 =
-    (graphLaw N (recN hW h4 t φ)).map (fun y => layerOf y 1) from rfl, e0, e1]
+  have e0 := graphLaw_layer_weight N hN 0 x
+  have e1 := graphLaw_layer_weight N hN 1 y
+  change ((graphLaw N hN).map (fun y => layerOf y 0)).weight x = _ at e0
+  change ((graphLaw N hN).map (fun y => layerOf y 1)).weight y = _ at e1
+  rw [show (graphLaw N hN).map lay0 = (graphLaw N hN).map
+    (fun y => layerOf y 0) from rfl, show (graphLaw N hN).map lay1 =
+    (graphLaw N hN).map (fun y => layerOf y 1) from rfl, e0, e1]
   set I : ℝ := ((injLabellings (ZMod q) N).card : ℝ)
   have hX : L₀ / I ≤ (extCount N (layerSet 0) (liftL x) : ℝ) / I :=
     div_le_div_of_nonneg_right hcX hIpos.le
@@ -291,5 +307,18 @@ theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t
         have h1 : 0 ≤ (extCount N (layerSet 0) (liftL x) : ℝ) / I :=
           div_nonneg (Nat.cast_nonneg _) hIpos.le
         gcongr
+
+/-- **The `L^∞` bound of the tail new law**: `π^new(x, y) ≤ (2¹⁴⁴)² π^new_X(x) π^new_Y(y)`. -/
+theorem tail_sup (hW : Target.Weil) (h4 : P4 ≤ q) (t : PType × PType) (φ : t.1.Pat × t.2.Pat)
+    (x y : t.1.field.Obj × t.2.field.Obj → ZMod q) :
+    (pairLaw (crudeLam hW h4 t φ) lay0 lay1).weight (x, y) ≤
+      ((2 : ℝ) ^ 144) ^ 2 * mX (pairLaw (crudeLam hW h4 t φ) lay0 lay1) x *
+        mY (pairLaw (crudeLam hW h4 t φ) lay0 lay1) y := by
+  apply pair_density_of_cross_degree (f₀ := t.1.field) (f₁ := t.2.field)
+    (weilBound_of_target hW q (ne_two_of_P4 q h4)) (card_zmod_large h4)
+    (newGraph _ _ (recQ t φ)) (recN hW h4 t φ) _ x y
+  intro v hv
+  exact (newGraph_cross_degree_le_source _ _ (recQ t φ) v hv).trans
+    ((card_filter_le _ _).trans (card_recQ_le t φ))
 
 end Sarkozy.F7Repair

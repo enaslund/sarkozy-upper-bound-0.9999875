@@ -1021,10 +1021,9 @@ Assume (CP0)--(CP4) and (CP8) of \cref{thm:comparison}.
 The $o(1)$ consists of energy errors and large-product remainders.
 \end{lemma}
 
-In (ii) the bounds of (CP5) hold robustly and uniformly in the class
-((CP8)(b)); this is where the bounded arity $n_{\max}$ enters, since the
-bounds of the classes then come from finitely many types of operator
-reductions. No argument uses a particular arity. In Part~V every selection of
+In (ii) hypothesis (CP8)(b) supplies uniform robustness over the
+classes. In Part~V the operator reductions come from finitely many types
+and every selection of
 the variance, background and late-pool credits and of the envelope classes
 has at most six atoms, and so has every selection of the mean savings of
 (CP7) (\cref{prop:background-variance,lem:pool-coupons}).
@@ -1296,18 +1295,23 @@ of (CP6), this is $V_s\le(Be^TR_I^k+o(1))Y=(2^kJ+o(1))Y$ with
 $J=Be^T(R_I/2)^k$, as in \cref{thm:comparison}.
 
 \begin{proof}
-Fix $\Jc$ and the intervals. The revealed depths determine $s_e$
-modulo $D_{\Jc_e}=\prod_p p^{J_{e,p}}$, a divisor of $\Mzero$. By
-\cref{lem:twointerval} and the disjointness of the endpoints, as in
-\cref{cor:index-support-frame}(ii), $X^\Jc$ carries
-$g^{I_{b_e},D_{\Jc_e},s_e\bmod D_{\Jc_e}}$ at $u_e$ ($e\in\mathcal S$); these support
-projections come before any fold, as (O3) requires. By
-\eqref{eq:cc:bilinear}, $\ip{X^\Jc}{C_\iota(\bigotimes_\Blk M_\Blk)X^\Jc}$ is the
-energy of $\bigotimes_\Blk M_\Blk$ with the input of $u$ at $u$ and at $\iota u$
-($u\in V_+$): each $e\in\mathcal S$ has the two changed slots $u_e$, $\iota u_e$,
-each of coarse price $(\Kint\sq(D_{\Jc_e}))^{a/d}\kappa_e^{\theta/d}$
-(\cref{def:record:structured-energy}, with the square step of
-\cref{lem:record:fibre-scale}).
+Fix the depth vector $\Jc$. For each $e\in\mathcal S$ this fixes the
+modulus $D_{\Jc_e}=\prod_p p^{J_{e,p}}$, a divisor of $\Mzero$.
+Pointwise in the index $\omega$, \cref{lem:twointerval} and the
+disjointness of the endpoints give $g^{I_{b_e},D_{\Jc_e},s_e\bmod D_{\Jc_e}}$
+at $u_e$ in $X^\Jc$, as in \cref{cor:index-support-frame}(ii).
+These projections precede every fold, as (O3) requires. By
+\eqref{eq:cc:bilinear} each query contributes this input at both
+$u_e$ and $\iota u_e$ in the quadratic form.
+
+At these fixed depths take the $\E_\omega$ in the definition of $V$.
+The two reflected slots share their index. In each slot the reduced
+residue is uniform given its interval. Averaging it gives the density
+$|A\cap I_{b_e}|/\Lsc$. For a uniform interval the additional average
+gives $\alpha$. A specified interval has density at most
+$\Kint\alpha$. The resulting structured energy therefore has coarse
+price $(\Kint\sq(D_{\Jc_e}))^{a/d}\kappa_e^{\theta/d}$ at each of the
+two query slots, by \cref{def:record:structured-energy,lem:record:fibre-scale}.
 Expand the outside laws fully and split by the total selected union
 as above; the large unions contribute one aggregate $o(1)Y$.
 For the small unions, start with

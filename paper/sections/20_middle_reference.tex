@@ -423,9 +423,12 @@ k_{\Blk}\mathfrak u_*/2^{56}=k_{\Blk}L/2^{16}$ by
 \cref{lem:record:block-charge}(ii), as $\mathfrak u_*=2^{40}L$; and
 $k_{\Blk}\le2^{16}$. A block of (d) in the cell $[x_j,x_{j+1})$ has at most
 $n_j$ primes, all below $x_{j+1}$, so $\log q_{\Blk}<n_j\log x_{j+1}$, and
-$n_j\log x_{j+1}\le L$ by the definition of $n_j$. The authenticated histogram
-stores $k_{\Blk}$ for every exact block, so the maximum over the piece bounds
-every block of it; it is not an average. The products follow from
+$n_j\log x_{j+1}\le L$ by the definition of $n_j$. The authenticated
+histogram groups the exact blocks by part, first-prime bin and bucket
+$k_{\Blk}$. Summing over the first-prime bins gives the count in each
+bucket of each part. The largest bucket
+with positive count over the parts of a piece therefore bounds
+$k_{\Blk}$ for every exact block in the piece. The products follow from
 $q_{\Blk}^{2a}\le e^{2aL_i}\le e^{2a_*L_i}$.
 \end{proof}
 
@@ -688,10 +691,9 @@ range, so it is the bound the completion has to compensate. On the
 middle intervals (``pieces'') starting below $2^{30}$ the
 principal law is the uniform law $\lambda_{\Blk}(G_{\rm L,2})$; the
 tilted laws of \cref{sec:positive-roots} start at $2^{30}$. This
-subsection bounds the L20 operator for the uniform law directly,
-by computing its star part exactly in its own half law
-(\cref{subsec:spec:actual-stars}) instead of using the general
-criteria of \cref{sec:spectral}. Fix
+subsection bounds the L20 operator for the uniform law by computing its
+star part in the uniform law of the induced half graph
+(\cref{subsec:spec:actual-stars}). Fix
 a prime $p\equiv3\pmod4$. By \cref{lem:layer12-geometry}(b) the half graph of
 L20 is $G_{\rm F,2}$, so the half reference $\mu_p=\lambda_p(G_{\rm F,2})$ is
 the uniform law on injective tuples $x=(a_0,a_1,b_0,b_1,c_0,c_1)$ with

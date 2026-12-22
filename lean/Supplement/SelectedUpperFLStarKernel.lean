@@ -1,0 +1,124 @@
+module
+
+public import Supplement.SelectedUpperFLPhysicalMatrix
+public import Supplement.SelectedUpperFLStars
+
+/-! Identification of the finite star matrix with the original, physical
+quadratic-character expansion of the FL22 layer cut. -/
+@[expose] public section
+
+namespace Sarkozy.RecordInduction.UpperPrime.FL.Frame
+
+open Finset Sarkozy.SpectralC Sarkozy.SpectralD Sarkozy.SpectralD.StarMatrix
+open scoped BigOperators
+variable {p : ℕ} [Fact p.Prime]
+
+set_option synthInstance.maxSize 8192
+set_option maxRecDepth 10000
+set_option maxHeartbeats 3000000
+
+private theorem pair_of_subset {j : Site} {S : Finset Site} (hs : S ⊆ nb j) (hc : 2 ≤ S.card) : S ∈ pairs :=
+  mem_filter.mpr ⟨mem_biUnion.mpr ⟨j,mem_univ _,mem_powerset.mpr hs⟩,hc⟩
+
+private theorem two_sets (j : Site) : (nb j).powerset.filter (fun S => 2 ≤ S.card) =
+    pairs.filter (fun S => S ⊆ nb j) := by
+  ext S
+  simp only [mem_filter,mem_powerset]
+  exact ⟨fun ⟨hs,hc⟩ => ⟨pair_of_subset hs hc,hs⟩,fun ⟨hS,hs⟩ => ⟨hs,(mem_filter.mp hS).2⟩⟩
+
+private theorem nonempty_sets (j : Site) : (nb j).powerset.filter (fun S => S.Nonempty) =
+    ((nb j).image (fun i => {i})) ∪ pairs.filter (fun S => S ⊆ nb j) := by
+  ext S
+  simp only [mem_filter,mem_powerset,mem_union,mem_image]
+  constructor
+  · rintro ⟨hs,hne⟩
+    by_cases h2 : 2 ≤ S.card
+    · exact Or.inr ⟨pair_of_subset hs h2,hs⟩
+    · have hpos := card_pos.mpr hne
+      obtain ⟨i,hi⟩ := card_eq_one.mp (show S.card=1 by omega)
+      exact Or.inl ⟨i,hs (hi ▸ mem_singleton_self i),hi.symm⟩
+  · rintro (⟨i,hi,rfl⟩|⟨hS,hs⟩)
+    · exact ⟨singleton_subset_iff.mpr hi,singleton_nonempty _⟩
+    · exact ⟨hs,pair_nonempty ⟨S,hS⟩⟩
+
+private theorem single_disjoint (j : Site) :
+    Disjoint ((nb j).image (fun i => {i})) (pairs.filter (fun S => S ⊆ nb j)) := by
+  apply disjoint_left.mpr
+  intro S hS hP
+  obtain ⟨i,_,rfl⟩ := mem_image.mp hS
+  have hc := (pair_size ⟨{i},(mem_filter.mp hP).1⟩).1
+  simp at hc
+
+private theorem column (j : Site) (S : Finset Site) (x y : Site → ZMod p) :
+    Spectral.colChar D j S x y = (∏ i ∈ S, sign p i j) * ∏ i ∈ S, chiRe (y j-x i) := by
+  unfold Spectral.colChar sign chiRe
+  rw [← prod_mul_distrib]
+  exact prod_congr rfl fun i _ => by rw [map_mul]; push_cast; rfl
+
+private theorem row (i : Site) (S : Finset Site) (x y : Site → ZMod p) :
+    Spectral.rowChar D i S x y = (∏ j ∈ S, sign p i j) * ∏ j ∈ S, chiRe (y j-x i) := by
+  unfold Spectral.rowChar sign chiRe
+  rw [← prod_mul_distrib]
+  exact prod_congr rfl fun j _ => by rw [map_mul]; push_cast; rfl
+
+private theorem cols (j : Site) (x y : Site → ZMod p) :
+    ∑ S ∈ (D.Nset j).powerset.filter (fun S => S.Nonempty), Spectral.colChar D j S x y =
+      (∑ i, sign p i j * chiRe (y j-x i)) +
+      ∑ S ∈ pairs, right p S j * ∏ i ∈ S, chiRe (y j-x i) := by
+  rw [neighbors,nonempty_sets,sum_union (single_disjoint _),sum_image (fun _ _ _ _ h => singleton_inj.mp h)]
+  apply congrArg₂ (·+·)
+  · trans ∑ i ∈ nb j, sign p i j * chiRe (y j-x i)
+    · apply sum_congr rfl
+      intro i _
+      simpa only [prod_singleton] using column j {i} x y
+    apply sum_subset (subset_univ _)
+    intro i _ hi
+    rw [sign_zero p hi,zero_mul]
+  · rw [sum_filter]
+    apply sum_congr rfl
+    intro S _
+    by_cases h : S ⊆ nb j
+    · simpa only [right,h,↓reduceIte] using column j S x y
+    · simp [right,h]
+
+private theorem rows (i : Site) (x y : Site → ZMod p) :
+    ∑ S ∈ (D.Nset i).powerset.filter (fun S => 2 ≤ S.card), Spectral.rowChar D i S x y =
+      ∑ S ∈ pairs, left p i S * ∏ j ∈ S, chiRe (y j-x i) := by
+  rw [neighbors,two_sets,sum_filter]
+  apply sum_congr rfl
+  intro S _
+  by_cases h : S ⊆ nb i
+  · simpa only [left,h,↓reduceIte] using row i S x y
+  · simp [left,h]
+
+theorem star_kernel (x y : Site → ZMod p) :
+    Spectral.starKer D x y = starPart (sign p) (left p) (right p) pairs x y := by
+  unfold Spectral.starKer starPart
+  rw [sum_congr rfl (fun j _ => cols j x y),sum_congr rfl (fun j _ => rows j x y)]
+  rw [sum_add_distrib]
+  have h1 := sum_comm (s:=univ) (t:=univ) (f:= fun j i : Site => sign p i j * chiRe (y j-x i))
+  have h2 := sum_comm (s:=univ) (t:=pairs) (f:= fun j S =>
+    right p S j * ∏ i ∈ S, chiRe (y j-x i))
+  rw [h1,h2]
+  ring
+
+theorem star_bilinear (hp : 2^46 ≤ p) (hp3 : p%4=3) (hW : Labellings.WeilBound (ZMod p))
+    (hne : (Labellings.injLabellings (ZMod p) D.G).Nonempty)
+    (g f : (Site → ZMod p) → ℂ) :
+    ‖bil (D.halfLaw hne).weight (cent (D.halfLaw hne).weight g) (Spectral.starKer D)
+      (cent (D.halfLaw hne).weight f)‖ ≤
+      rp p * (rawPrice:ℝ) * (1+(featurePrice:ℝ)*rp p) *
+      √(∑ x, (D.halfLaw hne).weight x * ‖g x‖^2) *
+      √(∑ x, (D.halfLaw hne).weight x * ‖f x‖^2) := by
+  have hker : Spectral.starKer (p:=p) D = starPart (sign p) (left p) (right p) pairs :=
+    funext fun x => funext fun y => star_kernel x y
+  rw [hker]
+  obtain ⟨h0,h1,hinv,_⟩ := graphWeight_hyps D.halfGraph (D.half_nonempty hne)
+  have hr : 0 ≤ rp p := by unfold rp; positivity
+  apply starPart_norm_le (by omega) hp3 _ h0 h1 hinv _ _ _ _ ((Rat.cast_nonneg (K:=ℝ)).mpr rawPrice_nonneg) (by positivity)
+    (matrix_norm p hp3) _ g f
+  intro h hh
+  simp only [featKer_eq_features]
+  exact synthesis hp hp3 hW hne h hh
+
+end Sarkozy.RecordInduction.UpperPrime.FL.Frame

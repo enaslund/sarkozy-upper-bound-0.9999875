@@ -264,7 +264,7 @@ $y\in\operatorname{Inj}_p(G)$ with $y|_A=x$.
  hypothesis on $\epsilon^-$. In particular every element of
  $\operatorname{Inj}_p(G[A])$ is feasible, and $\operatorname{Inj}_p(G)\ne\emptyset$
  if $\operatorname{Inj}_p(G[A])\ne\emptyset$ (for instance if $A=\emptyset$).
-\item\label{it:seq:marg} The marginal of $\lambda_p(G)$ on $A$ is supported on
+\item\label{it:seq:marg} If $\operatorname{Inj}_p(G[A])\ne\emptyset$, the marginal of $\lambda_p(G)$ on $A$ is supported on
  $\operatorname{Inj}_p(G[A])$, and its density with respect to $\lambda_p(G[A])$
  takes values in $[e^{-(\mathrm{up}+\mathrm{lo})},e^{\mathrm{up}+\mathrm{lo}}]$.
 \item\label{it:seq:rows} \emph{Anchored extension probability.} Let $Z=W\setminus A$ and let $H$ be the
@@ -280,7 +280,8 @@ $y\in\operatorname{Inj}_p(G)$ with $y|_A=x$.
  and $\mathfrak l=\mathrm{lo}/r$, and for the coarse pair also $\log R/r$, are
  nondecreasing functions of $r$ on the range where every $\epsilon^-_{t_i}<1$.
  Hence, if $\epsilon^-_{t_i}<1$ at a real threshold $P>1$, then the same holds at
- every prime $p\ge P$, and there
+ every prime $p\ge P$. At each such prime for which
+ $\operatorname{Inj}_p(G[A])\ne\emptyset$ one has
  $\log(\max_xC(x)/\mathrm{main})\le r_p\,\mathfrak u(P)$ and
  $\log(\mathrm{main}/\min_xC(x))\le r_p\,\mathfrak l(P)$, where $r_p=p^{-1/2}$ and
  $\mathfrak u(P)$, $\mathfrak l(P)$ are evaluated at $r=P^{-1/2}$.
@@ -504,20 +505,23 @@ the upper range part \ref{it:four:errors} with the graded insertion counts gives
 the pointwise marginal ratio of the rows \ref{it:record:upper-F5}. With
 $M=\emptyset$ and $S$ the middle object, part \ref{it:four:errors} bounds the
 density of the middle marginals at first order. On a block whose primes are at
-least $b$ and whose logarithmic length $\sum\log p$ is at most
-$L$ (any such bound; $L=570$ in the construction), the errors,
-which are
-nondecreasing in $r$ by \cref{lem:graphs:sequential}\ref{it:seq:thresholds}, add
-over at most $L/\log b$ primes by part \ref{it:four:block}.
+least $b$ and whose logarithmic length $\sum\log p$ is at most $L$, the errors
+are nondecreasing in $r$ by \cref{lem:graphs:sequential}\ref{it:seq:thresholds}
+and add over at most $L/\log b$ primes by part \ref{it:four:block}.
+The construction gives $L=570$ for the actual middle blocks and uses the
+individual budgets $L_{\rm band}$ for the upper blocks
+(\cref{def:record:parameters}).
 
 \subsection{How uniform is one label, or a queried pair, given the others?}\label{subsec:labellings:trace}
 
-The mixing hypothesis (R4) of \cref{hyp:record:reference} needs, at large primes, that conditioning on all other
-slots leaves the maximal correlation of one slot, or of a queried pair of slots, with the rest small (\cref{def:mixing}). For a graph law this follows from the symmetry of
-$\lambda_p(G)$ alone: the operator $T^*T$ commutes with translations and with
-square dilations, so it is diagonal, or block diagonal, in the additive
-characters with equal traces along the dilation orbits, and its trace is an
-average of reciprocal counts.
+The mixing hypothesis (R4) of \cref{hyp:record:reference} requires a bound
+on the maximal correlation between one slot (or a queried pair) and the
+remaining slots at large primes (\cref{def:mixing}). For the graph law
+$\lambda_p(G)$, the conditional expectation operator $T$ onto the remaining
+slots has $T^*T$ commuting with translations and square dilations. Its
+translation-frequency blocks have equal traces on each dilation orbit.
+Counts of admissible labels bound those traces and control the
+translation-invariant functions of a queried pair.
 
 \begin{lemma}[Trace lemma for conditional mixing]\label{lem:trace-mixing}
 Let $G=(W,E)$ be an oriented graph with $n=|W|\ge3$ vertices and maximum degree
@@ -710,6 +714,18 @@ evaluated in exact rational arithmetic by the function
 For orientation only (not part of the check), the three left sides are approximately $2^{87.51}$, $2^{39}$ and $2^{21}$. How the check
 is run and authenticated is recorded in its row of \cref{tab:cert:finite}.
 \end{certificate}
+
+\begin{proof}[Direct check of \cref{cert:trace-mixing-72}]
+Set $r=2^{-256}$. Substitution gives
+$e/r=18\cdot2^{38}+1+140\cdot2^{38}r<19\cdot2^{38}$,
+$\eta/r=361\cdot2^{20}r/(1-r^2)<1$, and $e,w,r^2<1/8$.
+Hence $(1-e)^{-2}<4/3$,
+$\varphi_{\rm gen}/r<4\cdot19\cdot2^{38}+2<2^{45}$ and
+$\varphi_{\rm exc}<2^{20}$. The first displayed left side is less
+than $2^{90}+2^{50}<2^{92}$, since $722/(1-r^2)<2^{10}$.
+The second is less than $2^{39}(8/7)(4/3)<2^{41}$.
+The third is less than $2\cdot2^{20}(8/7)^2<2^{22}$.
+\end{proof}
 
 \subsection{Primes \texorpdfstring{$p\equiv3\pmod4$}{p = 3 (mod 4)}: the Paley tournament, triples, and operators}\label{subsec:labellings:class-three}
 

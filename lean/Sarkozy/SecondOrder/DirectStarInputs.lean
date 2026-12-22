@@ -35,4 +35,20 @@ theorem direct_star_inputs [LinearOrder U] (hW : Target.Weil) (hMR : Target.Movi
       starZstar L N c :=
   glue_star_inputs_graph hW hMR hp2 G hne he N c
 
+/-- Certificate 27.9 bounds the centred norm and the mean of a single star
+function with two independent total orders on its vertices. -/
+theorem direct_star_inputs_two_orders (normOrder meanOrder : LinearOrder U)
+    (hW : Target.Weil) (hMR : Target.MovingRoot) (hp2 : p ≠ 2)
+    (L : PinnedHalfLaw p U) (N : K → Finset U) (c : K → Finset U → ℝ) :
+    ‖l2Map (pinnedLaw L) (starFunction N c) -
+        ⟪l2Map (pinnedLaw L) (fun _ => 1), l2Map (pinnedLaw L) (starFunction N c)⟫_ℝ •
+          l2Map (pinnedLaw L) (fun _ => 1)‖ ≤ (letI := normOrder; starMstar L N c) ∧
+    ‖⟪l2Map (pinnedLaw L) (fun _ => 1), l2Map (pinnedLaw L) (starFunction N c)⟫_ℝ‖ ≤
+      (letI := meanOrder; starZstar L N c) := by
+  constructor
+  · let _ := normOrder
+    exact (glue_star_inputs hW hMR hp2 L N c).2.2.1
+  · let _ := meanOrder
+    exact (glue_star_inputs hW hMR hp2 L N c).2.2.2.1
+
 end Sarkozy.SecondOrder

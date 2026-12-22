@@ -43,6 +43,13 @@ variable {𝔛 : Type*} [Fintype 𝔛] [DecidableEq 𝔛]
 noncomputable def midDens (piE piF : FiniteLaw (Fin 3 → 𝔛)) (ξ : 𝔛) : ℝ :=
   kf (nubOf piE ξ) (kernelOf piE piF ξ) (fun _ => 1) (fun _ => 1)
 
+/-- On the matching support, the full fold mass is its middle marginal divided by
+the matching middle marginal. -/
+theorem midDens_eq_ratio (piE piF : FiniteLaw (Fin 3 → 𝔛))
+    (hS : PartVLaws.GamSupported piE piF) {ξ : 𝔛} (hξ : (nuOf piE).weight ξ ≠ 0) :
+    midDens piE piF ξ = (nuOf piF).weight ξ / (nuOf piE).weight ξ :=
+  PartVLaws.kf_fold_one piE piF hS hξ
+
 /-- The fold kernel of mass one, `T_F^ξ / m_ξ`. -/
 noncomputable def foldUnit (piE piF : FiniteLaw (Fin 3 → 𝔛)) (ξ : 𝔛) (x y : 𝔛) : ℝ :=
   kernelOf piE piF ξ x y / midDens piE piF ξ

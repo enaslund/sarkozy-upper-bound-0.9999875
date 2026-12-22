@@ -15,7 +15,7 @@ public import Sarkozy.UpperCapsPaper.RouteA
   `lem:record:frame-inputs`), with frame numbers at most the anchor's, and with the inputs (H3)
   bounded by fixed functions of `r = p^{-1/2}`. *Analytic*.
 * `RouteBPackage p₀ g B`: the data of one band's anchor (`p₀ = X_k`). The nonstar input is the
-  polynomial `N_ns/r = C₂ + C₃ r + C₄ r²` (`lem:record:direct-star-inputs`(iii), the coefficients
+  polynomial `N_ns/r = C₂ r + C₃ r² + C₄ r³` (`lem:record:direct-star-inputs`(iii), the coefficients
   `C_k` of the tables at the 19 anchors, interpolated log-convexly to `X_k`); its admissibility is
   **proved** (`nonstarPoly_admissible`). The other normalized inputs `M_⋆/r`, `z_⋆/r²`, `D_col/r`,
   `ε_soft/r` are admissible functions (*analytic*: `rem:pivot-order`, `lem:oct24-collision`(e),
@@ -37,10 +37,18 @@ namespace Sarkozy.UpperCapsPaper
 open Sarkozy Sarkozy.Spectral Sarkozy.UpperReference Sarkozy.Majorant Sarkozy.FiveType.TwoCoord
   Sarkozy.PartVLaws.FieldGraphs Sarkozy.BlockAdapter
 
-/-- **The nonstar polynomial** `N_ns/r = C₂ + C₃ r + C₄ r²` on the box
+/-- **The nonstar polynomial** `N_ns/r = C₂ r + C₃ r² + C₄ r³` on the box
 (`lem:record:direct-star-inputs`(iii) with the coefficients `C_k(Q)` of
 `cor:extraction-leaf`(b)). -/
-def nonstarPoly {p₀ : ℝ} (C₂ C₃ C₄ : ℝ) (x : Box p₀) : ℝ := C₂ + C₃ * x.1 + C₄ * x.1 ^ 2
+def nonstarPoly {p₀ : ℝ} (C₂ C₃ C₄ : ℝ) (x : Box p₀) : ℝ :=
+  C₂ * x.1 + C₃ * x.1 ^ 2 + C₄ * x.1 ^ 3
+
+/-- Multiplying the normalized input by the endpoint coordinate recovers the three powers
+in the extraction bound for the physical nonstar operator. -/
+theorem nonstarPoly_physical {p₀ : ℝ} (C₂ C₃ C₄ : ℝ) (x : Box p₀) :
+    x.1 * nonstarPoly C₂ C₃ C₄ x = C₂ * x.1 ^ 2 + C₃ * x.1 ^ 3 + C₄ * x.1 ^ 4 := by
+  unfold nonstarPoly
+  ring
 
 /-- **The nonstar polynomial is admissible** (`lem:majorant`(i)): a polynomial in `r` with
 nonnegative coefficients. -/
@@ -49,10 +57,9 @@ theorem nonstarPoly_admissible {p₀ C₂ C₃ C₄ : ℝ} (h₂ : 0 ≤ C₂) (
   refine ⟨fun x y hxy => ?_, fun x => ?_⟩
   · have r0 : 0 ≤ x.1 := x.2.1.le
     have r1 : x.1 ≤ y.1 := hxy
-    have a1 := mul_le_mul_of_nonneg_left r1 h₃
-    have a2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ r0 r1 2) h₄
-    unfold nonstarPoly
-    linarith
+    exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left r1 h₂)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ r0 r1 2) h₃))
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ r0 r1 3) h₄)
   · have r0 : 0 ≤ x.1 := x.2.1.le
     unfold nonstarPoly
     positivity

@@ -24,10 +24,11 @@ in \cref{subsec:dl:K,subsec:dl:H2}, and \cref{subsec:moving-root} uses a half
 law only through its one-vertex conditional laws, except for the density bound
 of \cref{lem:wt:stars}(a), which uses the tuple densities of a graph law.
 \begin{enumerate}[label=(\arabic*)]
-\item \emph{The four-cycle kernel} $\chi\big(\prod_{i,j\le2}(y_j-x_i)\big)$ on
-ordered pairs of distinct labels has norm at most $2/p=2r^2$ for uniform
-probability (\cref{thm:dl:K,cor:dl:normalized}), where Cauchy--Schwarz gives
-only $r$. This is the norm of a decided complete rectangle (one all of whose pairs are present or absent; \cref{subsec:extraction:partition}) in the witness
+\item \emph{The four-cycle kernel} $\chi\big(\prod_{i,j\le2}(y_j-x_i)\big)$,
+on the uniform cube $\Fp^2$ compressed to internally distinct pairs,
+has norm at most $2/p=2r^2$ (\cref{thm:dl:K,cor:dl:normalized}), where
+Cauchy--Schwarz gives only $r$. This bounds a decided rectangle with
+all four pairs present (\cref{subsec:extraction:partition}) in the witness
 kernels (\cref{lem:matching:kernel}) and of the $K_{2,2}$ core of the
 completion variance (\cref{lem:push:localvariance}). Split along the diagonal
 of two auxiliary labels, it bounds the remainder of the raw pair maps by order
@@ -72,7 +73,7 @@ character with $\chi(0)=0$, and $\E_x$ is the average over $x\in\Fp$.
 
 For four distinct points, the character kernel of a complete
 rectangle $K_{2,2}$ is the quadratic character of a cross-ratio
-(it is $0$ when points coincide), so it is invariant under
+(it is $0$ when the two pairs share a point), so it is invariant under
 $\mathrm{PGL}_2(\Fp)$
 acting on pairs of points of the projective line. The permutation
 representation on ordered pairs of distinct points is induced from the split
@@ -80,8 +81,9 @@ torus and has multiplicities at most two, so the kernel acts by computable
 scalars on all but one isotypic component. The scalars are twisted sums over
 the split and the nonsplit torus: products of two Jacobi sums and squares of
 sums of modulus $\sqrt p$. This gives spectral norm at most $2p$
-for the character matrix (\cref{thm:dl:K}), that is $2/p$ after
-normalisation by counting measure
+for the character matrix (\cref{thm:dl:K}). On the affine pair
+space with uniform cube measure, summation has the factor $p^{-2}$,
+giving the bound $2/p$ on internally distinct pairs
 (\cref{cor:dl:normalized}).
 
 \paragraph{Notation.} Points of $\mathbb P^1=\mathbb P^1(\Fp)$ are represented
@@ -662,7 +664,8 @@ $\norm{fd_1}_2^2=\E[d_1^2|f|^2]\le D_1\E[d_1|f|^2]=D_1\norm f_{\nu_1}^2$, and
 likewise for $h$.
 \end{proof}
 
-The positive roots of the late middle pieces (\cref{sec:positive-roots})
+The individual-square roots of the six middle pieces from $2^{30}$ to
+$2^{45}$ (\cref{sec:positive-roots})
 multiply a root kernel by a polynomial of degree two in quartic traces
 $\E_s\psi_y(s)\psi_{y'}(s)$ of two pairs of labels, built from the \emph{pair
 traces} $\psi_y(s)=\chi(s-y_0)\chi(s-y_1)$. The maps defined by pair traces are close to rank one in the sense of \eqref{eq:raw-pair-split} below ($\norm R^2\le c_0q^2$ there): their diagonal part is explicit, and their off-diagonal part
@@ -760,7 +763,7 @@ $k_y$ onto $d^\perp$.
 \end{proof}
 
 \noindent For two pairs $y,y'$ of distinct labels the normalized quartic trace
-$H=r^{-1}\E_s\psi_y(s)\psi_{y'}(s)$ (the scores of the positive roots,
+$H=r^{-1}\E_s\psi_y(s)\psi_{y'}(s)$ (the individual-square root scores,
 \cref{def:positive-root}, are of this form) satisfies $H^2=q^{-1}\ip{k_y}{k_{y'}}$,
 where $k_y$ is the row of $S$ at $y$, and so, by (b),
 \[
@@ -771,7 +774,7 @@ of the rows of $R$, divided by $q$. With the notation of
 \cref{lem:swapped-rectangle} (in particular that this Gram kernel
 is positive semidefinite), the bound $\norm R^2\le c_0q^2$ turns
 this
-into an error of order $q$ in the square estimates of the positive roots
+into an error of order $q$ in the individual-square root estimates
 (\cref{lem:root-square}).
 
 \begin{remark}[The constant $2$]\label{rem:dl:K-sharp}
@@ -1440,7 +1443,8 @@ one.
 \begin{lemma}[Ordered almost orthogonality]\label{lem:ordered-orthogonality}
 Let $x=(x_1,\dots,x_n)$ be a random vector with values in a finite set, with an
 arbitrary joint law, and let $F=\sum_{i=1}^nF_i$, where each $F_i$ is a real
-function of $(x_j)_{j\le i}$. Suppose that for every $i$, almost surely,
+function of $(x_j)_{j\le i}$. Suppose that for every $i$ there are
+$\alpha_i,\beta_i\ge0$ such that, almost surely,
 $\E[F_i^2\mid x_{-i}]\le\alpha_i^2$ and $|\E[F_i\mid x_{-i}]|\le\beta_i$. Then
 \[
   \E F^2\le\sum_i\alpha_i^2+2\sum_i\beta_i\sum_{j<i}\alpha_j .
@@ -1560,10 +1564,11 @@ $P_0$ is a contraction.
 \end{proof}
 
 \begin{remark}[The order, and monotonicity in $r$]\label{rem:pivot-order}
-The order is only a choice of bound: the proposition holds for every total
-order. The certificates place the vertices in decreasing internal degree,
-breaking ties by their original indices, so every support uses one of its
-vertices of smallest internal degree as its pivot. If each $e_i$ is replaced by
+The proposition holds for every total order. The centred norm and the mean
+of the same star function may be bounded in separate applications.
+\Cref{cert:upper-root-caps} specifies the norm order for each cut. For the mean
+it orders the vertices by decreasing internal degree, breaking ties by increasing
+original index. If each $e_i$ is replaced by
 a bound $\bar e_i(r)<1$ that is a polynomial in $r$ with nonnegative
 coefficients (as $e_t(p,n)$ of \cref{lem:extension} is), then $D_i$, $K_i$, and
 hence $M_\star/r$ and the quantity $z_\star/r^2$ of \cref{lem:star-mean}, are
@@ -1829,7 +1834,7 @@ estimate & enters as & in\\
  & the remainder $\norm R^2\le c_0q^2$ of the raw pair maps (b), and the norms
    $r$ and $\sqrt{q(1-q)}$ of the maps of (a)
  & the square identity, the linear trace and the layer squares of the
-   positive roots
+   individual-square roots
    (\cref{lem:root-square,lem:root-linear,prop:root-layer})\\
 \cref{thm:dl:H2}
  & the pair term of the completion variance, through the coefficient triples of
@@ -1861,7 +1866,7 @@ estimate & enters as & in\\
  & the root-half variances $\chi_p$ (the $\chi^2$-divergences of \cref{sec:variance}, not the character $\chi_p$ above) of the middle roots
    (\cref{lem:record:root-marginal}) in the restorations and the completion of
    the root cut L20 (\cref{subsec:middle-l20}); the star mean of that cut; the
-   linear prices and the normalization of the positive roots
+   linear prices and the normalization of the individual-square roots
    (\cref{lem:root-linear,lem:root-normalization})\\
 \bottomrule
 \end{tabular}

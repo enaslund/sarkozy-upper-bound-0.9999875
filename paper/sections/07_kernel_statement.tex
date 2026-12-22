@@ -98,8 +98,10 @@ square of a positive integer.
  in \eqref{eq:record:K20} (the \emph{pairing}) equals
  $R(N'/N)^2$ times the corresponding expression with $D$ replaced
  by $D_R$, at length $N'$, for the functions $F',J'$ on $[1,N']$
- constructed in \cref{lem:record:nonunit-rescale}, to which (i)
- applies with the constants $C_DR^\kappa$ and $C_HR^{\beta/2}$.
+ constructed in \cref{lem:record:nonunit-rescale}. At that scale the
+ modulus and cutoff satisfy the size bounds of (i) with constants
+ $C_DR^\kappa$ and $C_HR^{\beta/2}$. For fixed $R$ one can thus
+ apply (i) once $N'$ exceeds the corresponding threshold.
 \item With the condition $D=8d$, $d$ odd, replaced by
  $D=2^{h_2}\prod_{p\text{ odd}}p^{h_p}\le C_DN^\kappa$, $h_2\ge3$,
  \eqref{eq:record:K20} holds whenever $b-a$ is a nonvanishing square class
@@ -162,9 +164,11 @@ model kernel $k_0$, the multiplier $\sum_{\xi\in\Xi_{H,D}}g(\xi)e(-\xi n)$
 restricted to $1\le n\le N$ and to the class $n\equiv b-a\pmod D$, and an
 actual-square kernel $k$, supported on the squares $m^2$, $1\le m\le\sqrt N$,
 weighted by the root-class weights of period dividing $D$ and by the
-truncated indicator, expanded in additive characters in
-\cref{def:record:K20-kernels}, that the root is a unit at every prime
-outside $D$ up to the cutoff $H$. The root classes of \cref{lem:kernel-depth-classes}
+signed sieve sum over squarefree $u\le H$ coprime to $D$ in
+\cref{def:record:K20-kernels}. At a frequency of conductor $q$ coprime
+to $D$ with $q\le H$, every term indexed by a divisor of $\rad(q)$ is
+present. Their sum is the normalized unit indicator modulo $q$
+by \eqref{eq:record:unitsieve}. The root classes of \cref{lem:kernel-depth-classes}
 give one construction for all three parts of the proposition. Put
 $B_h(F,J)=N^{-1}\sum_{x,n}h(n)F(x)J(x+n)$. The ordering and the class condition
 give $B_{k_0}(F,J)=D\sum_{\xi\in\Xi_{H,D}}g(\xi)\widehat F(-\xi)\widehat J(\xi)$,
@@ -192,8 +196,11 @@ counts of $A$ in the two residue classes in the two intervals, and so gives
 a remainder bounded by a constant multiple of the density. A zero
 difference is not covered by (ii), and it does not occur under
 \ref{it:record:R5}: the exceptional clique records, on which a query difference
-vanishes, are removed from the comparison law, and \cref{lem:frontier:iidenergy}
-bounds the price of this removal, which is counted in the symmetric part only. Every divided prime keeps an exponent
+vanishes, are removed from the comparison law. In the baseline clique
+construction \cref{lem:frontier:iidenergy} charges this removal to the
+symmetric part. For the modified large primes in the final prefix,
+\cref{thm:density:iid-prefix} accounts for both symmetric and skew parts.
+Every divided prime keeps an exponent
 $2m_p-2j_p\ge2$ in $D_R$, so $D_R$ has the same prime divisors as $D$ and the
 frequency set is unchanged, $\Xi_{H,D_R}=\Xi_{H,D}$. The factor $R(N'/N)^2$ in
 (ii) is essential: without it the two pairings differ by the factor
@@ -206,12 +213,12 @@ With $-\beta/6$ moved to the left, each of the seven conditions says that an
 affine function of $(\beta,\kappa)$ with nonnegative coefficients is smaller
 than a number depending only on $\eta$. So with $\kappa=\beta$ and
 $\eta=17/100$ they hold for every $\beta\in(0,1/20]$, since they hold at
-$\beta=1/20$: the proposition contains the kernel at every smaller cutoff
-exponent, in particular at $\beta\le1/36$ with squarefree $d$. For
+$\beta=1/20$: the proposition covers the corresponding conductor cutoffs
+$H\asymp N^{\beta/2}$, in particular at $\beta\le1/36$ with squarefree $d$. For
 $\kappa=\beta$ the admissible $\eta$ form the window
 $(10\beta/3,\,1/4-19\beta/12)$, nonempty only for $\beta<3/59$
-(\cref{rem:record:K20-range}); so $\beta=1/20$ is close to the largest cutoff
-exponent that this method allows when the modulus is as large as the cutoff.
+(\cref{rem:record:K20-range}). Thus $\beta=1/20$ is close to the upper
+limit when the modulus may be as large as a constant times $H^2$.
 
 \paragraph{Consequences and what to read next.}
 This section has used the strict square classes of

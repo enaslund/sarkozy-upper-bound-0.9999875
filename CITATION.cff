@@ -11,5 +11,5 @@ license: Apache-2.0
 abstract: >-
   The manuscript proves an explicit power-saving upper bound for
   square-difference-free subsets of the integers. The companion Lean
-  development proves a conditional bound with exponent 0.99999; it is
-  not a complete formalization of the manuscript's theorem.
+  development derives the published saving of 1814179/141970826000 under
+  explicit analytic, arithmetic and physical energy hypotheses.

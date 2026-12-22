@@ -8,13 +8,13 @@ twelve-label law has spectral bound $g\to\sqrt{30}$, which forces
 completion weights too large for $\Theta<1$. This section
 reweights it by an explicit nonnegative function (a \emph{tilted
 law}, called a \emph{positive root} in the text) that preserves
-support and one-slot marginals and improves the bound to
-$g(\lambda)<\sqrt{30}$ (where $\lambda=2\ulaw/(1+\ulaw^2)$ in
-terms of the tilt parameter $\ulaw$ of
-\cref{def:positive-root}, and $g(\lambda)$ is the leading
-coefficient defined there), at the price of a larger bound at a
-second
-cut and a changed one-half marginal, both bounded here. The other
+support and one-slot marginals. On the six individual-square intervals
+the leading chamber coefficient is $g(\lambda)<\sqrt{30}$, where
+$\lambda=2\ulaw/(1+\ulaw^2)$ and $g$ is given by \cref{lem:root-pair-matrix}.
+On the last interval the coherent law has strength
+$2\ulaw/(1+1/100+(13/75)\ulaw^2)$ and a separate matrix bound.
+The layer cut and the changed one-half marginal are bounded for
+each law. The other
 $26$ intervals use the uniform law of \cref{sec:middle-reference};
 the choice of which intervals are reweighted is part of the
 construction (\cref{sec:design}). Inputs: \cref{sec:middle-reference}
@@ -68,10 +68,8 @@ operator whose kernel is the pointwise product of the kernel of $T$ with $f$, as
 \subsection{The tilted law \texorpdfstring{$\Gamma_{p,\ulaw}$}{Gamma\_(p,u)}}\label{subsec:positive-root-law}
 
 On seven middle intervals the uniform twelve-label law is
-reweighted (tilted) by an explicit sum of squares, hence by a
-nonnegative weight with the same support. This one-parameter
-family is the positive root; the definition fixes the weight and
-the parameter value used on each interval.
+reweighted (tilted) by one of two explicit positive weights.
+The definition fixes the weight and the parameter used on each interval.
 
 \begin{definition}[Positive roots]\label{def:positive-root}
 Let $x$ be a labelling of the twelve vertices $(u,\ell)$ of $G_{\rm L,2}$ at the
@@ -816,8 +814,8 @@ $s=1+\ulaw^2$, $\lambda=2\ulaw/s$, and $g=g(\lambda)$ of
  d_\ulaw=\frac{s\sqrt{\chi^+_p}+2\ulaw\mathfrak l+\ulaw^2\eps_{\rm sq}}{z_-}.
 \end{gather*}
 If $z_->0$, $\ulaw c_{\rm cond}<1$, $c_{\rm ch}<1$ and $d_\ulaw<1$, the cut operator
-$T_\ulaw$ of $\Gamma_{p,\ulaw}$ at $\vartheta_0$ in the fixed uniform actual half chart
-$L^2(\mu_p)$ satisfies
+$T_\ulaw$ of $\Gamma_{p,\ulaw}$ at $\vartheta_0$, taken on $L^2(\mu_p)$
+for the uniform law $\mu_p$ of the induced half graph, satisfies
 \begin{gather*}
  -\Bigl(g_{\rm ch}+\frac{d_\ulaw^2}{1+g_{\rm ch}}\Bigr)I\preceq T_\ulaw\preceq
  \Bigl(1+\frac{d_\ulaw^2}{1-c_{\rm ch}}\Bigr)I,\qquad \|T_\ulaw\one-\one\|^2\le d_\ulaw^2,\\
@@ -1034,13 +1032,25 @@ Thus this term has norm at most $r\|A\|$.
 Write $\Phi=J+S+R$, with $S$ the twelve raw star monomials.
 The preceding bounds give
 $\|S\|\le\kappa(1+5r)r+6q$ and $\|R\|\le eq$.
-Each nonempty old-edge monomial times $\mathsf H$ costs at most
-$16q$: select one old edge and the passive score coordinate in
-the other triangle. The passive Paley map and the two-edge
-matching/path bound leave $r^3$ before the raw factor $r^{-1}$;
-the conditional triangle densities cost $16$. The absence of an
-old edge at the selected base is used here.
-Apply this bound to the $12^2=144$ terms of $S\otimes S$.
+Consider one of the $12^2=144$ terms of $S\otimes S$. In each triangle
+its monomial is an edge or a two-edge star. It meets at most one of the
+two selected coordinates of that triangle, since no cross edge joins
+the two labels of one base. Choose a selected coordinate $t$ missed by
+the old edges, passing to the adjoint if necessary to put $t$ on the
+input side. On the uniform cube the transform from $t$ to the common
+score auxiliary $s$ has kernel $\chi(s-t)$ and norm $r$. For each fixed
+$s$, keep one old edge per triangle and pin the other coordinates.
+The remaining factors are bounded one-endpoint multipliers on these two
+disjoint edges, so the two Paley transforms cost $r^2$. Cauchy--Schwarz
+in the pinned coordinates and in $s$ gives $r^3$ before the factor
+$r^{-1}$ in $\mathsf H$, hence $q$ on the cube.
+
+Restore the triangle laws on the active coordinates using their marginal
+densities from (L1). In each triangle the active output and input counts
+are bounded coordinatewise by $(1,3)$, $(3,1)$ or $(2,2)$. Its density
+cost is at most $\max(\sqrt{d_\mu},d_2)$. The two triangle costs together
+are at most $d_\mu<9$ since $d_2^2\le d_\mu$ for $p\ge2^{30}$.
+Thus $16q$ is an upper bound for each of these $144$ terms.
 The one-sided $S$ and $R$ terms use the displayed sandwich.
 The remaining $R\otimes S$, $S\otimes R$, $R\otimes R$ terms
 use the Schur multiplier norm at most $r^{-1}$ of the positive

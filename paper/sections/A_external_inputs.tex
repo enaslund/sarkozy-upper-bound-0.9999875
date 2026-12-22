@@ -16,19 +16,21 @@ enters only \cref{lem:dl:group}, hence the four-cycle kernel bound
 (\cref{subsec:external:sheaves}) enter \cref{lem:dl:sheaf,lem:tame-trace-bound} and, through them, the
 proofs of the two-variable character sum bound \cref{thm:dl:H2} and of the
 moving-root moments \cref{lem:moving-root-moments}; parts (v) and (vi) of
-\cref{thm:prelim:ks} are used only in the last, through
-\cref{lem:dl:sheaf}(v),(vi). Through \cref{thm:dl:K,thm:dl:H2} and the
+\cref{thm:prelim:ks} enter the moving-root argument through
+\cref{lem:dl:sheaf}(v),(vi). The geometric monodromy of the Legendre family
+in \cref{thm:prelim:ks}(v) also enters \cref{lem:rectangle-mellin}. Through \cref{thm:dl:K,thm:dl:H2} and the
 moving-root moments the second-order inputs reach the spectral caps of the
 middle and upper ranges (among them, through \cref{cor:raw-pair-maps}, the caps
 of the positive roots), the direct-star root
 (\cref{lem:record:direct-star-inputs}), the dense comparisons and the six-query
 mixture of the upper range (through \cref{lem:wt:stars}) and the conditional
 rows of the upper range (\cref{subsec:advance:product-rows}). The modular input
-(\cref{thm:ahlgren-ono}) enters only the second moment of the neighbourhood
-count (\cref{lem:record:weighted-moment}), and through it the root-half
-variances $\chi_p$ of the middle roots (in the restorations and in the
-completion of the root cut L20), the star mean of that cut
-(\cref{lem:l20-star-mean}), and the linear prices and the normalization of the
+(\cref{thm:ahlgren-ono}) evaluates the graph moment
+$M_{G_5}$ in \eqref{eq:record:modular-moment}. That moment enters both
+the second moment of the neighbourhood count (\cref{lem:record:weighted-moment})
+and the first moment of the four-root count (\cref{lem:l20-star-mean}).
+These estimates supply the root-half variances $\chi_p$ of the middle
+roots, the star mean in the completion of the root cut L20, and the linear prices and normalization of the
 positive roots (\cref{lem:root-linear,lem:root-normalization});
 \cref{tab:second-order-uses} lists every use. The character table is a finite
 statement, and the modular input is an identity at each prime together with
@@ -137,8 +139,11 @@ complex numbers. In the applications (\cref{thm:dl:H2} and the moving-root
 moments) these facts are applied to dense open subschemes of the affine
 line; the remark after \cref{thm:prelim:ks} also applies them to the fibres
 of the Katz--Sarnak family.
-A \emph{lisse} sheaf is locally constant in the \'etale topology and has
-finite rank; its stalk is the vector space attached to a geometric point,
+For full $\ell$-adic coefficients a \emph{lisse} sheaf corresponds to a
+continuous finite-dimensional representation of the \'etale fundamental group
+on a connected base. Each finite reduction of a stable lattice is locally
+constant in the \'etale topology; the full local system is locally constant
+in the pro-\'etale topology. Thus its stalk is the vector space attached to a geometric point,
 and its rank is the dimension of that space. A \emph{constructible} sheaf
 admits a finite stratification on whose strata it is lisse. The cohomology
 group $H^i_c$ denotes \'etale cohomology with compact supports. For a group
@@ -263,9 +268,11 @@ constructible $\overline{\mathbb Q}_\ell$-sheaf on $X$. Then
 trig.\ (1.1.1) for $E_\lambda$-sheaves, $E_\lambda$ a finite extension of
 $\mathbb Q_\ell$; a constructible $\overline{\mathbb Q}_\ell$-sheaf comes from
 an $E_\lambda$-sheaf for some such $E_\lambda$
-\cite[(1.1.1), (1.1.6)]{DeligneWeilII}. The sheaves to which we apply it, in
-the proofs of \cref{thm:dl:H2} and of the moving-root moments, are in fact
-$\mathbb Q_\ell$-sheaves.)
+\cite[(1.1.1), (1.1.6)]{DeligneWeilII}. The sheaves in the proofs of
+\cref{thm:dl:H2} and of the moving-root moments are defined over
+$\mathbb Q_\ell$. For the multiplicative character twist in
+\cref{lem:rectangle-mellin} one may adjoin the values of that character,
+which are roots of unity of order dividing $p-1$.)
 
 \begin{theorem}[Cohomology of open curves; {\cite[(1.4.1)(a), (1.4.1.3), (1.4.2.3)]{DeligneWeilII}}, {\cite[Arcata, IV, Thm.~6.1]{SGA4half}}]\label{thm:prelim:curves}
 Let $X$ be a smooth connected curve over an algebraically closed field that
@@ -297,7 +304,8 @@ $\jmath$; (3.3.10) states that they hold, with the same proof, for
 $\jmath$-mixed sheaves. The theorem is applied to sheaves that are pure for
 every $\jmath$: of weight $1$ in the proof of \cref{thm:dl:H2} and of the
 first moments \eqref{eq:advance:rank-first}, of weight $2$ in the second
-moments \eqref{eq:advance:rank-second}; so either form suffices.)
+moments \eqref{eq:advance:rank-second} and in the twisted symmetric-square
+trace of \cref{lem:rectangle-mellin}.)
 
 \begin{theorem}[Grothendieck--Ogg--\v Safarevi\v c formula; {\cite[Thm.~1]{Raynaud}}, {\cite[Exp.~X, \S7]{SGA5}}]\label{thm:prelim:gos}
 Let $k$ be an algebraically closed field of characteristic $p$,
@@ -379,6 +387,8 @@ Sarnak do not assume $h$ monic: whatever its leading coefficient, the curve
 $y^2=h(x)(x-t)$ has a single point at infinity, at which their affine model $V^2=Uh^{\rm rev}(U)(1-TU)$, $h^{\rm rev}(U)=U^{2g}h(1/U)$, is smooth
 \cite[10.1.1]{KatzSarnak}.
 
+The proof of \cref{lem:rectangle-mellin} uses the geometric monodromy
+of the Legendre family, taking $h(X)=X(X-1)$.
 Items (v) and (vi) are what the moving-root second moments
 \eqref{eq:advance:rank-second} need beyond (i)--(iv), after
 \cref{lem:dl:sheaf}(v),(vi) has deduced the corresponding pairing and local-monodromy statements for polynomials with an odd number of roots by composing with inversion at a root: in the proof of \cref{lem:moving-root-moments} the

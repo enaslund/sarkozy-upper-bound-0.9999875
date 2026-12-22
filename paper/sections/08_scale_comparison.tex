@@ -294,10 +294,10 @@ $T_0=N^{t_{\rm an}}$:
  coordinate of $G_N$;
 \item $HQ_{\rm pre}T_0\le Q$ and
  $\Mzero Q_{\rm pre}T_0\le\min(N^{1/20},\Lsc)$;
-\item $N$ is at least the thresholds $N_0$ and $N_0'$ of
+\item $N$ is at least the common threshold $N_0$ of
  \cref{prop:record:kernel20}(i)--(iii) at the triple of
  \cref{cor:kernel20}, $(\beta,\kappa,\eta)=(1/20,1/20,17/100)$, with
- $C_D=C_H=1$, $\mathcal P_0=\mathcal P_1$ and $m_p=e_p/2$.
+ $C_D=C_H=1$.
 \end{enumerate}
 Consequently, let $E\subseteq\mathcal A_N$ with $q_E\le N^\tau$, $D_0\mid\Mzero$
 and $I\in\mathcal I_\Lsc$, and let $R$, $n$ and $\lambda$ be as in
@@ -884,7 +884,7 @@ $\widehat{g_2}(\xi)=(DN/\Lsc)\widehat F_2(\xi)$. The supports are ordered,
 since $I_b$ lies below $I_{b+1}$, and no difference is a positive square. So
 \cref{prop:record:kernel20}(iii) applies in the form of \cref{cor:kernel20}, with
 $D\le N^{1/20}$ (\cref{lem:scale-conditions}(vi)), $H=N^{1/40}$ and
-$N$ above the thresholds of the proposition (\cref{lem:scale-conditions}(vii)):
+$N$ above the threshold of the proposition (\cref{lem:scale-conditions}(vii)):
 \begin{align*}
  |\Psi_{\le H}|&=\frac{DN^2}{\Lsc^2}\Big|D\sum_{\xi\in\Xi_{H,D}}g(\xi)
  \widehat F_1(-\xi)\widehat F_2(\xi)\Big|\\
@@ -934,7 +934,11 @@ the root-class form of \cref{prop:record:kernel20}(iii), which keeps every
 pinned prime in the modulus. Its constants satisfy the same uniform bounds.
 For the odd prefix with a unit external index,
 \cref{prop:record:kernel20}(ii), where an even-valuation square is divided
-out of the modulus, may be used in place of (iii). The fourth moment
+out of the modulus, also applies after reducing the two-part of $D$ to $8$.
+This leaves the odd prime support and the difference modulo $8$ fixed.
+The frequency set $\Xi_{H,D}$ depends only on the prime support of $D$,
+and the ratio of the two $D$ prefactors is a fixed prefix constant.
+The fourth moment
 enters with the exponent exactly $1/2$, and no strict inequality between
 moment exponents is needed.
 
@@ -956,7 +960,7 @@ by a probability law. Then
 \]
 The same bound holds if the term of $E$ is replaced by
 $a_E(I_E^+I_E^-)^{1/2}$ with $0\le a_E\le c\prod_{\Blk\in E}\eta_\Blk$ and
-$I_E^\pm$ energies of such inputs under probability measures with uniform
+$I_E^\pm\ge0$ energies of such inputs under probability measures with uniform
 one-slot marginals. With $\epsilon=\ell_0$ the right-hand side is at most
 $c\,C\,\Pi_{\rm H}\Lsc^{-\sigma}\alpha$, by (S4).
 \end{lemma}

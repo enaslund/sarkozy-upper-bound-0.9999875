@@ -266,10 +266,8 @@ has unit mixed $L^{R_*}$ provided
       {\kappa_*-e^{-L(1-\kappa_*)}}\right)<1,
  \qquad \kappa_*>e^{-L(1-\kappa_*)}.
 \end{equation}
-For blocks contained in a fixed piece $[X,Y)$, if the block
-has at most $n$ primes one may take $L=\min(570,n\log Y)$
-whenever $(n+1)\log X>570$ (so that the cardinality bound is the
-active one).
+For a block in $[X,Y)$, the inequality $(n+1)\log X>570$
+forces at most $n$ primes. Thus one may take $L=\min(570,n\log Y)$.
 Alternatively, a row of the block histogram checked in
 \cref{app:certificates}, with first-prime bin lower endpoint
 $\beta$ and product-price bucket $k$, permits
@@ -302,7 +300,8 @@ norm-envelope packet. Their scalar masses are those assigned in \cref{def:closin
 \end{lemma}
 
 \begin{proof}
-All nonconstant middle laws are good at exponent $11$ by
+The nonconstant middle components in the generic envelopes have unit
+mixed $L^{11}$ norm by
 \cref{lem:density:middle-catalog}. Write $b$ for the least prime of a middle block and $r=b^{-1/2}$. Before the common reference normalization,
 the generic packets after both accepting repairs have good and bad masses
 \begin{align*}
@@ -388,9 +387,11 @@ bounds its bad fraction; the common normalizer cancels.
 These tests are included in \cref{cert:four-routes-closing}.
 The block product satisfies $\log Q\le886$.
 At density $51/50$, $R=1200/17$ and $\kappa=119/120$,
-the mixture coefficient is bounded by
-$(120/59)Q^{1/50}<3^{19}$, because
-$Q^{\kappa-1}<1/2$ at the upper endpoint.
+the exact mixture coefficient $C_{72}(Q)$ of
+\cref{lem:density:typed-mixture} is increasing in $Q$ by its proof.
+At $Q_0=e^{886}$ one has $Q_0^{\kappa-1}<1/2$. Hence its denominator
+is at least $(59/120)Q_0$ there, giving
+$C_{72}(Q)\le C_{72}(Q_0)\le(120/59)Q_0^{1/50}<3^{19}$.
 Thus $10^{-16}(1+3^{19})<1$.
 
 At a tail atom $p\ge2^{512}$, count all degree-six and degree-seven
@@ -443,14 +444,11 @@ word \emph{sharp} refers to that displayed form throughout.
 
 \begin{lemma}[Coupled spectator estimate]\label{lem:density:coupled}
 Let $O$ be a positive tensor factor outside the selected atoms
-(an \emph{outside reference}) for which the signed reflection
-H\"older inequality in use in this section
-(the display in the statement below, in the following notation:
-$x$ ranges over the selected labels, $z$ over the spectator
-labels, $h_v(x,z,\cdot)$ are functions on the outside alphabet
-and $a_v(x,z)\ge0$ are numbers, for every $x,z$) holds, and
-which is reflection positive at a balanced cut $c$ (a cut with
-two halves of $36$ slots). Let $K$ be a
+(an \emph{outside reference}). Assume it is reflection positive at
+a balanced cut $c$ and satisfies the signed H\"older bound
+$|\Lambda_O((g_v)_v)|\le\prod_v Z_O(g_v)^{1/d}$ for all real slot
+functions. In slot $v$, write $x,z$ for its selected and spectator
+labels. Let $K$ be a
 selected sharp signed law with bracket constant $\delta$, and let
 $\lambda_+,\lambda_-$ be its two full actual folded laws, including
 integration of shared labels. Let $\kappa$ be a positive spectator
@@ -460,7 +458,7 @@ If
  Z_O(h_v(x,z,\cdot))^{1/d}
        \le b_v a_v(x,z)^{\theta/d},\qquad a_v\ge0,
 \]
-with $b_v$ independent of the selected labels, then
+for all $x,z$, with $b_v\ge0$ independent of both labels, then
 \[
  \left|\int\Lambda_O((h_v)_v)\,d(K\otimes\kappa)\right|
  \le\delta\prod_v b_v
@@ -494,6 +492,12 @@ of spectators obey the same proof. Single-cut positivity is used for
 the bracket, but the full signed H\"older property is separately
 required and is supplied by the current outside reference.
 \end{proof}
+
+For $1<\theta\le\theta_*$, a least normalized counterexample satisfies the
+same two defining inequalities as in \cref{def:record:counterexample}, with
+this value of $\theta$. We use the price formulas of
+\cref{def:record:structured-energy} at this exponent and prove the
+corresponding estimates using the density moments.
 
 \begin{proposition}[Main terms at the improved parameters]\label{prop:density:production}
 At a least normalized counterexample with parameters
@@ -537,7 +541,8 @@ symmetric/skew packets of \cref{lem:density:packets}. Brackets add
 linearly when these packets are formed. The outside reference has
 the signed H\"older property at every required cut.
 
-The external conductor depth attached to a slot is the same before and after each fold. After the
+Fix the external depth of each query before folding. Each copied input
+carries the depth of its original input. After the
 complementary geometric means, a production query index occurs in
 exactly two original slots. If their fibre-density means are $A,B$,
 and $u=\theta/d$, then
@@ -662,7 +667,8 @@ is bounded. Thus the root-carrying step of
 Write $\nu=(1+u)\lambda$ for the actual root-half law relative
 to the actual fold-half law on the selected blocks (in this proof
 only, $\nu$ and $\lambda$ are these two half laws, not the
-comparison law or the first stage), and $\chi=\E_\lambda u^2$. Define the nonnegative translation-orbit energy
+comparison law or the first stage), with $\E_\lambda u^2\le\chi$.
+Define the nonnegative translation-orbit energy
 $\eta(z)$ as in that lemma, and set
 $m=\E_\lambda\eta=Y[\Pi_X]/Y$.
 
@@ -674,20 +680,27 @@ For every invariant weight $w$, Cauchy--Schwarz and
 \]
 Apply the averaged comparison with a density factor
 (\cref{lem:record:density-dc}) first to the invariant signed measure
-$w\lambda$, whose variation is at most $\|w\|_2$ and which has uniform
-normalized one-slot marginals. The fibre main term and the displayed inequality give $|\E_\lambda w\eta|\le(C_X+o(1))\|w\|_2$ (with $X$ and $C_X$ as in \cref{lem:record:restoration}, so $C_X\le C$),
+$w\lambda$. Its variation is $\E_\lambda|w|\le\|w\|_2$.
+If this is positive, translation invariance gives uniform one-slot
+marginals for $|w|\lambda/\E_\lambda|w|$. The zero case is immediate.
+The fibre main term and the displayed inequality give $|\E_\lambda w\eta|\le(C_X+o(1))\|w\|_2$ (with $X$ and $C_X$ as in \cref{lem:record:restoration}, so $C_X\le C$),
 uniformly in invariant $w$. Taking $w$ proportional to $\eta$ proves
 $\|\eta\|_2\le C_X+o(1)$. This is an $L^2$ bound, not a bound on
 each translation orbit.
 
 The root contraction and density domination are unchanged, giving
-$m\ge\ell/M-o(1)$. Centring $\eta$ in the chi-square comparison gives
+$m\ge\ell/M-o(1)$. Choose $\delta\ge0$ tending to zero in the
+estimates above so that $\|\eta\|_2\le C+\delta$.
+Centring $\eta$ in the chi-square comparison gives
 \[
- \ell\le m+\sqrt\chi\sqrt{C^2-m^2}+o(1).
+ \ell\le m+\sqrt\chi\sqrt{(C+\delta)^2-m^2}+o(1).
 \]
-Solving this quadratic inequality, or using $m\ge\ell$ when that
-already holds, gives the third branch of
-\eqref{eq:density:restoration}. Positivity gives zero. The baseline
+At a subsequential limit $m_0$ one has $0\le m_0\le C$. If
+$m_0<\ell$, squaring $\ell-m_0\le\sqrt{\chi(C^2-m_0^2)}$
+gives the third branch of \eqref{eq:density:restoration}. If
+$m_0\ge\ell$, that bound also holds since its right-hand side is at
+most $\ell$. This applies to every subsequential limit. Positivity
+gives the zero branch. The baseline
 branches based on $\eta^2\le C\eta$ are not retained. Every later
 saving uses only this restoration lower bound and its existing exact
 positive relations, so substituting \eqref{eq:density:restoration}

@@ -116,7 +116,10 @@ with \ref{it:record:upper-F5} in its Schur form, and by
 hypotheses at $p_0$ are asserted by \cref{cert:upper-completed-root}), every
 per-prime constant at a prime $p\ge2^{64}$ of either class is at most its
 value at $2^{64}$; the rows are those of \ref{it:record:upper-F5}(b), with
-$t_Y=1/50$ and $M=21/20$. The set $\{p\}$ is a block of one prime, so no tensor-product factor occurs and its block bounds are the per-prime bounds at $p$:
+$t_Y=1/50$ and $M=21/20$. This uses the fold middle density relative to
+the matching middle marginal in both prime classes, with the factor
+$H=\exp(\bar n\ell_{\rm mid})$ of \ref{it:record:upper-F5}(b).
+The set $\{p\}$ is a block of one prime, so no tensor-product factor occurs and its block bounds are the per-prime bounds at $p$:
 the normalized cut operators at $p$ are at least $-g\,r$ with the recorded
 per-prime cap $g$, which is at most the inflated cap
 $g\,e^{B_{\rm top}L_{\rm u}/(X\log X)}$ at $X=2^{64}$ (notation of \ref{it:record:upper-F6}) recorded as the input of the tail
@@ -272,6 +275,18 @@ coefficients $c^{\rm rep}_3,c^{\rm rep}_4,c^{\rm del}_d$ above as its field
 \texttt{tail\_comparison}; the independent review
 \path{research/push_2026_10_24/tools/check_upper.py} compares them with the
 tail data of the source it reviews and re-sums the tail prices.
+
+In the companion edition specified in \cref{app:certificates}, \texttt{make tail-repairs} reconstructs the $392$
+one- and two-layer records from the twelve query projections. From the
+four all-prime spectral inputs at $2^{54}$ it checks the insertion
+counts, both conditional marginals, the repair gates and the ten
+joint-star improvements. Rounding each of the $94$ coefficients up to a
+multiple of $10^{-9}$ gives the corresponding entry of
+\nolinkurl{lean/Sarkozy/TailPrices/Caps.lean}. With the separate tail
+weights this reproduces the two repair coefficients and all five
+deletion coefficients. At the final exponent the contribution to $S$
+is below $3.00613\cdot10^{-70}$ and that to $A$ below
+$1.92884\cdot10^{-70}$.
 \end{certificate}
 
 \begin{lemma}[The tail comparison law and its prices]\label{lem:tail-prices}
@@ -353,12 +368,13 @@ matching-envelope diagonals are the norm envelopes of the changes
 (\cref{prop:record:matching}(i)), whose price is at most $s_p+a_p$.
 \end{proof}
 
-The upper prices $S_{\rm u}(a),A_{\rm u}(a)$ of the closing contain the two
-sums of (iv) (\cref{prop:record:upper}(ii)). The final assembly adds them to
+The upper prices $S_{\rm u}(a),A_{\rm u}(a)$ of the baseline closing contain the two
+sums of (iv) (\cref{prop:record:upper}(ii)). Its assembly adds them to
 the termwise repriced band ledger in
 \path{research/continuation_2026_10_24/global/closing.py} (\texttt{upper\_price},
-lines 141--149). At the final exponent the tail contributes about
-$2.97\cdot10^{-70}$ to $S$ and $1.90\cdot10^{-70}$ to $A$. The allowance
+lines 141--149). At the baseline exponent the tail contributes about
+$2.97\cdot10^{-70}$ to $S$ and $1.90\cdot10^{-70}$ to $A$.
+The bounds at the final exponent are given in \cref{cert:tail-caps}. The allowance
 $10^{-12}$ of the closing covers the prefix exception and also a second,
 repriced copy of the tail prices (\cref{cert:record:frame-data}(f)); the tail
 is thus charged twice, which only increases $\Theta$.
@@ -413,9 +429,14 @@ $|G_1|=p^{-1/2}$.  Summing first over the last base-$p$ digit
 proves the recurrence.  Excluded roots have square $0$ modulo
 $p^{2m}$, so the retained multiplier is
 $(G_k-e_p)/(1-e_p)$.  At the even top conductor $G_{2m}=e_p$
-and the multiplier is exactly zero.  At $2$, $G_1=0$ and
-$|G_k|=2^{-(k-1)/2}$ for $k\ge2$, by \cref{thm:gauss} applied to the quadratic Gauss sum
-modulo $2^k$.  The excluded roots
+and the multiplier is exactly zero. At $2$, for an odd frequency $b$
+write $G_k=2^{-k}\sum_{x\bmod 2^k}\ee{b x^2/2^k}$. The residues
+modulo $2,4,8$ give $G_1=0$, $G_2=(1+\ee{b/4})/2$ and
+$G_3=\ee{b/8}/2$. For $k\ge4$, the shift $x\mapsto x+2^{k-2}$
+permutes the odd residues and multiplies each of their summands by $-1$.
+The even residues $x=2y$ contribute $G_{k-2}/2$, since each residue
+modulo $2^{k-2}$ occurs twice in the sum over $y$. Thus
+$|G_k|=2^{-(k-1)/2}$ for every $k\ge2$. The excluded roots
 have square $0$ below the top conductor, while their top phases
 cancel in equal numbers.  This proves all the displayed bounds.
 For $m\ge3$ the $\delta_k$ are nonincreasing in $k$ and $\delta_1<1$, so they define probability depth laws.
@@ -472,7 +493,8 @@ where, with $e=p^{-m}$,
            [2^{-1/2}+z_2(1-(z_2/2)^{m-1})/(2-z_2)]
                   +2^{-m}(z_2^{m+1}-1)}{1-2^{-m}}.
 \end{align*}
-For every fixed integer $K\ge2$, the matching and wrap prices are
+For six queries on $72$ slots and baseline density exponent $\theta=1$,
+the matching and wrap prices at every fixed integer $K\ge2$ are
 \begin{equation}\label{eq:oct24-index-cost}
  J=Be^T\bigl(M_{\rm pad}(K)/2\bigr)^6,\qquad
  W=Be^{S+A}\left[\left(1+\frac{M_{\rm pad}(K)}
@@ -495,7 +517,9 @@ factors; no additional fixed conductor factor is inserted.
 
 Fix the depths, apply the folds $\phi_\pm$ of \cref{def:sorting}, then average over the depths.
 There are exactly two occurrences per query, and six independent
-queries.  \Cref{lem:record:direct-gram} gives $J$.  For a nonempty
+queries. Applying \cref{lem:envelope-energy} to the matching envelopes
+of (CP6) gives $J$. For the selected construction the global bound is
+\cref{prop:record:matching}(iii). For a nonempty
 subset of $j$ active queries in the signed expansion, any
 nonwrapping interval permits accepted-square cancellation.  All
 $j$ wrap with probability $K^{-j}$.  The density normalization multiplies their bound by $K^{j/36}$ and their depth average is $M_{\rm pad}(K)^j$.
@@ -506,7 +530,7 @@ mean is unchanged by uniform index averaging, as proved above.
 
 \begin{corollary}[A compact upper majorant]
 \label{cor:imp:padic-majorant}
-Take $m=64$, $0<a\le3/2500$, $2^{16}\le Q\le2^{40}$, and
+Take $m=64$, $0<a\le3/2500$, $Q=Q_3=19951586$, and
 put $Z=Q^{a/18}$.  Define
 \[
  L_{p,\infty}=1+\frac{\sqrt p(z_p-1)}{p-z_p},\qquad
@@ -566,7 +590,7 @@ index are its conductor moment $R_I$, and through it $J$ and $W$.
 The moment of the index law used in the construction is
 $M_{\rm pad}(K)$ of \cref{prop:imp:padic-price}; its evaluation
 uses a simpler auxiliary moment, a product of elementary factors
-over the $634017$ primes $p\equiv3\pmod4$ below $Q_3$:
+over the $634017$ primes $p\equiv3\pmod4$ with $7\le p<Q_3$:
 
 \begin{equation}\label{eq:oct24-moment}
  M_a(K)=(144K)^{a/36}

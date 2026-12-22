@@ -946,3 +946,23 @@ run_cmd do
 #print axioms Sarkozy.BudgetLinks.CompanionObligationsBL.ofEC
 #print axioms Sarkozy.BudgetLinks.CompanionObligationsBL.nonempty_iff
 #print axioms Sarkozy.BudgetLinks.main_goal_rebased_bl
+
+-- Common finite assignments at the final exponent (November 18 revision).
+#print axioms Sarkozy.MainFinal.inv_le_logCellChord
+#print axioms Sarkozy.MainFinal.finalUpperAssignments_of_direct
+
+#print axioms Sarkozy.SecondOrder.direct_star_inputs_two_orders
+#print axioms Sarkozy.UpperCapsPaper.HistoricalSums.ll20_coefficient_le
+#print axioms Sarkozy.UpperCapsPaper.HistoricalSums.ll22_coefficient_le
+#print axioms Sarkozy.UpperCapsPaper.nonstarAnchorTables_of_partition
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL20_first_star
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL22_first_star
+#print axioms Sarkozy.UpperCapsPaper.HistoricalPartition22.operator_bounds
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL20_first_nonstar
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL20_first_physical_cap
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL20_first_cap
+#print axioms Sarkozy.UpperCapsPaper.StarPivot.LL20_old_numerator
+#print axioms Sarkozy.ExtractionK.sk_dense_nonstar_leaf
+#print axioms Sarkozy.ExtractionK.sk_soft_collision_two_sided
+#print axioms Sarkozy.CliqueDeletion.prefixLaw_queryEq_small
+#print axioms Sarkozy.BlockRows.midDens_eq_ratio

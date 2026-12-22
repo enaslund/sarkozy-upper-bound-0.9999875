@@ -20,12 +20,18 @@ are exact, but the prime product in $M_0$ is left unevaluated and
 logarithms are asymptotic approximations, not interval
 certificates. Nothing in Parts~I--V depends on this appendix; it
 justifies only the comparison in the abstract and
-\cref{subsec:intro:new}. The computation is reproduced by a short
-standard-library program in the repository accompanying this paper
-(\path{analysis/openai_constant/compute_openai_constant.py}); rerunning
-it reproduces
-\path{analysis/openai_constant/openai_constant_results.json}
-byte for byte.
+\cref{subsec:intro:new}. The original research program
+\path{analysis/openai_constant/compute_openai_constant.py} and its reference
+output \path{analysis/openai_constant/openai_constant_results.json} are
+included with this revision. From the checkout root, run
+\begin{verbatim}
+cd analysis/openai_constant
+python3 compute_openai_constant.py --json /tmp/oa.json
+cmp /tmp/oa.json openai_constant_results.json
+\end{verbatim}
+The output reproduces the reference JSON byte for byte.
+\Cref{eq:oa:symbolic,eq:oa:logP,eq:oa:tower} give the formulas used for
+the comparison.
 
 \paragraph{Result.}
 For this specialization the exponent is, symbolically,
@@ -43,7 +49,7 @@ proved below,
 \begin{equation}\label{eq:oa:tower}
   \eps_{\mathrm{OA}}=2^{-2^{X}},\qquad
   X=96e_0+16\log_2e_0+\log_2\frac{23}{\ln2}+176+o(1)
-   =96e_0+307462.2929\ldots,
+ \simeq96e_0+307462.2929,
 \end{equation}
 where
 \begin{equation}\label{eq:oa:e0}
@@ -72,9 +78,8 @@ magnitude on a double-logarithmic scale, so \eqref{eq:oa:decimal}
 should always be quoted with them, or as
 $\log_{10}\log_{10}\log_{10}(1/\eps_{\mathrm{OA}})\approx5782.77$.
 Using the exact good-residue proportion $\rho$ in place of
-$\rho\ge M_0^{-23}$ changes only the additive constant in $X$ (to
-$96e_0+288250.69\ldots$); the tower height and leading term $96e_0$
-are unchanged.
+$\rho\ge M_0^{-23}$ gives $X=96e_0+288250.69\ldots$ at the displayed parameters.
+The tower height and leading term $96e_0$ agree in both estimates.
 
 \subsection{The fixed construction}\label{subsec:oa:fixed}
 
@@ -159,7 +164,9 @@ with $r_{\rm OA}=1-\tfrac34\rho$ (not the $r=K/2$ above), and
 then $\eps_{\mathrm{OA}}=a_0/d$. The
 analytic entry alone would give
 $\sigma_0/(2d)=1.711\ldots\cdot10^{-7674}$, enormous compared with
-the residue entry, so the third entry is the minimum. Hence
+the residue entry evaluated at the guaranteed $\rho_0=M_0^{-23}$.
+Using $\rho_0$ gives the admissible exponent in \eqref{eq:oa:symbolic}.
+For this choice the third entry is the minimum and
 \[
   \log_2\frac1{\eps_{\mathrm{OA}}}
    =23\log_2M_0+\log_2d+\log_2\frac{16}3+\log_2\ln M_0
@@ -176,11 +183,11 @@ the second comes from the additive logarithmic terms before taking
 the outer logarithm. Together with \eqref{eq:oa:logP}, these are
 $o(1)$ in \eqref{eq:oa:tower}. Converting bases gives
 $\log_{10}\log_{10}\log_{10}(1/\eps_{\mathrm{OA}})
-=5782.7652891675\ldots$, i.e.\ \eqref{eq:oa:decimal}; at the
-displayed values the omitted asymptotic corrections change this
-triple logarithm by about $10^{-5779}$ (the program's estimate,
-not an interval enclosure), so the quoted $5782.77$ is
-unaffected.
+\approx5782.7652891675$, as in \eqref{eq:oa:decimal}; at the
+displayed values the retained terms beyond $96e_0$ in
+\eqref{eq:oa:tower} change the triple logarithm by about
+$6.90\cdot10^{-5779}$. They leave the displayed two-decimal value
+$5782.77$ unchanged.
 
 For comparison, the exact proportion is
 $\rho=8^{-23}\prod_{3\le p<P}R_{24}(p)$ with
@@ -191,10 +198,19 @@ $\rho=8^{-23}\prod_{3\le p<P}R_{24}(p)$ with
   \qquad\epsilon_p=(-1)^{(p-1)/2},
 \]
 the cycle-closing probability for $24$ uniform residue labels with
-nonzero-square increments. This gives
+nonzero-square increments. Modulo $8$ the initial label determines
+the other $23$ labels because each increment is $1$. The cycle closes
+since $8\mid24$. At an odd prime, Fourier expansion around the cycle
+gives the sum of the $24$th powers of the normalized Fourier
+coefficients of the nonzero-square indicator. The constant coefficient
+is $(p-1)/(2p)$ and the two nonconstant values are
+$(-1\pm G_p)/(2p)$, each with multiplicity $(p-1)/2$, where the
+quadratic Gauss sum satisfies $G_p^2=\epsilon_p p$.
+Expanding the two powers gives the displayed numerator. In particular
+$R_{24}(p)=2^{-24}(1-1/p)^{24}+O(p^{-11})$, which gives
 $\log_2(1/\rho)=24\pi(P)+O(\log\log P)$ and therefore
-$X=96e_0+288250.69\ldots$ in place of \eqref{eq:oa:tower}: the
-same tower with a different additive constant, invisible in
+$X=96e_0+15\log_2 e_0+176+\log_2(24/(96\ln 2))+o(1)$.
+At the displayed parameters the offset is $288250.69\ldots$, invisible in
 \eqref{eq:oa:decimal} at the displayed precision.
 
 The implied constants in their Propositions~6.1, 7.2, 8.2 and~9.1

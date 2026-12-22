@@ -45,9 +45,12 @@ as \cref{prop:record:matching}. Explicitly, on a piece starting at $X$,
  \qquad
  \frac{\min(k_{{\rm L},i},k_{{\rm R},i})}{w_{{\rm D},i}H_i}\ge\sigma.
 \]
-The matching coefficient $q_i\ge w_{{\rm D},i}/(1+h_i)$ and
-$H_i\le H_*$ complete the checks. Both independent assemblies verify
-these inequalities piece by piece.
+For each physical piece $w_{{\rm S},i}=w_{{\rm D},i}$, $s_{E,i}\ge0$,
+and $a_{E,i}\ge1$ by the matching estimate of
+\cref{lem:record:exact-marginal-e}(ii). Hence
+$q_i=w_{{\rm S},i}(s_{E,i}+a_{E,i})\ge w_{{\rm D},i}
+\ge w_{{\rm D},i}/(1+h_B)$, as required at the block.
+The companion estimate uses $H_i\le H_*$.
 
 \begin{lemma}[Multiaffine allocation constants]\label{lem:joint-multiaffine}
 Put $l=1/R$, $u=1/2$, and, for $0\le k\le n$, put
@@ -210,9 +213,13 @@ F^nE,\ n=1,3,5&\sigma^n\zeta_{j+1}\ (j\le8),\quad\sigma^n\zeta_0\ \text{otherwis
 F^n,\ n=2,4,6&\sigma^n\rho^j\ (j\le10),\quad\sigma^n\ \text{in the tail}.
 \end{array}
 \]
-The $F^2$ entries are added. Every selected block cap is at least $2$.
-The restoration formulas therefore bound a selected-pair gain by $1/4$;
-the same bound holds coefficientwise on each matching background.
+The $F^2$ entries are added. At the selected exponent the assigned piece
+caps $C_i=e^{2aL_i}$ exceed $2$ by \cref{lem:piece-caps,tab:data:piece-values}.
+For a selected pair of pattern $m$, its cap $C_m$ thus exceeds $4$.
+Since $\ell_m\le1$, the margins in \eqref{eq:variance:margins} are
+at most $1/C_m\le1/4$. The coefficient on each additional matching
+background satisfies the same bound by \cref{prop:background-variance,lem:pool-coupons},
+using $\ell_{m+r}\le1$ and $C_r\ge1$.
 Subtract at most $\kappa_b/4$ for $F^2$ and aligned $E^2$,
 $\kappa_b/32$ for $F^4$, and the aligned $E^4$ cap divided by $32$.
 All $16\cdot12=192$ residuals $63(\kappa_b-\text{variance})-

@@ -4,8 +4,8 @@ Upload **[hexagon-standalone.tex](hexagon-standalone.tex)** to Hexagon under
 that exact filename. Its matching **[hexagon-standalone.pdf](hexagon-standalone.pdf)**
 is provided for inspection. No copying or renaming is required.
 
-The default export includes the complete 603-page paper, bibliography and vector
-diagram, with the same clickable contents, 291 bookmarks and 8,314 links as
+The default export includes the complete 612-page paper, bibliography and vector
+diagram, with the same clickable contents, 292 bookmarks and 8,435 links as
 [main.pdf](main.pdf). It retains the Unicode delimiter mappings, PDF 1.4
 compatibility settings, longtable repair and PDF bookmark text corrections.
 It needs standard TeX packages but no other manuscript files or shell escape.
@@ -13,9 +13,7 @@ It needs standard TeX packages but no other manuscript files or shell escape.
 The earlier navigation-free source and PDF are preserved byte-for-byte as
 **[hexagon-standalone-basic-file.tex](hexagon-standalone-basic-file.tex)** and
 [hexagon-standalone-basic-file.pdf](hexagon-standalone-basic-file.pdf).
-This is a frozen fallback: packaging checks its hashes and never overwrites it.
-Use the default `hexagon-standalone.tex` to try the richer PDF on Hexagon;
-upload only that file, not both alternatives together.
+These files document the pre-correction edition and retain the old Certificate 27.9. Packaging checks the archived hashes. Use the current `hexagon-standalone.tex` for submission.
 
 On 12 November the author reported that the Hexagon bug was fixed and requested
 restored navigation. The richer export is verified locally; its acceptance by
@@ -26,13 +24,12 @@ The editable manuscript remains in [main.tex](main.tex) and its modular inputs;
 [main.pdf](main.pdf) retains links and bookmarks for ordinary reading. The
 [hexagon-source.zip](hexagon-source.zip) is the modular source archive for
 reproducing that manuscript. Use the single-file export above for Hexagon.
-The normal packaging command rebuilds the default export; the basic fallback
-retains the earlier source and PDF.
+The normal packaging command rebuilds the default export; the archived basic export preserves the earlier edition.
 
 The export seeds references, table widths and contents on the first pass only.
 Ordinary auxiliary files are regenerated and take precedence on later passes.
-It compiles in two PDFLaTeX passes on the tested final TeX Live 2025 toolchain.
-The publication date remains 10 November 2026.
+It compiles in two PDFLaTeX passes on the tested Debian TeX Live toolchain.
+The manuscript is dated 21 November 2026.
 
 To regenerate and check the publication files from the repository root,
 with TeX Live, Poppler utilities and Python `pikepdf` available:
@@ -58,7 +55,7 @@ validation, not for compiling the exported TeX on Hexagon.
 The packaging command builds the manuscript, extracts and independently
 compiles the modular ZIP, then compiles the single-file upload in a clean
 directory with job name `paper` and shell escape disabled. The upload has
-603 pages and the same 2,345 label and citation records as the manuscript.
+612 pages and the same 2,355 label and citation records as the manuscript.
 Text comparisons remove whitespace only: inlining the diagram can affect
 spatial extraction heuristics. Every link and bookmark must match `main.pdf`
 in its source page, title and target as applicable; every internal destination
@@ -90,18 +87,19 @@ export's own build, text, reference and navigation checks. The frozen fallback
 retains its original verification receipt and original exporter hash. These
 tools prepare local files; they do not submit a deposit or contact Hexagon.
 
-Validation uses final TeX Live 2025: pdfTeX 1.40.28, LaTeX 2025-11-01,
-L3 2026-01-19 and longtable v4.24, matching the hosted log. Final manuscript and
+This build used pdfTeX 1.40.26, LaTeX 2024-11-01, L3 2025-01-18 and
+longtable v4.22 on Debian. Final manuscript and
 upload logs have no package warnings, undefined references, duplicate labels
-or overfull boxes. The 20 underfull horizontal and 43 underfull vertical boxes
-are unchanged layout diagnostics and have not been suppressed. The separate
+or overfull boxes. The build records 23 underfull horizontal and 39 underfull vertical boxes. The separate
 diagram build reports disabled shell escape; it needs no external conversion.
 That warning is absent from the single-file upload.
 
 The earlier PDF 1.4 settings, bookmark text alternatives, `\frac` replacements,
 disabled automatic EPS conversion and
 [longtable finite-shrink repair](https://github.com/latex3/latex2e/issues/1907)
-remain in place. The mathematical content and proof-review scope are unchanged.
+remain in place. The current manuscript specifies the norm and mean vertex
+orders for Certificate 27.9. Its partition and row calculations are reproducible
+from the checkout. [Certificate 27.9 verifier](../certificates/root_caps/README.md)
 
 The source archive contains only manuscript sources, bibliography and the
 vector diagram. Lean material is distributed separately in the repository.

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ClosingChallenge",
+  "solution_module": "ClosingSolution",
+  "theorem_names": [
+    "Sarkozy.ClosingCriterion.cardinality_of_six_query_estimates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

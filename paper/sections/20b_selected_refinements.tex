@@ -795,22 +795,23 @@ Distinct supports use a matching or three-edge path; equal
 supports use the restricted $K_{2,2}$ estimate. Output and
 auxiliary distinctness are both retained.
 
-If the two maps obtained from the core part of $A$ have the
-property of the preceding paragraph (norm $O(r)$ after one free
-transform) on both halves, write the modulated rectangles
-(rectangles $A$ with left and right multiplication operators
-$M_f,M_g$ by the displayed private multiplier functions $f,g$
-and their reflected counterparts $\tilde f,\tilde g$) as
-$B_{st}=M_fAM_g$ and
-$D_{st}=M_{\tilde f}AM_{\tilde g}$. The private multipliers have
+If the raw two-auxiliary core maps on both halves have the
+$O(q)$ bound of the preceding paragraph, write the modulated rectangles
+using the raw core multipliers $f_{st},\tilde f_{st}$ on the output
+and private multipliers $g_{st},\tilde g_{st}$ on the input as
+$B_{st}=M_{f_{st}}AM_{g_{st}}$ and
+$D_{st}=M_{\tilde f_{st}}AM_{\tilde g_{st}}$. Here
+$\mathbb E_{s\ne t}$ denotes the expectation over independent uniform
+$s,t$ with the indicator $\one_{s\ne t}$. The private multipliers have
 modulus at most one, so positive Gram Schur order gives
 \begin{equation}\label{eq:merge-local-I-24}
  \left\|\mathbb E_{s\ne t}B_{st}B_{st}^*\right\|
  \le256a_\infty\|F_{\rm core}\|^2=O(q^2),
 \end{equation}
-where $F_{\rm core}$ is the core synthesis operator of
-\eqref{eq:merge-local-I-23}; and the same for $D$. Operator Cauchy--Schwarz bounds
-$\mathbb E B_{st}\otimes D_{st}^*$ by $O(q^2)$, with the private
+where $(F_{\rm core}u)(C)=\mathbb E_{s\ne t} f_{st}(C)u(s,t)$
+is the off-diagonal raw core map. The same bound holds for $D$
+with $\tilde f_{st}$. Operator Cauchy--Schwarz bounds
+$\mathbb E_{s\ne t} B_{st}\otimes D_{st}^*$ by $O(q^2)$, with the private
 swap unchanged. Division by the score-square normalization $q$
 gives $O(q)$. If both private maps instead have the property,
 use the input Grams and the column bound. Exact support
@@ -941,8 +942,10 @@ $(k-1)r$ for odd degree, before dividing by $r$.
 
 \begin{lemma}[Admissibility of the coherent root]
 \label{lem:imp:coherent39-law}
+Suppose the uniform labelling law of $G_{\rm L,2}$ exists at the
+prime $p\equiv3\pmod4$, as it does throughout the middle range by (S1).
 For every rational $t\ge0$ and every $\eta>0$, normalize
-$\eta+(1+tH_{\mathcal D_{39}})^2$ against the old physical root at the prime $p\equiv3\pmod4$ fixed above.
+$\eta+(1+tH_{\mathcal D_{39}})^2$ against this law.
 The resulting probability law has exactly the old root's support
 and accepts the six queries. It is invariant under the three
 chamber reflections $j\mapsto2a-1-j$, $a=0,1,2$, the rotation
@@ -1020,9 +1023,8 @@ labels to be distinct, at cost $1+O(q)$. Each component has
  \Phi=J+rFM_0F^*+E,\quad \|E\|=O(q),\qquad
  M_0=\begin{pmatrix}iD_0&-I_3\\-I_3&0\end{pmatrix},
 \end{equation}
-where $F$ is the synthesis operator assembled from the six
-feature maps of the preceding paragraph. Its arms (factors) are
-the three evaluations and three pair stars.
+where $F$ is the synthesis operator assembled from the three
+evaluations and three pair stars of the triangle.
 The six omitted pair means give $+6qJ$, included in $E$.
 There is no higher/higher edge.
 
@@ -1049,9 +1051,10 @@ For this particular dictionary, collecting all one-sided
 symmetric differences gives thirty pair supports of total
 absolute coefficient mass $8/25$. After conditioning the
 half to be six-distinct, every such raw trace is exactly
-$-q$. Therefore at either cut the full covariance, in the
-fixed induced-half chart, is, writing $K$ for the tensor square
-of the layer-cut kernel,
+$-q$. Write $K$ for the soft kernel at the chosen cut in its fixed
+six-distinct induced-half chart, obtained from $\Phi\otimes\Phi$ at
+the layer cut and $T[A,A]$ at the chamber cut. At either cut the full
+covariance satisfies
 \begin{equation}\label{eq:merge-local-I-33}
  K\odot H^2=\sigma K+O(q).
 \end{equation}
@@ -1074,18 +1077,20 @@ between bounded product maps; $E$/rank has free raw
 transforms and $E$/$E$ costs $O(\|E\|^2/r)$.
 Hence $K\odot H=H+O(q)$ on the induced half.
 
-The real vector space spanned by the real and imaginary parts
-of the layer feature functions that occur (the active layer
-realification) has dimension $54$; rational
-elimination proves coefficient $219/100$. Its raw-mean
+On each nonzero auxiliary Fourier mode there are $27$ active
+feature indices. The realification of their Hermitian coefficient
+matrix has size $54$; rational elimination proves coefficient
+$219/100$. The separate raw-mean
 coefficient matrix is bounded below by $-21/100$.
 Group mean arms by the singleton or pair in one triangle.
-The normalized six-arm nonconstant Gram is $I+O(r)$;
-the three pair constant images add only $3q^2J$ before
-normalization. Fixed opposite-triangle character Grams
-are $I+O(r)$, so the complete mean frame is $I+O(r)$.
-Its invariant negative coefficient is below
-$\lambda(21/100)<1$. Thus no invariant sector is omitted.
+The raw six-arm synthesis, including the three constant pair
+images, and the fixed opposite-triangle character Gram give the
+mean-frame upper bound $1+O(r)$ by \eqref{eq:merge-local-I-41}
+below. The actual stars act on the orthogonal complement of the
+translation-invariant functions by \cref{lem:general-star};
+the raw means are translation invariant. The invariant sector
+therefore has leading negative coefficient at most
+$\lambda(21/100)<1$.
 Physical collision deletion, positivity and actual-marginal
 transport follow exactly as in the physical-completion argument above:
 all retained half supports still have size at least three.
@@ -1167,11 +1172,9 @@ of the final price in $t$ is needed.
 \label{imp:local:finite-coherent-layer-section}
 
 We now evaluate the layer-cut bound for the same $39$-trace law
-numerically. All norms in this subsection are taken in $L^2$ of
-the fixed uniform half law (the fixed chart), not in the tilted
-law's own marginal; the passage from the chart to the actual
-marginal was already bounded in the transport estimates above, so
-no extra factor for that change of measure is charged here.
+numerically. All norms in this subsection use the uniform law of the
+induced layer half graph. This is the reference whose diagonal appears
+in the layer completion inequality (\cref{rem:fold-pairing}).
 Fix $0\le t\le12/5$ and keep $\eta=1/100$, $L=13/5$,
 $\sigma=13/75$ and $z=z(t)=1+\eta+t^2\sigma$ from
 \cref{imp:local:coherent-parameter}.
@@ -1324,24 +1327,56 @@ The finite actual-star Gram is at most $1+182r$.
 Indeed every conditional vertex has at least $(p-11)/4$
 choices, and the common actual-star identities give
 off-diagonal Gram entries at most $7r$ among 27 active arms.
-The fifteen mean arms have Gram at most
+To bound the fifteen mean arms, let $a,b$ run over the three
+singletons and three pairs of their respective triangles. Extend
+the fifteen coefficients $v_{ab}$ by zero to all $36$ pairs. With
+$x,y$ the two independent triangles, the normalized arm is
+$M_{ab}(x,y)=r^{-1}\E_s\psi_a(s,x)\psi_b(s,y)$. Fix $y$ and
+put $h_a(s)=\sum_b v_{ab}\psi_b(s,y)$. On the first triangle
+split each $h_a$ into its constant and mean-zero parts. For a
+singleton the latter enters its evaluation feature through the
+Paley transform of norm $r$. For a pair it enters the feature
+$W_a/r$ with factor $r$. These images have mean zero by
+\cref{lem:general-star}. On constant inputs the singletons vanish
+and each pair gives $-q\E_s h_a$ by \eqref{eq:two-root}.
+By orthogonality of the two outputs and the six-feature bound
+$(1+5r)I$ in (L1) of \cref{subsec:positive-root-layer},
+\[
+ \Big\|\sum_a\E_s\psi_a(s,x)h_a(s)\Big\|_{L^2_x}^2
+ \le q(1+5r)\sum_a\|h_a-\E_s h_a\|_2^2
+       +3q^2\sum_a|\E_s h_a|^2
+ \le q(1+5r)\sum_a\|h_a\|_2^2 .
+\]
+For fixed injective $y$ the six characters $\psi_b(\cdot,y)$
+have squared norms at most one. Two distinct supports have a
+nonempty symmetric difference of size at most three and at most
+one common label. The Weil bound on the symmetric difference and
+the possible missing label bound their inner product by $2r+q$.
+The row-sum bound thus gives
+$\sum_a\|h_a\|_2^2\le(1+10r+5q)\sum_{a,b}|v_{ab}|^2$.
+Average over $y$, divide by $r^2=q$, and restrict the nonnegative
+squared sum to the six-distinct event of probability at least
+$1-9q$. The Gram of the normalized $M_{ab}$ on the actual half
+therefore has upper bound
 \begin{equation}\label{eq:merge-local-I-41}
- \frac{(1+5r)(1+10r+5q)}{1-9q}\le1+16r:
+ \frac{(1+5r)(1+10r+5q)}{1-9q}\le1+16r .
 \end{equation}
-grouping by singleton/pair support in one triangle, using its
-raw six-arm frame, and then using the pointwise character Gram of
-the other triangle. Both are bounded by $\Gamma$.
+The last inequality follows from $64r+169r^2\le1$ for
+$p\ge2^{32}$. Both frame bounds are at most $\Gamma$.
 
 Each mean arm has expectation at most $100q/h$.
 Before half conditioning its raw mean is zero when the support
 meets the two triangles in $1$ and $2$ labels, and $q^2$ when it meets them in $2$ and $2$ labels. Removing nine equalities
 costs $27qr$, except complete two-pair cancellation of
 probability at most $18q^2$; division by $r h$ gives
-$(27+19r)q/h<100q/h$. With mean synthesis norm at most two,
-coefficient norm at most $\sqrt\sigma<1/2$, and fifteen
-arms, centering the raw-mean contribution to $2tH$ costs
-less than $10q$. Nonconstant auxiliary arms already kill
-constants by translation invariance.
+$(27+19r)q/h<100q/h$. Thus the constant projection of the
+synthesis $M$ has norm at most $\sqrt{15}\,100q/h$. Replacing
+$2trMCM^*$ by its double centring costs at most
+$4tr\|\Jproj M\|\|C\|\|M\|<10q$, since $t\le12/5$,
+$r\le2^{-16}$, $\|C\|\le\sqrt\sigma<1/2$ and $\|M\|\le2$.
+The centred mean arms still act on translation-invariant
+functions, while the nonconstant auxiliary arms act on their
+orthogonal complement.
 
 We have therefore proved the exact decomposition
 $T_{\rm raw}=zJ+L_{\rm cen}+R$ with
@@ -1514,9 +1549,9 @@ The inherited positive endpoint majorants give
  \qquad \|K_\nu-J\|<15r.
 \]
 For higher core supports $S,T$, split the normalized product map by
-the constant diagonal vector
-$e_0=(p1_{u=v}-1)/\sqrt{p-1}$, its mean-zero diagonal, and its
-off-diagonal complement.  Set
+the orthogonal complement of the projected diagonal, its mean-zero
+diagonal, and the constant diagonal vector $e_0=(p1_{u=v}-1)/\sqrt{p-1}$,
+in that order.  Set
 \begin{gather*}
  b_1=0,\quad b_2=q,\quad b_3=2r,\quad b_4=2r+q,\\
  D_2=\frac2{1-q},\quad

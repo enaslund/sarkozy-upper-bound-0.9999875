@@ -63,7 +63,7 @@ the same laws for both classes of primes (a map law, two middle arrays, a
 three-depth high range); small primes in the index with generic bounds
 & class one: a square-clique prefix; class three: a twelve-label middle law
 and a two-layer $72$-slot upper law; small class-three primes in the index
-with the exact square-shift contraction
+with a square-increment law on each prime power, bounded at each conductor depth
 & \cref{subsec:walk:blocks,subsec:walk:bracket,subsec:walk:analytic}\\
 \bottomrule
 \end{tabular}
@@ -283,13 +283,13 @@ $dx/(2L)$ blocks start in $[x,x+dx]$, and heuristically
  c\,\frac{e^{2aL}}{2L}\,\log\frac{\Pthree}{Q_3}.
 \]
 The factor $e^{2aL}/L$ is least at $L=1/(2a)$, where the total is
-about $c\,a\,e\log(\Pthree/Q_3)$ and grows linearly with $a$. Hence
-$a$ is limited by the local constants $c$: every price grows with $a$
-through $q_\Blk^{2a}$, and $a$ can be raised only by lowering a local
-constant. At the baseline parameters $e^{2aL}\log(\Pthree/Q_3)/(2L)$
+about $c\,a\,e\log(\Pthree/Q_3)$ and grows linearly with $a$.
+For fixed middle laws a larger $a$ increases the selection factor
+$q_\Blk^{2a}$, so a smaller $c$ offsets part of this cost.
+At the baseline parameters $e^{2aL}\log(\Pthree/Q_3)/(2L)$
 is about $0.039$, against about $0.33$ for single primes. The
-construction uses $L=570$, close to $1/(2a)\approx562.8$
-(\cref{def:record:exact-blocks}); although every block satisfies $\log q_\Blk\le L$,
+middle construction uses $L=570$, close to $1/(2a)\approx562.8$
+(\cref{def:record:exact-blocks}); although every middle block satisfies $\log q_\Blk\le L$,
 the local laws are verified at the slightly larger bound
 $L_{\rm loc}=585$, hence with the prime-count cap
 $\lfloor L_{\rm loc}/\log X\rfloor$, so they hold on every block
@@ -591,7 +591,8 @@ the middle and upper laws for class three
 exact identities used throughout: the density ratios of the rows, the Paley
 identities $\mathsf C^*=-\mathsf C$, $\mathsf C\mathsf C^*=pI-\Jall$ of the
 channels of the fold records (\cref{lem:square-shift}(c)), and the exact
-contraction of the index (\cref{subsec:walk:analytic}).
+strict-square contraction used in the single-level comparison product
+(\cref{subsec:walk:analytic}).
 
 \subsection{The crude bound exceeds \texorpdfstring{$1$}{1}: five sharper inequalities}
 \label{subsec:walk:accounting}
@@ -709,8 +710,8 @@ averaged comparison needs only $\gamma\beta/2-72\delta>\sigma$;
 summing the raw errors over the small selections in the improved
 induction uses the additional $\tau$ allowance in (S1), as proved in
 \cref{prop:density:production}. The
-actual-square kernel for Fourier cutoffs up to $N^{1/20}$ and prime-power
-moduli (\cref{app:kernel20}) allows $\sigma=1/825$; the prime powers are needed
+actual-square kernel at cutoff $H=N^{1/40}$, with moduli up to $N^{1/20}$
+(\cref{app:kernel20}), allows $\sigma=1/825$; the prime powers are needed
 by the square-clique prefix.
 
 \paragraph{The least square step.}
@@ -733,7 +734,7 @@ all the proof requires; the convexity calculation in
 \cref{rem:index-convexity} guides its choice.
 
 \paragraph{Square shifts at every conductor depth.}
-At the first odd-prime level the exact square-shift contraction is
+For the single-level strict-square law at a class-three prime the exact contraction is
 $\sqrt{p+1}/(p-1)$, optimal among doubly stochastic matrices on the
 strict-square transitions (\cref{lem:square-shift}(b)). This single-level
 optimality does not rule out a better distribution across conductor depths.

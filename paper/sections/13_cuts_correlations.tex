@@ -260,14 +260,18 @@ $\phi(U^+)=U'^+$ and $\phi\circ\vartheta=\vartheta'\circ\phi$. Then
 $y\mapsto y\circ\phi^{-1}$ is a bijection
 $\operatorname{Inj}_p(G)\to\operatorname{Inj}_p(G')$ which maps the halves
 $(x,x')$ of $y$ to the halves $(x\circ\phi^{-1},x'\circ\phi^{-1})$ of
-$y\circ\phi^{-1}$. Consequently $\Phi F(\xi)=F(\xi\circ\phi)$ defines a
+$y\circ\phi^{-1}$. Suppose further that $\operatorname{Inj}_p(G)$ is
+nonempty, for each prime under consideration. The bijection gives the
+same property for $G'$, and the restrictions of a full labelling supply
+half labellings for both graphs. Then $\Phi F(\xi)=F(\xi\circ\phi)$ defines a
 unitary operator $L^2(\mu_p)\to L^2(\mu'_p)$ with $\Phi\Op\Phi^*=\Op'$ and
 $\Phi\varrho=\varrho'$; $\Phi$ maps the functions of the labels of
 $A\subseteq U^+$ onto the functions of the labels of $\phi(A)$, so the
 compressions of $\Op$ and $\Op'$ to corresponding subspaces are unitarily
 equivalent; the same holds over a block of primes with $\bigotimes_p\Phi$; and
-if $\phi$ maps $\mathfrak o$ to a deletion order $\mathfrak o'$, the row ratios
-agree. In particular, if $\phi$ is an automorphism of $G$, the cut operators of
+if $\phi$ maps $\mathfrak o$ to a deletion order $\mathfrak o'$, the
+corresponding deletion degrees agree. Under \textup{(S1)} the row ratios
+of \eqref{eq:spec:Rcut} are therefore defined and agree. In particular, if $\phi$ is an automorphism of $G$, the cut operators of
 $\lambda_p(G)$ at the cuts $(U^+,\vartheta)$ and
 $(\phi(U^+),\phi\vartheta\phi^{-1})$ are unitarily equivalent.
 \end{lemma}
@@ -301,8 +305,9 @@ gives the matching lower envelope; and for an operator commuting with
 translations the centred bound may be split between the translation-invariant
 functions and their complement. The envelopes at the primes of a block
 tensorize, the upper envelopes contributing the factor $\prod_p(1+c^+/p)\le\exp(c^+\sum_p1/p)$ (\cref{lem:spec:tensorcomp}). The operators $\Op$ act on
-the reference half law and are not Markov: their upper spectrum exceeds $1$ by
-about $c^+/p$, and that excess is the source of the inflation factor. Markov operators of
+the reference half law. Their actual marginals can differ from that
+reference, so the upper bound allows an excess $c^+/p$ above $1$ at
+each prime. Multiplying these upper bounds gives the inflation factor. Markov operators of
 couplings, taken in their actual marginals, pay only the maximum of their
 factors under tensor products (\cref{lem:sector}(c)); this is one reason why the
 comparison records of Part~V keep their actual marginals. Two more tools
@@ -379,7 +384,7 @@ self-adjoint operator on $L^2(\nu)$ with $\ip\one{A\one}=1$.
   $A\preceq(1+\hat\eps^2/(1-\hat\eps))I$.
 \item[\textup{(c)}] \emph{(All primes above a threshold.)} Suppose that for every prime
   $p\ge p_0$ an operator $A=A_p$ as above satisfies (a) with $e=e(r)$ and
-  $\beta=gr$, where $e(r)/r$ is nondecreasing in $r=p^{-1/2}$ and $gr_0<1$,
+  $\beta=gr$ for a fixed $g\ge0$, where $e(r)/r$ is nondecreasing in $r=p^{-1/2}$ and $gr_0<1$,
   $r_0=p_0^{-1/2}$. Then $A_p\preceq(1+B^+/p)I$ for every prime $p\ge p_0$,
   with $B^+=p_0\,e(r_0)^2/(1-gr_0)$.
 \end{enumerate}
@@ -435,9 +440,11 @@ $A\preceq\big(1+v^2/(1-d-v^2)\big)I$ when $d+v^2<1$.
 With (a), parts (a$'$) and (a$''$) give the two-sided caps
 $-gp^{-1/2}I\preceq T_p\preceq(1+c^+/p)I$ of the cuts whose centred blocks are
 bounded directly: (a$''$) gives the upper cap of the cut L20 of the uniform root
-(\cref{subsec:middle-l20}); (a) and (a$'$) give both caps of the chamber cut of a
-positive root on one of the seven middle intervals with least prime at least $2^{30}$ (\cref{prop:root-chamber}), and (a) the
-upper cap of its layer cut (\cref{prop:root-layer}); and (a$'$) gives the lower
+(\cref{subsec:middle-l20}); (a) and (a$'$) give both chamber caps on the six
+individual-square intervals from $2^{30}$, and (a) gives the upper layer cap
+(\cref{prop:root-chamber,prop:root-layer}). The coherent interval from $2^{45}$
+uses \cref{imp:env:finite-coherent-chamber,imp:local:finite-coherent-layer}.
+Part (a$'$) gives the lower
 caps of the merge and constant compressions of the upper range
 (\cref{prop:observed-caps}). At the cut L20 the
 group of (a$''$) is the group of simultaneous translations of all labels: it
@@ -1190,7 +1197,7 @@ and let $P_0$ denote the projections onto the mean-zero functions.
   $\varrho_L\ge e^{-l_L}$ and $\varrho_R\ge e^{-l_R}$. Then for $f,h$ centred
   under the marginals of $\pi$,
   \[
-    \frac{\ip f{Kh}}z=\frac{\ip f{P_0KP_0h}}z-\ip{\varrho_L-\one}f\ip{\varrho_R-\one}h,
+    \frac{\ip f{Kh}}z=\frac{\ip f{P_0KP_0h}}z-\ip f{\varrho_L-\one}\ip{\varrho_R-\one}h,
   \]
   and the maximal correlation of $\pi$ is at most
   \[
@@ -1217,16 +1224,17 @@ $b=-\ip{\varrho_R-\one}{h_0}$ and $\mathfrak b(\one,h_0)=-b$. Hence
 $\mathfrak b(f,h)=\mathfrak b(f_0,h_0)+b\,\mathfrak b(f_0,\one)+a\,\mathfrak
 b(\one,h_0)+ab=\mathfrak b(f_0,h_0)-ab$.
 
-(b) Apply (a) to $\mathfrak b(f,h)=\ip f{Kh}/z$: then $\mathfrak b(\one,\one)=1$,
+(b) Extend the real bilinear identity (a) sesquilinearly, with the first
+argument conjugated, and apply it to $\mathfrak b(f,h)=\ip f{Kh}/z$: then $\mathfrak b(\one,\one)=1$,
 $\mathfrak b(f,\one)=\ip f{K\one}/z$, so $\varrho_L=K\one/z$ and
 $\varrho_L-\one=P_0K\one/z$ (because $\E_{\mu_X}K\one=z$), and $\mathfrak
 b(P_0f,P_0h)=\ip f{P_0KP_0h}/z$; moreover $\ip{\varrho_L-\one}{P_0f}=
 \ip{\varrho_L-\one}f$. The centring conditions of (a) are the centring of $f$,
 $h$ under the marginals of $\pi$. With $z\ge1-\eps$,
 $\norm{\varrho_L-\one}\le M_L/(1-\eps)$ and $\norm{\varrho_R-\one}\le
-M_R/(1-\eps)$, so $|\int f(x)h(y)\,d\pi|=|\mathfrak b(f,h)|\le\big(\frac
+M_R/(1-\eps)$, so $|\int \overline{f(x)}h(y)\,d\pi|=|\mathfrak b(f,h)|\le\big(\frac
 c{1-\eps}+\frac{M_LM_R}{(1-\eps)^2}\big)\norm f_{\mu_X}\norm h_{\mu_Y}$. Finally
-$\norm f^2_{\mu_X}\le e^{l_L}\E_{\mu_X}[\varrho_Lf^2]$, the squared norm of $f$
+$\norm f^2_{\mu_X}\le e^{l_L}\E_{\mu_X}[\varrho_L|f|^2]$, the squared norm of $f$
 under the left marginal of $\pi$, and likewise for $h$.
 
 (c) $\varrho_k=\one+m_k/z_k$ by (b), and
@@ -1396,7 +1404,7 @@ every $T_i\one$ having mean one, its chi-square is
 $\prod_i(1+\norm{T_i\one-\one}^2)-1$ (\cref{lem:sector}(f)).
 \end{proof}
 
-\Cref{prop:root-chamber} applies the lemma to the positive roots of the late
+\Cref{prop:root-chamber} applies the lemma to the six individual-square
 middle pieces (\cref{def:positive-root}), with $\eta_j=\Hs j$ and
 $c_V=1$ for the mean of the individual squares, and the parameters of the
 selected laws. The square-of-the-mean option is a second instance of the same

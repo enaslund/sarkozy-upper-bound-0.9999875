@@ -28,9 +28,10 @@ memorised here.
 \paragraph{The method.}
 The criteria split $L^2(\mu)$ into the constants, the \emph{degree-one space}
 $\mathcal V$ of sums of mean-zero functions of one label, and the rest.
-Fourier analysis diagonalizes $\Op$ on $\mathcal V$: on the mode
-$\xi$ it acts as $r\Azero(\xi)$ up to an error of operator norm
-$O(r^2)$, quantified in \cref{subsec:spec:degone}, where
+Fourier analysis separates the quadratic form of $\Op$ on $\mathcal V$
+into modes. In the coordinate features of mode $\xi\ne0$ its matrix is
+$r\Azero(\xi)$ up to an error of operator norm $O(r^2)$,
+quantified in \cref{subsec:spec:degone}, where
 $\Azero(\xi)=\chi(\xi)\eps_G\Delta^E$ is the
 signed matrix of the cross edges (\cref{subsec:spec:fourier,subsec:spec:degone}).
 The coupling of $\mathcal V$ to the rest is controlled by a Gram matrix of the
@@ -1762,8 +1763,11 @@ The three applications evaluate the same test and differ only in the inputs.
   and L10 of the uniform graph laws. The cuts F21 and L20 are computed as well,
   but the middle uses for F21 the negative cap $k_{\rm D}$ of the reference fold
   record (\cref{lem:old-f-law}, \cref{cert:record:old-f-cap}) and for L20 the caps
-  of \cref{subsec:middle-l20}, from the complete actual stars; on the three late middle pieces the two-layer root is a positive reweighting of the uniform root (the tilted law of \cref{sec:positive-roots}), and its cuts L20 and L21 have the
-  caps of \cref{prop:root-chamber,prop:root-layer}.
+  of \cref{subsec:middle-l20}, from the complete actual stars. On the seven
+  late middle pieces the two-layer root is reweighted as in \cref{def:positive-root}.
+  For its L20 and L21 cuts the six individual-square pieces use the caps of
+  \cref{prop:root-chamber,prop:root-layer}. The final coherent piece uses
+  \cref{imp:env:finite-coherent-chamber,imp:local:finite-coherent-layer}.
   The two grids of \cref{cert:layer12-grid} have $26$ and $9$ thresholds and
   $520$ and $180$ exact tests. $N_{\rm ns}$ from a compressed
   matching partition, $D_{\rm col}=D_{\rm nat}$ of \eqref{eq:collision-natural}, the standard

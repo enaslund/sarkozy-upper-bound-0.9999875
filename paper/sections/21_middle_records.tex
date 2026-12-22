@@ -1914,8 +1914,8 @@ replacement and the product source have symmetric and skew norms at most
 \[
  \begin{array}{c|cc}
  &\text{symmetric}&\text{skew}\\ \hline
- \text{mirror-edge replacement}&s_b&a_b\\
- \text{first-coordinate replacement}&d_b+\eta_b&\gamma_b.
+ \text{mirror-edge replacement}&s^{\rm G}_b&a^{\rm G}_b\\
+ \text{first-coordinate replacement}&d_b+\eta^{\rm G}_b&\gamma^{\rm G}_b.
  \end{array}
 \]
 All norms are relative to the product of the actual half laws $m_p$.
@@ -2001,8 +2001,8 @@ $r\le2^{-12}$ in their positive rational majorants; the other four
 follow directly after clearing denominators. All the bounds decrease
 with $p$. On singleton supports use the prime bounds. On a support of
 size at least two, the mirror difference has symmetric norm at most
-$\alpha_b^2+d_b^2\le5/b\le s_b$, and skew norm at most
-$\alpha_b^2\le4/b\le a_b$, since the source is self-adjoint. Further
+$(\alpha^{\rm G}_b)^2+d_b^2\le5/b\le s^{\rm G}_b$, and skew norm at most
+$(\alpha^{\rm G}_b)^2\le4/b\le a^{\rm G}_b$, since the source is self-adjoint. Further
 support factors are contractions. For the first-coordinate difference
 the corresponding bounds are $\rho_b^2+d_b^2$ and $\rho_b^2$.
 Taking the maximum over the orthogonal supports proves the block claims.
@@ -2083,7 +2083,9 @@ It is square-affine invariant, accepts all six queries and has the same
 uniform endpoint marginals. The two records give the same physical law,
 but both of their weights are retained.
 
-On uniform field $L^2$, the old and new operators are
+On uniform field $L^2$, put $\eta_p=1/(p-1)$,
+$\gamma_p=\sqrt p/(p-1)$ and $\rho_p=\sqrt{p+1}/(p-1)$.
+The old and new operators are
 $D_p=\Jproj-\eta_p(I-\Jproj)$ and
 $P_p=D_p+\frac p{p-1}K_p$, where
 $K_pf(a)=\E_b\chi(b-a)f(b)$, $K_p^*=-K_p$ and

@@ -4,11 +4,8 @@ For Hexagon, upload **[hexagon-standalone.tex](hexagon-standalone.tex)**.
 Its matching [PDF](hexagon-standalone.pdf) restores the clickable contents,
 bookmarks, cross-references, citations and external links from `main.pdf`,
 while retaining the compilation and Unicode text-extraction fixes.
-The previous basic upload is preserved unchanged as
-[hexagon-standalone-basic-file.tex](hexagon-standalone-basic-file.tex), with
-its [matching PDF](hexagon-standalone-basic-file.pdf). Upload one version only;
-no copying or renaming is required. See [PUBLICATION.md](PUBLICATION.md) for
-checks and build instructions.
+The archived basic export predates the November 18–19 mathematical corrections.
+Use the current standalone export above for submission. [Build instructions](PUBLICATION.md) · [Archived source](hexagon-standalone-basic-file.tex) · [Archived PDF](hexagon-standalone-basic-file.pdf)
 
 The downloaded `hexagon-preview-026c6d05e1a9.pdf` is historical diagnostic
 evidence: it lacks the Unicode repair and does not match the current local PDF.
@@ -35,9 +32,14 @@ Earlier numerical tables describe intermediate constructions and are retained
 as part of the manuscript. Source filenames retain their existing numbering;
 the input order in `main.tex` determines the printed order.
 
-The historical verification packages cited in the appendices are not part of
-this initial release. Their names are retained as references in the finished
-paper, rather than as runnable commands for this repository. The Lean
-companion is described separately in [lean/README.md](../lean/README.md).
+Run `make verify` in the repository root to compute the thirteen input
+intervals for Table 13 from the supplied construction data, check the printed
+tables and repeat both closing calculations. Run `make root-caps` to regenerate
+the historical nonstar partitions behind the grouped integer sums.
+[Verification guide](../research/README.md) · [Certificate 27.9](../certificates/root_caps/README.md) · [Lean companion](../lean/README.md)
+
+The dated paths in Appendix D describe the development of the proof. The
+companion includes the calculations needed for the current exponent.
+Historical checkpoints have their own data and separate verification records.
 
 See [PUBLICATION.md](PUBLICATION.md) for build and upload instructions.

@@ -798,8 +798,11 @@ for the retained leaf and histogram certificates below.
 \begin{remark}[What the proof uses]\label{rem:extraction-proof}
 (1) Only Steps 3 and 4 see the size $k$ of the witness, through the density of the
 witness labels and the norm of the witness kernel; the other steps use only the
-cover condition and the counts $s_v=t_v+h_v$. So witnesses of size three and four
-need no hypothesis beyond \cref{lem:matching:kernel}.
+cover condition and the counts $s_v=t_v+h_v$. For witnesses of size
+three and four the same extraction proof applies once the compressed
+kernel bound in \cref{lem:matching:extractionk} is supplied.
+\Cref{lem:matching:kernel}(b) supplies it when every strongly
+connected component has at most two vertices.
 (2) The cover may be chosen for each class. With $C_x=X\setminus V$ and
 $C_z=Z\setminus W$ no vertex is integrated. Integrated vertices may carry free
 pairs; only their coincidences with fixed labels of the other row produce the weight
@@ -1256,6 +1259,25 @@ $\mathcal I^+\times\mathcal I^+$.
 \item The same holds for the pinned rows of \cref{subsec:push:pinnedremainder}: the
  bounds of \cref{prop:pinned-extraction,prop:pinned-collision} hold when the cross
  factors are $1+D_{ij}\chi_{ij}$ with $|D_{ij}|\le1$.
+\item \emph{Two-sided supports.} More generally let the two halves carry the
+ same graph $G^+$ and law $\mu$, let $E\subseteq X\times Z$ be any set of cross
+ pairs, and allow any signs and $|D_e|\le1$ on $E$, including zero.
+ Write $N_Z(i)=\{j:(j,i)\in E\}$ and $N_X(i)=\{j:(i,j)\in E\}$.
+ Take $d=\Delta^+$ and assume $e_{d+\max_{i,S}|N_S(i)|}(p,2n)<1$,
+ where $S=X,Z$. Then \cref{cor:extraction-leaf}(a),(b) holds with the
+ side-specific $s_v=t_v+|H_v|$ of \cref{def:extraction:records} and the
+ following uniform leaf factors in both orientations:
+ \[
+ \mathsf f_{\rm m}(s)=\frac{1+e_s(p,n)+r^22^s n2^d}{1-\hat e},
+ \qquad
+ \mathsf f_\varrho(s)=\frac{1+e_s(p,2n)+r^22^s n2^{2d}}{1-\hat e}.
+ \]
+ For $S=Z,X$ compute $D_S$ by \eqref{eq:collision-natural} with
+ $N(i)=N_S(i)$, $r_i=|N_S(i)|$, $d_i=d^0_i+r_i$ and
+ $\mathrm{mg}(j,i)=\#\{i'\sim i:j\in N_S(i')\}$.
+ Then $\|T^D_{\rm coll}\|\le\sqrt{D_ZD_X}\le\max(D_Z,D_X)$.
+ These estimates apply at larger primes with the same endpoint rules
+ as (a),(b).
 \end{enumerate}
 In particular, let $E'\supseteq\{e\in E_\times:D_e\ne0\}$ be the set of cross pairs of
 spectral data with the same half graph $G^+$. As $D_e\chi(\varsigma_ey)=D'_e\chi(\varsigma'_ey)$
@@ -1286,9 +1308,30 @@ Schur's test is then applied with its row sums and its column sums; the column s
 the row sums of the soft kernel with the coefficient $D_{(j,k)}$ at the pair $(k,j)$,
 which is a soft kernel of the same spectral data (as in the proof of
 \cref{lem:spec:expansion}), so the same bound holds for both. The pinned rows are
-covered by the same four remarks; their collision bound already uses row and column
-sums. Only absolute values enter: every term of the expansion is bounded, and no
-monotonicity of a signed norm under the deletion of pairs is used.
+covered by the same four observations.
+
+For (d), the compressed partition of \cref{lem:advance:compressed-partition}
+allows arbitrary $E$. Use the actual row free partners for $v\in X$ and
+column free partners for $v\in Z$ in each leaf. In Steps 5--7 of
+\cref{lem:matching:extractionk} each merge count is bounded by the internal
+degree of the vertex whose earlier neighbours are tested: each of the at most
+$n$ exceptional labels contributes at most $2^d$ for an integrated vertex and
+$2^{2d}$ for a cover vertex (the latter has two such counts).
+Also $t_v\le d$ on either side. These are precisely the two displayed
+majorants. Step 8 applies Steps 5--7 on $E^{\mathsf T}$ with its transposed
+witness and cover, reversing the signs when the difference changes order.
+The witness digraph has the same strongly connected components, the two
+half laws are unchanged, and the new free degrees count the opposite
+incidences. Multiplying the two bounds supplies the leaf product with all
+four recorded orders. The fixed-partition argument of
+\cref{cor:extraction-leaf}(b) applies since both displayed factors increase
+with $r$. For coincidences, with the first tuple fixed, the proof of
+\cref{lem:oct24-collision}(a)--(d) conditions only on cross neighbours
+$N_Z(i)$ of the second tuple and yields the row bound $D_Z$.
+Fixing the second tuple gives $D_X$ by the identical count on
+$E^{\mathsf T}$. The convex expansion in (2) is uniform in the signs on each
+side. Schur's test on this nonnegative kernel gives the asserted bound.
+The same majorants apply when any unused coefficients are set to zero.
 \end{proof}
 
 \begin{corollary}[Incident weights at coincident vertices]\label{cor:incident-weights}

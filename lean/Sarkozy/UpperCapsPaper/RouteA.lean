@@ -33,12 +33,15 @@ Both kinds of anchor are Route A (`thm:spectral-criterion`) certificates at an e
 * **`rootAnchorsA_of_packages`**, **`nonrootAnchors_of_packages`** (proved): `RootAnchorsA` (the 9
   bands from `2⁵²`) and `NonrootAnchors` (the 10 nonroot anchors) from one package per anchor.
 
-What stays open in a package: the per-prime inputs (the paper's `prop:spec2:mucentre`,
-`cor:spec2:coupling` with the refined coupling inputs `Γ^loc_E` (`lem:push:localvariance`, which
-uses H4 through `thm:dl:H2`) and `ε^loc_H`; `cor:extraction-compressed` or the coefficient tables
-for `N_ns`), their admissibility, and the anchor numbers and matrices (the grids
-`upper_*_grid.json`, `class3_*caps.json`, replayed by `replay_upper_psd.py`,
-`review_class3_nonroot.py`).
+The hypotheses of `RouteAPackage` include the per-prime operator estimates (`inputs`),
+admissibility on the whole box (`admN` through `admεV`), and the finite anchor
+inequalities, including `htestp` and `htestm`. The uniform estimates use the conditional
+variance and star bounds of the paper and the physical nonstar extraction. For the finite
+calculations, `make root-caps` reconstructs the leaf sums and `make high-caps` derives
+the actual scalar bounds and checks both signs of each selected matrix from the physical
+graph. The latter also checks the layer cuts and the both-class tail data. The Python
+replay supplies external numerical evidence. Constructing these Lean package fields for
+the physical operators remains a formalization obligation.
 -/
 
 @[expose] public section

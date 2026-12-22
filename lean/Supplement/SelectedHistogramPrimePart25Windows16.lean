@@ -1,0 +1,457 @@
+module
+
+public import Supplement.SelectedHistogramPrimePart25Layout
+public import Supplement.SelectedHistogramSieveWindows
+
+@[expose] public section
+
+namespace Sarkozy.PaperNumbers.HistogramReplay.PrimePart25
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+
+private theorem slice128_0 : BitSieve.Slice trialDivisors layout 128 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_16384 : BitSieve.Slice trialDivisors layout 128 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_32768 : BitSieve.Slice trialDivisors layout 128 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_49152 : BitSieve.Slice trialDivisors layout 128 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_65536 : BitSieve.Slice trialDivisors layout 128 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_81920 : BitSieve.Slice trialDivisors layout 128 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_98304 : BitSieve.Slice trialDivisors layout 128 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_114688 : BitSieve.Slice trialDivisors layout 128 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_131072 : BitSieve.Slice trialDivisors layout 128 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_147456 : BitSieve.Slice trialDivisors layout 128 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_163840 : BitSieve.Slice trialDivisors layout 128 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_180224 : BitSieve.Slice trialDivisors layout 128 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_196608 : BitSieve.Slice trialDivisors layout 128 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_212992 : BitSieve.Slice trialDivisors layout 128 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_229376 : BitSieve.Slice trialDivisors layout 128 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice128_245760 : BitSieve.Slice trialDivisors layout 128 245760 10729 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask128 : layout.CheckedRange 128 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 256489) (by decide +kernel) ((((slice128_0.append slice128_16384).append (slice128_32768.append slice128_49152)).append ((slice128_65536.append slice128_81920).append (slice128_98304.append slice128_114688))).append (((slice128_131072.append slice128_147456).append (slice128_163840.append slice128_180224)).append ((slice128_196608.append slice128_212992).append (slice128_229376.append slice128_245760))))
+
+private theorem slice129_0 : BitSieve.Slice trialDivisors layout 129 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_16384 : BitSieve.Slice trialDivisors layout 129 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_32768 : BitSieve.Slice trialDivisors layout 129 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_49152 : BitSieve.Slice trialDivisors layout 129 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_65536 : BitSieve.Slice trialDivisors layout 129 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_81920 : BitSieve.Slice trialDivisors layout 129 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_98304 : BitSieve.Slice trialDivisors layout 129 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_114688 : BitSieve.Slice trialDivisors layout 129 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_131072 : BitSieve.Slice trialDivisors layout 129 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_147456 : BitSieve.Slice trialDivisors layout 129 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_163840 : BitSieve.Slice trialDivisors layout 129 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_180224 : BitSieve.Slice trialDivisors layout 129 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_196608 : BitSieve.Slice trialDivisors layout 129 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_212992 : BitSieve.Slice trialDivisors layout 129 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_229376 : BitSieve.Slice trialDivisors layout 129 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice129_245760 : BitSieve.Slice trialDivisors layout 129 245760 10986 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask129 : layout.CheckedRange 129 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 256746) (by decide +kernel) ((((slice129_0.append slice129_16384).append (slice129_32768.append slice129_49152)).append ((slice129_65536.append slice129_81920).append (slice129_98304.append slice129_114688))).append (((slice129_131072.append slice129_147456).append (slice129_163840.append slice129_180224)).append ((slice129_196608.append slice129_212992).append (slice129_229376.append slice129_245760))))
+
+private theorem slice130_0 : BitSieve.Slice trialDivisors layout 130 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_16384 : BitSieve.Slice trialDivisors layout 130 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_32768 : BitSieve.Slice trialDivisors layout 130 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_49152 : BitSieve.Slice trialDivisors layout 130 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_65536 : BitSieve.Slice trialDivisors layout 130 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_81920 : BitSieve.Slice trialDivisors layout 130 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_98304 : BitSieve.Slice trialDivisors layout 130 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_114688 : BitSieve.Slice trialDivisors layout 130 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_131072 : BitSieve.Slice trialDivisors layout 130 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_147456 : BitSieve.Slice trialDivisors layout 130 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_163840 : BitSieve.Slice trialDivisors layout 130 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_180224 : BitSieve.Slice trialDivisors layout 130 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_196608 : BitSieve.Slice trialDivisors layout 130 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_212992 : BitSieve.Slice trialDivisors layout 130 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_229376 : BitSieve.Slice trialDivisors layout 130 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice130_245760 : BitSieve.Slice trialDivisors layout 130 245760 11242 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask130 : layout.CheckedRange 130 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 257002) (by decide +kernel) ((((slice130_0.append slice130_16384).append (slice130_32768.append slice130_49152)).append ((slice130_65536.append slice130_81920).append (slice130_98304.append slice130_114688))).append (((slice130_131072.append slice130_147456).append (slice130_163840.append slice130_180224)).append ((slice130_196608.append slice130_212992).append (slice130_229376.append slice130_245760))))
+
+private theorem slice131_0 : BitSieve.Slice trialDivisors layout 131 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_16384 : BitSieve.Slice trialDivisors layout 131 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_32768 : BitSieve.Slice trialDivisors layout 131 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_49152 : BitSieve.Slice trialDivisors layout 131 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_65536 : BitSieve.Slice trialDivisors layout 131 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_81920 : BitSieve.Slice trialDivisors layout 131 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_98304 : BitSieve.Slice trialDivisors layout 131 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_114688 : BitSieve.Slice trialDivisors layout 131 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_131072 : BitSieve.Slice trialDivisors layout 131 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_147456 : BitSieve.Slice trialDivisors layout 131 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_163840 : BitSieve.Slice trialDivisors layout 131 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_180224 : BitSieve.Slice trialDivisors layout 131 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_196608 : BitSieve.Slice trialDivisors layout 131 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_212992 : BitSieve.Slice trialDivisors layout 131 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_229376 : BitSieve.Slice trialDivisors layout 131 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice131_245760 : BitSieve.Slice trialDivisors layout 131 245760 11500 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask131 : layout.CheckedRange 131 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 257260) (by decide +kernel) ((((slice131_0.append slice131_16384).append (slice131_32768.append slice131_49152)).append ((slice131_65536.append slice131_81920).append (slice131_98304.append slice131_114688))).append (((slice131_131072.append slice131_147456).append (slice131_163840.append slice131_180224)).append ((slice131_196608.append slice131_212992).append (slice131_229376.append slice131_245760))))
+
+private theorem slice132_0 : BitSieve.Slice trialDivisors layout 132 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_16384 : BitSieve.Slice trialDivisors layout 132 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_32768 : BitSieve.Slice trialDivisors layout 132 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_49152 : BitSieve.Slice trialDivisors layout 132 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_65536 : BitSieve.Slice trialDivisors layout 132 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_81920 : BitSieve.Slice trialDivisors layout 132 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_98304 : BitSieve.Slice trialDivisors layout 132 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_114688 : BitSieve.Slice trialDivisors layout 132 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_131072 : BitSieve.Slice trialDivisors layout 132 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_147456 : BitSieve.Slice trialDivisors layout 132 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_163840 : BitSieve.Slice trialDivisors layout 132 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_180224 : BitSieve.Slice trialDivisors layout 132 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_196608 : BitSieve.Slice trialDivisors layout 132 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_212992 : BitSieve.Slice trialDivisors layout 132 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_229376 : BitSieve.Slice trialDivisors layout 132 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice132_245760 : BitSieve.Slice trialDivisors layout 132 245760 11756 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask132 : layout.CheckedRange 132 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 257516) (by decide +kernel) ((((slice132_0.append slice132_16384).append (slice132_32768.append slice132_49152)).append ((slice132_65536.append slice132_81920).append (slice132_98304.append slice132_114688))).append (((slice132_131072.append slice132_147456).append (slice132_163840.append slice132_180224)).append ((slice132_196608.append slice132_212992).append (slice132_229376.append slice132_245760))))
+
+private theorem slice133_0 : BitSieve.Slice trialDivisors layout 133 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_16384 : BitSieve.Slice trialDivisors layout 133 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_32768 : BitSieve.Slice trialDivisors layout 133 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_49152 : BitSieve.Slice trialDivisors layout 133 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_65536 : BitSieve.Slice trialDivisors layout 133 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_81920 : BitSieve.Slice trialDivisors layout 133 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_98304 : BitSieve.Slice trialDivisors layout 133 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_114688 : BitSieve.Slice trialDivisors layout 133 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_131072 : BitSieve.Slice trialDivisors layout 133 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_147456 : BitSieve.Slice trialDivisors layout 133 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_163840 : BitSieve.Slice trialDivisors layout 133 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_180224 : BitSieve.Slice trialDivisors layout 133 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_196608 : BitSieve.Slice trialDivisors layout 133 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_212992 : BitSieve.Slice trialDivisors layout 133 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_229376 : BitSieve.Slice trialDivisors layout 133 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice133_245760 : BitSieve.Slice trialDivisors layout 133 245760 12014 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask133 : layout.CheckedRange 133 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 257774) (by decide +kernel) ((((slice133_0.append slice133_16384).append (slice133_32768.append slice133_49152)).append ((slice133_65536.append slice133_81920).append (slice133_98304.append slice133_114688))).append (((slice133_131072.append slice133_147456).append (slice133_163840.append slice133_180224)).append ((slice133_196608.append slice133_212992).append (slice133_229376.append slice133_245760))))
+
+private theorem slice134_0 : BitSieve.Slice trialDivisors layout 134 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_16384 : BitSieve.Slice trialDivisors layout 134 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_32768 : BitSieve.Slice trialDivisors layout 134 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_49152 : BitSieve.Slice trialDivisors layout 134 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_65536 : BitSieve.Slice trialDivisors layout 134 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_81920 : BitSieve.Slice trialDivisors layout 134 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_98304 : BitSieve.Slice trialDivisors layout 134 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_114688 : BitSieve.Slice trialDivisors layout 134 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_131072 : BitSieve.Slice trialDivisors layout 134 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_147456 : BitSieve.Slice trialDivisors layout 134 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_163840 : BitSieve.Slice trialDivisors layout 134 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_180224 : BitSieve.Slice trialDivisors layout 134 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_196608 : BitSieve.Slice trialDivisors layout 134 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_212992 : BitSieve.Slice trialDivisors layout 134 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_229376 : BitSieve.Slice trialDivisors layout 134 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice134_245760 : BitSieve.Slice trialDivisors layout 134 245760 12272 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask134 : layout.CheckedRange 134 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 258032) (by decide +kernel) ((((slice134_0.append slice134_16384).append (slice134_32768.append slice134_49152)).append ((slice134_65536.append slice134_81920).append (slice134_98304.append slice134_114688))).append (((slice134_131072.append slice134_147456).append (slice134_163840.append slice134_180224)).append ((slice134_196608.append slice134_212992).append (slice134_229376.append slice134_245760))))
+
+private theorem slice135_0 : BitSieve.Slice trialDivisors layout 135 0 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_16384 : BitSieve.Slice trialDivisors layout 135 16384 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_32768 : BitSieve.Slice trialDivisors layout 135 32768 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_49152 : BitSieve.Slice trialDivisors layout 135 49152 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_65536 : BitSieve.Slice trialDivisors layout 135 65536 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_81920 : BitSieve.Slice trialDivisors layout 135 81920 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_98304 : BitSieve.Slice trialDivisors layout 135 98304 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_114688 : BitSieve.Slice trialDivisors layout 135 114688 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_131072 : BitSieve.Slice trialDivisors layout 135 131072 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_147456 : BitSieve.Slice trialDivisors layout 135 147456 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_163840 : BitSieve.Slice trialDivisors layout 135 163840 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_180224 : BitSieve.Slice trialDivisors layout 135 180224 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_196608 : BitSieve.Slice trialDivisors layout 135 196608 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_212992 : BitSieve.Slice trialDivisors layout 135 212992 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_229376 : BitSieve.Slice trialDivisors layout 135 229376 16384 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem slice135_245760 : BitSieve.Slice trialDivisors layout 135 245760 12530 :=
+  BitSieve.slice_of_window odd_trials (by decide +kernel) (by decide +kernel)
+
+private theorem mask135 : layout.CheckedRange 135 1 := by
+  apply BitSieve.checkedRange_of_masks trialDivisors trials_eq alignment (by decide)
+  intro t
+  have ht : (t:ℕ) = 0 := by omega
+  rw [ht,Nat.add_zero]
+  exact BitSieve.matches_of_slices (length := 258290) (by decide +kernel) ((((slice135_0.append slice135_16384).append (slice135_32768.append slice135_49152)).append ((slice135_65536.append slice135_81920).append (slice135_98304.append slice135_114688))).append (((slice135_131072.append slice135_147456).append (slice135_163840.append slice135_180224)).append ((slice135_196608.append slice135_212992).append (slice135_229376.append slice135_245760))))
+
+theorem windowRange128 : layout.CheckedRange 128 8 :=
+  (((mask128.append mask129).append (mask130.append mask131)).append ((mask132.append mask133).append (mask134.append mask135)))
+
+end Sarkozy.PaperNumbers.HistogramReplay.PrimePart25

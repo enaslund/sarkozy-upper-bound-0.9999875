@@ -142,19 +142,19 @@ theorem prefixAtomLaw_mass_le :
   rw [prefixAtomLaw_mass]
   exact prefixLaw_symQueryEq_le q.1.1 (prefixCoord_ne_two q) (prefixCoord_mod_ne_three q)
 
-/-- **Acceptance off the deleted event** (`lem:frontier:iidlocal`(iv), `def:cp4`(a), (R5)): on the
-support of `μ_p`, if no query of `𝓔₆` (nor its mirror image) has equal end labels, every query is
-accepted at the prefix atom: `y - x ≠ 0`, `y - x = p^{2j} r` with `2j < e_p`, `r` a unit square. -/
-theorem prefixAtomLaw_accept (z : Slot → AtomLabel paperM0 (paperAtomMap blockOf) (.inl q))
+/-- Positive support of the reference and six nonzero query differences
+suffice for strict square acceptance on the physical singleton block. -/
+theorem prefixAtomLaw_accept_query (z : Slot → AtomLabel paperM0 (paperAtomMap blockOf) (.inl q))
     (hz : (prefixAtomLaw blockOf q).weight z ≠ 0)
-    (hG : ¬ symQueryEq MainAnchor.paperQueries z) (e : Chamber) :
+    (hG : ¬ queryEq MainAnchor.paperQueries z) (e : Chamber) :
     paperPrefixAccepted blockOf (.inl q) (z (MainAnchor.paperQueries.source e))
       (z (MainAnchor.paperQueries.target e)) := by
   unfold prefixAtomLaw singletonAtomLaw at hz
   obtain ⟨z', hz', rfl⟩ := exists_of_map_weight_ne_zero _ _ hz
   have hne : z' (MainAnchor.paperQueries.target e) ≠ z' (MainAnchor.paperQueries.source e) := by
     intro h
-    apply not_queryEq_of_not_symQueryEq MainAnchor.paperQueries hG e
+    apply hG
+    refine ⟨e,?_⟩
     show (fun j => prefixRingEquiv blockOf q j (z' (MainAnchor.paperQueries.source e))) =
       (fun j => prefixRingEquiv blockOf q j (z' (MainAnchor.paperQueries.target e)))
     rw [h]
@@ -176,6 +176,16 @@ theorem prefixAtomLaw_accept (z : Slot → AtomLabel paperM0 (paperAtomMap block
   refine ⟨?_, jj, by rw [hep]; omega, prefixRingEquiv blockOf q i w, hwu.map _, hws.map _, hdiff⟩
   rw [← map_sub]
   exact fun h => hne (sub_eq_zero.mp ((prefixRingEquiv blockOf q i).map_eq_zero_iff.mp h))
+
+/-- **Acceptance off the deleted event** (`lem:frontier:iidlocal`(iv), `def:cp4`(a), (R5)): on the
+support of `μ_p`, if no query of `𝓔₆` (nor its mirror image) has equal end labels, every query is
+accepted at the prefix atom: `y - x ≠ 0`, `y - x = p^{2j} r` with `2j < e_p`, `r` a unit square. -/
+theorem prefixAtomLaw_accept (z : Slot → AtomLabel paperM0 (paperAtomMap blockOf) (.inl q))
+    (hz : (prefixAtomLaw blockOf q).weight z ≠ 0)
+    (hG : ¬ symQueryEq MainAnchor.paperQueries z) (e : Chamber) :
+    paperPrefixAccepted blockOf (.inl q) (z (MainAnchor.paperQueries.source e))
+      (z (MainAnchor.paperQueries.target e)) :=
+  prefixAtomLaw_accept_query blockOf q z hz (fun ⟨j,hit⟩ => hG ⟨j,Or.inl hit⟩) e
 
 /-- **The square-clique atom's `DeletionInputs`** (`lem:frontier:iidenergy`(ii),
 `lem:frontier:iidlocal`(iv),(v); for `p ≥ 2¹⁶` `thm:density:iid-prefix`(a),(c)), proved: the

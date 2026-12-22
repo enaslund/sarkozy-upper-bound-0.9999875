@@ -17,10 +17,11 @@ $\eps=a/71$, the $71$st-root step being
 $\alpha\le C\Lsc^{-a/71}$ with an absolute constant $C$. The
 margin $1-\Theta$ is about
 $2.7\cdot10^{-11}$, so numbers are stated exactly as evaluated; no bound may be replaced by a larger bound for the same quantity without re-evaluating $\Theta$. The
-words \emph{robust} and \emph{inflation} below mean: errors come
-only from the two allowed remainders (\cref{def:robust}), and
-prices are increased to the theorem exponent $a$ from smaller
-evaluation exponents (repricing). The improved theorem redoes this
+robustness argument allows the two remainder types of \cref{def:robust}
+and multiplies coarse energy bounds by $1+\delta$ at the same exponent
+$a$. Its closing bound is continuous at $\delta=0$. Repricing converts
+the recorded bounds from their evaluation exponents to $a$ before
+this inflation is applied. The improved theorem redoes this
 evaluation at $\vartheta>1$ in \cref{sec:four-routes-closing}.
 
 \subsection{Definitions of \texorpdfstring{$L_0,S,A,D,\mathcal E,T,R_I,J,W,m$}{L\_0,S,A,D,E,T,R\_I,J,W,m} (baseline)}\label{subsec:closing-quantities}
@@ -235,7 +236,8 @@ For the construction of Part~V, at every scale $\Lsc\ge1$:
 \end{enumerate}
 The following gates hold: every retained saving of (8) is positive; every
 orbit coupon of (7) is at most $M_{n,m}R_{\rm err}$; every restoration gain lies
-in $[0,1)$, and every restoration coefficient $\ell$ (the $l$ of \cref{lem:record:restoration}) at cap $C_X$ satisfies $0\le\ell\le C_X/2$; in
+in $[0,1)$. At each assigned cap $C\ge C_X$ the clipped restoration margin
+$\ell_+=\max(0,1-(C-1)h_X)$ lies in $[0,C/2]$. In
 every piece $k^{\rm aux}_{{\rm L},i},k^{\rm aux}_{{\rm R},i}\ge0$ and the
 protection gate $v_{{\rm D},i}\ge2w_{{\rm D},i}k_{{\rm D},i}$ (\eqref{eq:protection})
 hold, and so do the matching gates of \cref{sec:matching-mean}; $D'\le V'$,
@@ -359,8 +361,8 @@ quartic class is retained only if its saving is positive, and the classes
 $(2,0)$ and the matching pairs must be); the series and $D'\le V'$, $d<6$,
 $dv<36$ by \path{research/advance_2026_10_24/global/grouped_first_stage.py},
 lines 27--37, which also checks that $\tagser_4^+$ does not exceed the
-one-sharp bound of \cref{rem:cp:tags}; the regime $0\le\ell\le C_X/2$ by
-\path{research/continuation_2026_10_24/envelopes/restoration.py}, lines 36--37;
+one-sharp bound of \cref{rem:cp:tags}; the clipping, upper gate $\ell_+\le C/2$ and zero branch by
+\path{research/continuation_2026_10_24/envelopes/restoration.py}, lines 35--39;
 the gains by lines 148 and 160 of \texttt{closing\_beta.py} and line 31 of
 \path{research/advance_2026_10_24/envelopes/beta_higher_variance.py}; the caps
 $1\le C_i\le C$ by line 16 of
@@ -522,7 +524,9 @@ the tail primes, whose prices are summable (\cref{lem:tail-prices}(iv)). So
 quantity that the inflation changes is strict (the savings, the gains, the
 gates $d<6$, $dv<36$, and $\Theta<1$), except the orbit-coupon gate, which is a
 nonnegativity condition on a coefficient that only grows under inflation; the
-restoration regime $0\le\ell\le C_X/2$ is kept by the inflation, which lowers $\ell$ and raises the effective cap to $(1+\delta)C_X$ (\cref{rem:cp:robust-final}(c)); and the side gates $k^{\rm aux}_{s,i}\ge0$, the
+clipped margin satisfies
+$0\le\ell_+(\delta)\le\ell_+(0)\le C/2\le(1+\delta)C/2$
+since $h_X\ge0$ (\cref{rem:cp:robust-final}(c)); and the side gates $k^{\rm aux}_{s,i}\ge0$, the
 protection gate and $0<a\le9/10000$ concern fixed numbers of the construction.
 So the function $\Theta(\delta)$ of \cref{lem:record:rec}
 ($\delta$ the inflation parameter, with $\Theta(0)=\Theta$) is

@@ -113,7 +113,7 @@ noncomputable def eform (μ : FiniteLaw 𝔛) (T : 𝔛 → 𝔛 → ℝ) (Φ : 
 /-! ## The datum -/
 
 /-- **`def:five-type-datum`.** A five-type datum on the finite set `𝔛`:
-* (i) the middle law `ν` and the conditional references `ν^b`;
+* (i) the middle reference `ν` and the conditional references `ν^b` of the matching law;
 * (ii) the symmetric law `Γ` on `𝔛^{0,1}` with `Γ(ω) = ν(ω₁) ν^{ω₁}(ω₀)`;
 * (iii) the exchangeable matching law `π_E` on `𝔛^{0,1,2}` with
   `π_E(ω) = ν(ω₁) ν^{ω₁}(ω₀) ν^{ω₁}(ω₂) T_E^{ω₁}(ω₀, ω₂)`;
@@ -124,7 +124,7 @@ with nonnegative kernels `T_E^b`, `T_F^b`. Exchangeability, symmetry and invaria
 on the weights: the weight is unchanged by every permutation of the objects (resp. by the swap,
 by every `α ∈ 𝒢₆`). -/
 structure Datum (𝔛 : Type*) [Fintype 𝔛] [DecidableEq 𝔛] where
-  /-- (i) the middle law -/
+  /-- (i) the middle reference, taken from the matching law in the physical construction -/
   nu : FiniteLaw 𝔛
   /-- (i) the conditional references -/
   nub : 𝔛 → FiniteLaw 𝔛
@@ -139,7 +139,7 @@ structure Datum (𝔛 : Type*) [Fintype 𝔛] [DecidableEq 𝔛] where
   piE_weight : ∀ ω, piE.weight ω =
     nu.weight (ω 1) * (nub (ω 1)).weight (ω 0) * (nub (ω 1)).weight (ω 2) * TE (ω 1) (ω 0) (ω 2)
   piE_exch : ∀ (σ : Equiv.Perm (Fin 3)) (ω : Fin 3 → 𝔛), piE.weight (ω ∘ σ) = piE.weight ω
-  /-- (iv) the fold law and its kernel -/
+  /-- (iv) the fold law and its full density relative to the matching references -/
   piF : FiniteLaw (Fin 3 → 𝔛)
   TF : 𝔛 → 𝔛 → 𝔛 → ℝ
   TF_nonneg : ∀ b x y, 0 ≤ TF b x y

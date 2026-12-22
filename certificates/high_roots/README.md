@@ -1,0 +1,25 @@
+# Route A spectral certificates
+
+From the repository root, run the following commands with Python 3.10 or later.
+
+```sh
+make root-caps
+make high-caps
+```
+
+The first command regenerates the physical LL20 and LL22 partitions, checks all 108,256,784 leaves and sums the five coarse coefficient triples per cut on the same stream as the nineteen graded triples per cut. The second command takes those integer sums, independently derives the factors from the graph, and computes the spectral and block bounds. For a quick replay with the supplied sums, run just the second command. It uses only the Python standard library. To check one endpoint, for example, run `python3 -B certificates/high_roots/check.py --bits 54 --cut LL22`. The all-endpoint command additionally checks the weights' selected inputs.
+
+| Use | Threshold exponents | Cuts and classes | Sign tests |
+|---|---|---|---:|
+| Certificate 27.11 | 52, 53, 54, 55, 56, 57, 58, 60, 64 | LL20 and LL22, classes 1 and 3 | 72 |
+| Extreme tail datum | 64 | Ten nonroot cuts, classes 1 and 3 | 40 |
+| Tail comparison | 54 | EL22, FE22, FF22, EE22, classes 1 and 3 | 16 |
+| Finite nonroots | 47, 48 | Ten nonroot cuts, class 3 | 40 |
+
+The first three rows select 128 of the 416 sign tests in the historical research grids. The finite nonroot witnesses in the fourth row have separate class-three endpoints. The extraction keeps the rational test parameter for each sign, the rounded spectral coefficient, the positive endpoint interval and the name of the historical grid. All error estimates and matrix entries are recalculated. [Endpoint data](data/route_a.json) · [Verifier](check.py)
+
+**Root coefficients.** The coarse error factors in Certificate 27.11 differ from the graded factors in Certificate 27.9, including at their shared threshold. Take the largest floor $Q$ among $2^{52},2^{54},2^{56},2^{58},2^{60}$ with $Q\le X$. Both vertex-factor tables use the largest whole row sum of the physical weights, which bounds the corresponding special sum at every degree. Their square roots are rounded upward on the $2^{-48}$ grid. For witness size $k$, the even and odd integer sums give $(A_k+\sqrt2 B_k)/2^{96(36-k)}$. Multiplication by $R_{\rm full}(Q)^2/(1-\hat e(Q))^k$ gives $C_k(Q)$. At $Q=2^{54}$ on LL22, $C_2+2^{-27}C_3+2^{-54}C_4=9\,459\,256\,664.99933747418\ldots$. At $2^{60}$ the all-class block ceilings are 118 for LL20 and 48 for LL22. [Coefficient and star formulas](root_terms.py) · [Partition and histogram verifier](../root_caps/README.md)
+
+**Physical and spectral inputs.** The verifier reconstructs the oriented chamber and layer slots, their reflections, the two halves, cross signs, insertion orders and pinned extension denominators. It checks each nonroot witness rectangle and covering set while enumerating all nonstar cylinders. For the roots it evaluates the conditional norm and mean with their separate vertex orders, both coincidence bounds, and the ordinary and H2 estimates on every internal neighbourhood. It checks the normalizer, every local-completion lower bound and the resolvent denominator. Signs and supports give the degree-one and Boolean Gram matrices for each prime class. The auxiliary norm bounds use either the absolute row sum or exact rational positivity. Positive Schur weights can be proposed numerically because each resulting weighted row inequality is evaluated with directed interval arithmetic. Each final sign test clears rational denominators and checks positive leading minors by fraction-free integer elimination. [Physical graphs](physical.py) · [Nonroot cylinders](nonroot.py) · [Root completions](local_variance.py) · [Gram matrices](model.py) · [Endpoint errors](fields.py)
+
+**Selection.** For the nine high bands the block inflation uses $L_{\rm u}=50000/27$. At every one of the 310 finite band starts the checker also inflates the selected class-three nonroot caps with the band's own budget and compares the results to the chamber and layer entries of its Lean completion record. The four observed-state bounds come from restricting EL22 to twelve or six of its eighteen labels. The same command rebuilds 162 higher supports, checks the full and merge matrices for both signs, sums 2,622 visible-frame pairs per endpoint, and verifies all sixteen latent identifications before inflating the two caps at each band. [Observed EL22 calculation](observed.py) The all-prime tail has separate completion parameters. The verifier checks its twelve spectral cuts at $2^{64}$, including both prime classes, against the tail datum. The four two-class input pairs at $2^{54}$ are the ones consumed by the 94 tail repairs. The analytic deduction from these interval and matrix checks is given by the lemmas preceding Certificate 27.11. The Lean Route A package still takes analytic inputs and matrix inequalities as hypotheses. [Selection and block bounds](selection.py) · [Tail comparison](../tail_repairs/README.md) · [Lean Route A interface](../../lean/Sarkozy/UpperCapsPaper/RouteA.lean)

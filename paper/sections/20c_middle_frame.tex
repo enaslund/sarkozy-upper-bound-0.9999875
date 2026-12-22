@@ -50,11 +50,10 @@ root changes two inputs of the completion, its caps at the chamber cut L20 and
 at the layer cut L21, both proved in fixed half charts
 (\cref{rem:root-charts}). (\Cref{sec:history} explains how this
 completion developed from an earlier version on $216$ slots;
-nothing here depends on that history.) The comparison law built
-on this reference need not be reflection positive; it is compared with
-the first stage $\lambda$ only at $\iota$, through the
-$2\times2$ block of \cref{subsec:middle-gram}, with symmetric and
-skew errors priced separately.
+nothing here depends on that history.) The $2\times2$ block of
+\cref{subsec:middle-gram} dominates the first stage $\lambda$ at
+$\iota$. The comparison with $\nu$ prices the symmetric and skew
+parts of $\nu-\lambda$ at this cut in \cref{sec:middle-records}.
 
 \emph{Conventions.} In this section $\vartheta_a$ is the chamber cut
 $\vartheta_{0,a}$ of the first coordinate: the reflection
@@ -216,8 +215,9 @@ counts.
 the primes of $\Blk$. By \cref{lem:row-comparison}(c), the densities of the
 actual outer marginals multiply, so they are at most
 $R_{\Blk}=\prod_pR_j(p)\le R_j(b)^n$, because $R_j$ decreases and
-$|\Blk|\le n_X\le n$ (\cref{lem:record:local-domain}(ii)); their chi-square
-defects multiply, and a density with values in $[R^{-1},R]$ has defect at
+$|\Blk|\le n_X\le n$ (\cref{lem:record:local-domain}(ii)). One plus
+the chi-square divergence multiplies over independent factors, and a
+density with values in $[R^{-1},R]$ has $L^2$ defect at
 most $R-1$; writing $g$ for an outer marginal density and $g_p$ for its factor at $p$,
 \[
  1+\|g-1\|^2=\prod_p(1+\|g_p-1\|^2)\le\exp\Bigl(\sum_p(R_j(p)-1)^2\Bigr)
@@ -374,10 +374,11 @@ cut on $L^2(\lambda_{\Blk}(G_{\rm L,1}))$, the half law of
 $\operatorname{Diag}_\iota(\Pi^{(1)}_{\rm L})$
 (\cref{cert:positive-root-caps}). These are the diagonal measures
 against which \cref{lem:front12:reference}(ii) is stated and which the
-completion of (iii) uses, so the actual half marginal of the positive root,
-whose density relative to the fixed half law differs from $1$ by $O(r)$ in the norms used below, is not needed there. Its change is paid
-where the half marginal enters: in the restorations of the variance credits
-and of the mean savings (\cref{lem:record:root-marginal}(iv)).
+completion of (iii) uses. The restorations of the variance credits
+and mean savings use the root's actual chamber marginal. At each
+prime its density relative to the fixed half law has $L^2$ defect
+$O(r)$, and \cref{lem:record:root-marginal}(iv) supplies a separate
+pointwise range ratio as well as the block bounds.
 \end{remark}
 
 Together with the laws of the other ranges (\cref{lem:frontier:iidlocal},
@@ -813,7 +814,8 @@ that of the first-stage records $F_{\rm fold}+E_{\rm add}$
 the chamber reflections and the group $\mathcal G_6$ they generate, as $\mu$
 is, and the positive envelopes use $\mu+E_{\rm add}+H$ as their invariant
 background (\cref{lem:oct24:invariant-background}). The price is the
-protection \eqref{eq:protection}, binding in every piece
+protection \eqref{eq:protection}, which sets $v_{\rm D}$ in every piece
+before upward rounding
 (\cref{rem:middle-weights}), and the diagonal copy of the fold
 records available to the joint Gram bound of the matching
 envelopes has coefficient $v_{\rm D}$ per side

@@ -1276,7 +1276,8 @@ The \emph{skew selections} on $(X_F,X_E)$ are the $2^{n+m}$ selections of
 \cref{def:cp4}(c) on $X$ with the skew type at every block, one of $F_1,F_2$ at
 every fold block and one of $E_0,E_1$ at every matching block; $\Omega(X_F,X_E)$
 is their set, and the \emph{partner} $\bar\omega$ of $\omega$ exchanges $F_1$ and
-$F_2$ at every fold block. All of them have the same actual half marginal
+$F_2$ at every fold block. Read on the object triples of each
+record, all selections have the same actual half marginal
 $m_\omega=\bigotimes_{X_F}m_{0,\Blk}\otimes\bigotimes_{X_E}m_{E,\Blk}$, and by \ref{it:env:N4}
 the same auxiliary monomials. An \emph{envelope family} for a set
 $\mathcal C\subseteq\Omega(X_F,X_E)$ closed under the pairing is an envelope $D_{(\omega)}$
@@ -1297,8 +1298,9 @@ are class averages over $\mathcal C$:
  \cref{lem:reflection-averaging}(f), (g) where they apply, and of the caps of the
  $\bar D_\omega$ elsewhere (an additional average is an average of unitary conjugates, and the
  frame bounds are invariant under the label permutations involved, so its cap is at
- most that of $\bar D_\omega$); for one envelope invariant under permutations of its
- matching coordinates and $n\ge1$,
+ most that of $\bar D_\omega$). For the full class
+ $\mathcal C=\Omega(X_F,X_E)$, with one envelope invariant under permutations
+ of its matching coordinates and $n\ge1$,
  $\kappa_b=(1-2^{1-n})\kappa_H+2^{1-n}\sum_{k=0}^m2^{-m}\binom mkb_k$, $b_k$ the cap of the
  doubly averaged envelope on the words with $k$ coordinates $E_1$;
 \item the coupling mass $M$, the average of $M(D_{(\omega)})$;
@@ -1453,8 +1455,10 @@ alone is the class average $\kappa_b$, and that of every other monomial is $\kap
 the main terms are at most $|\mathcal C|\,\tilde\pi^{\rm arm}C_X(1+o(1))Y$ times
 $\kappa_H\prod_\Blk(1+v_\Blk+w_\Blk)-(\kappa_H-\kappa_b)\prod_\Blk(1+v_\Blk)$, and
 \cref{lem:oct24:invariant-background}(v) bounds this by \eqref{eq:envelope-background}.
-The monotonicity: the derivative in $\kappa_H$ is $e^{U_0}-e^{t\Uinv}\ge0$, in $\kappa_b$
-it is $e^{t\Uinv}$, and the other variables enter with nonnegative coefficients.
+The derivatives in $\kappa_H$ and $\kappa_b$ are respectively
+$e^{U_0}-e^{t\Uinv}\ge0$ and $e^{t\Uinv}$. With the invariant
+assignment and coupon fixed, increasing $U_0$ increases
+\eqref{eq:envelope-background}.
 Adding the coupling terms of Step 3, averaged over the class, and the remainders of
 Step 1 gives \eqref{eq:envelope-class-bound}; all selections of $\mathcal C$ have the same
 auxiliary monomials, so the class sum may be written with the class averages. The
@@ -1690,8 +1694,9 @@ is discarded.
 In the closing these classes are the degree classes of
 \cref{lem:record:record-expansion}(v), with the auxiliary prices of
 \ref{it:env:N1}--\ref{it:env:N3}. The complete polynomial subtracts $D_{n,m}$ for each of
-the sixteen classes (\cref{def:closing-quantities}), in total the uniform discount
-$0.4568954196753\ldots$; the largest savings are those of $(1,1)$, $0.2073597013\ldots$, and
+the sixteen classes (\cref{def:closing-quantities}). At the baseline
+$a=\PushA$ their total is $0.4568954196753\ldots$. The largest savings
+there are those of $(1,1)$, $0.2073597013\ldots$, and
 of $(2,0)$, $0.1230353939\ldots$. The credits (a) and (b) of \cref{lem:class-credit} are the
 skew pair terms of $D_{\rm var}$, and those of (c) belong to its degree-four term
 (\cref{cor:variance:final}, \eqref{eq:variance:dvar}); together the discount is

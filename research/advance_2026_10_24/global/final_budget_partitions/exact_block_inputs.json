@@ -1,0 +1,89 @@
+{
+  "status": "PASS_AUTHENTICATED_EXTENDED_LOW_PRIME_INPUTS",
+  "first": 8388608,
+  "stop": 4800162890,
+  "log_bits": 40,
+  "weight_bits": 95,
+  "price_bits": 16,
+  "logarithm_proof": "40-term positive atanh series after dyadic reduction; explicit geometric remainder; final upward rounding to2^-40.",
+  "mandatory_cuts": [
+    8388608,
+    16777216,
+    19951586,
+    21757358,
+    23726568,
+    25429506,
+    25874006,
+    28215802,
+    33554432,
+    39903170,
+    47453134,
+    56431604,
+    67108864,
+    79806340,
+    94906266,
+    112863208,
+    134217728,
+    159612678,
+    189812532,
+    225726414,
+    268435456,
+    319225356,
+    379625064,
+    451452826,
+    536870912,
+    638450710,
+    759250126,
+    902905652,
+    1073741824,
+    1276901418,
+    1518500250,
+    1805811302,
+    2147483648,
+    2553802834,
+    3037000500,
+    3611622604,
+    4294967296,
+    4800162890
+  ],
+  "budgets": [
+    {
+      "c_star": "1/81792",
+      "a_star": "1/1136",
+      "budget": "568",
+      "budget_integer_2pow40": 624522604576768
+    },
+    {
+      "c_star": "1/82080",
+      "a_star": "1/1140",
+      "budget": "570",
+      "budget_integer_2pow40": 626721627832320
+    },
+    {
+      "c_star": "1/82368",
+      "a_star": "1/1144",
+      "budget": "572",
+      "budget_integer_2pow40": 628920651087872
+    }
+  ],
+  "source_sha256": {
+    "research/advance_2026_10_24/global/prepare_low_partitions.py": "d45a22fe3673d639e3ae0a57484be90ffc6489512c27b36051e60f40d8ea65cb",
+    "research/roadmap_2026_10_18/item06/prepare_exact_block_inputs.py": "fda209f2e950bddd123c9fa59df96f6c56a148f3bb5d477846a1beabb761ba7f",
+    "research/roadmap_2026_10_18/item06/exact_block_starts.cpp": "0fac0f8d0ee99e92b2aba2633f879fd940c54364b4a7ddd92a2fb87a06f1efa4",
+    "research/roadmap_2026_10_18/item06/exact_block_bins.csv": "3b0e634de3125166588755b59404a8b98af3124f1ad7b03a32c9200f05fee483",
+    "research/advance_2026_10_24/global/partitions/exact_block_inputs.json": "bc286ce1ce6eda05cc601511c7ab8dfe22fc22622b2dac4ee74eb3d517f8fb9b",
+    "research/advance_2026_10_24/global/final_budget_partitions/exact_block_bins.csv": "49140b7810d0f7a141c70fe3bff7a39baa68874b128fc1a72c5c3ef3a6a84cac",
+    "research/advance_2026_10_24/global/final_budget_partitions/exact_block_parts.csv": "c4db75d058369a959c7cc2d7339235da32e39af8e4014ef3ad14d66267c45655",
+    "research/advance_2026_10_24/global/final_budget_partitions/exact_block_budgets.txt": "8c4eff9b2b756012a242cd5a9e8b1cb8243f02d07a762c0e198a38df50ab0492"
+  },
+  "proof": "Authenticated bins and mandatory cuts; each exact integer budget is L*2^40. The unchanged integer sieve verifies every independent prime count and every actual block budget.",
+  "lower_prefix": {
+    "stop": 16777216,
+    "bins": 694,
+    "class_counts": {
+      "1": 256852,
+      "3": 256856
+    },
+    "independent_replay": "Unchanged segmented C++ sieve checks every bin and every actual block budget."
+  }
+}

@@ -1,58 +1,40 @@
-# Partial Lean companion
+# Lean companion for the published exponent
 
-**This development does not prove the paper's theorem outright.** The
-principal theorem, `Sarkozy.BudgetLinks.main_goal_rebased_bl`, proves a bound
-with exponent **0.99999**, conditional on the explicit hypotheses described in
-[TRUST_MAP.md](TRUST_MAP.md). The paper's stated exponent is 0.9999873.
+The theorem [`cardinality_of_retained_middle`](Supplement/PublishedRetainedMiddle.lean)
+proves the paper’s bound $|A|\le C N^{1-1814179/141970826000}$ for every
+square-difference-free $A\subseteq [1,N]$ under three explicit hypotheses.
 
-Start with these files:
+1. [`Literature`](Supplement/PublishedAssumptions.lean) supplies the curve and sheaf results, the Ahlgren–Ono estimate and the explicit progression estimate modulo four.
+2. [`HistoricalCertificates`](Supplement/PublishedAssumptions.lean) supplies accepted witnesses for LL20 and LL22. The kernel proves what an accepted witness implies. The complete partition calculations run externally.
+3. [`RetainedMiddleComparison`](Supplement/PublishedRetainedMiddle.lean) bounds the signed middle-prime comparison after the upper terms and the explicit mean credits have been accounted for. See the [joint mean argument](../paper/sections/24a_joint_mean.tex) and [final closing](../paper/sections/32_four_routes_closing.tex).
 
-| File | Purpose |
-| --- | --- |
-| [Target.lean](Sarkozy/Target.lean) and [TargetDLK.lean](Sarkozy/TargetDLK.lean) | Definition of the conclusion and named analytic inputs |
-| [TargetGoal/Main.lean](Sarkozy/TargetGoal/Main.lean) | The formal target saving `ε = 1/100000` |
-| [BudgetLinks/Main.lean](Sarkozy/BudgetLinks/Main.lean) | Principal conditional theorem and its obligation structure |
-| [E1Closure/Main.lean](Sarkozy/E1Closure/Main.lean) | Equivalent earlier formulation of the obligations |
-| [Sarkozy.lean](Sarkozy.lean) | Aggregate library imports |
-| [Audit.lean](Audit.lean) | Axiom audit for every declaration in the `Sarkozy` namespace |
+The [first-failure formulation](Supplement/PublishedResult.lean) states the
+combined energy condition before this reduction. Lean constructs the eight
+corrected LR/RL laws, proves both signed prices for every selected prime,
+and checks all 35 parts of the prime histogram. The [reviewer’s guide](PALOMAR.md)
+details these results and the outstanding obligations.
 
-## Build
+## Reproduce the checks
 
-Use the Lean version selected by [lean-toolchain](lean-toolchain),
-`leanprover/lean4:v4.35.0-rc3`. Lake pins mathlib to
-`c55e6e786f49471c72fbddbec5415808896aec1e`; the complete dependency revisions are
-in [lake-manifest.json](lake-manifest.json).
-
-With Lean's `elan` toolchain manager installed, run from this directory:
+The release pins Lean and its dependencies. With the pinned toolchain available, run from the repository root.
 
 ```sh
-lake exe cache get
-lake build Sarkozy
-lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+(cd lean && lake exe cache get)
+make lean-check
+make lean-cache-check
+make root-caps
 ```
 
-The first command obtains the mathlib build cache. A full build of the local
-proofs still requires substantial time and memory because the project contains
-large embedded finite certificates. No private data, generators or research
-repository is needed to check the included Lean sources.
+The first command downloads the pinned mathlib build cache. `make lean-check` builds the project and audits the proof declarations. The permitted primitive axioms are `propext`, `Classical.choice` and `Quot.sound`. `make lean-cache-check` verifies the release cache against Lake’s source and output hashes. `make root-caps` regenerates both complete historical partitions and checks the published rows. The verification guide also explains how to reproduce the compiled Lean replay and check particular theorems with independent proof checkers. [Verification guide](PALOMAR.md) · [Historical certificate](../certificates/root_caps/README.md) · [Toolchain](lean-toolchain) · [Dependency revisions](lake-manifest.json)
 
-The audit rejects `sorryAx`, custom axioms and compiler-trust axioms. It allows
-only `propext`, `Classical.choice` and `Quot.sound`. Passing it establishes the
-axiom dependencies of the conditional theorems; it does not discharge their
-explicit hypotheses.
+The three files ending in `Challenge.lean` are statement templates for
+independent comparison. Each contains a `sorry` placeholder. Their paired
+`Solution.lean` files supply the proofs. The theorem libraries do not import
+the challenge templates. An axiom audit checks the proof terms while the
+mathematical hypotheses above remain arguments to the theorem.
 
 ## Verification and attribution
 
-[verification.json](verification.json) describes the validation performed for
-this publication copy and the earlier independent checker results. It
-distinguishes those earlier runs from checks performed during packaging.
+The verification record dates each release check and identifies the theorems and dependencies checked independently. The square-difference predicate and both target exponents are defined in the core library. [Verification record](verification.json) · [Mathematical target](Sarkozy/Target.lean) · [Supplementary results](Supplement/README.md)
 
-Some development comments were removed for publication. Definitions, theorem
-statements and proof code are unchanged, checked by comparing the source with
-all comments masked. The included `.lean` files contain the numerical
-certificates required by their proofs. Auxiliary search and generation
-programs are outside this release.
-
-See [NOTICES.md](NOTICES.md) for the OpenAI proof material adapted here and
-[LICENSE.openai](LICENSE.openai) for its upstream license. Original work in this
-repository is also distributed under the root Apache-2.0 [LICENSE](../LICENSE).
+The release includes material adapted from the OpenAI proof. Attribution and licensing apply as described in the accompanying notices. [Notices](NOTICES.md) · [Upstream license](LICENSE.openai) · [Repository license](../LICENSE)

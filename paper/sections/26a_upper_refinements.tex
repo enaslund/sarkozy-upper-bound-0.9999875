@@ -56,8 +56,10 @@ The raw density on the product of the two induced half laws is
  H_D(x,y)=\one_{\{x_i\ne y_j\ \forall i,j\}}
                  \prod_{i,j}(1+D_{ij}\chi(y_j-x_i)).
 \]
-It is nonnegative and accepts the required queries. Every scalar
-normalizer and both full marginal densities are retained separately.
+Both kernels are nonnegative. In the new kernel, each required query
+has coefficient $1$ and the strict-cross indicator excludes equality,
+so every pair in its support accepts all six queries. The calculation
+retains the scalar normalizer and both full marginal densities of each law.
 
 The empty character product, the stars, and the nonstars will be
 estimated separately. For the stars, use the common feature dictionary
@@ -110,7 +112,11 @@ There is no omitted character class: the empty, star, two-coordinate
 and three-coordinate counts sum to $2^{\#\operatorname{supp}D}$.
 Two separate exhaustive programs verify this partition for all sixteen
 records (\cref{cert:four-routes-closing}). One tests reachability; the other tests ordered components
-of size at most two and the complete nine-edge exception.
+of size at most two and the complete nine-edge exception. The command
+\texttt{make soft-nine} reconstructs $5\,857\,280$ old and new subsets
+from the physical queries. None of the sixteen records charges a full
+cubic term. As a control, a complete $3\times3$ graph charges exactly
+one such term, and each single-edge deletion charges zero.
 
 Add the full cross-collision bound to $R_{\rm ns}$, obtaining $R_D$.
 For this bound and the count profiles, a soft factor is a positive
@@ -318,7 +324,7 @@ their assigned aggregate coefficients may be decreased by
 The merge observes a set $O$ of twelve of the eighteen half labels.
 Let $\mu_O$ be the marginal of the induced half law on $O$ and
 $\Pi=\mathbb E_\mu(\,\cdot\mid O)$. Exact common full marginals give
-the emitted difference $\Pi(K'-K_0)\Pi$. Its marginal is
+the emitted difference $\Pi(K'-K_0)\Pi$. The two emitted laws have common marginal
 $\mathbb E_\mu(g_0\mid O)\mu_O$, so the original lower density bound
 and transport factor remain valid. All complete remainders, normalizers
 and repairs remain charged in full.

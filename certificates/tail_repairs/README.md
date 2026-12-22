@@ -1,0 +1,5 @@
+# All-prime tail repairs
+
+Run `make tail-repairs` with Python 3.10 or later. The check constructs all 392 latent records for the twelve tail queries, including all nonaccepting folded records. The 30 degree-two and 64 degree-three nonaccepting two-layer records need repairs. Each one keeps its two physical half marginals.
+
+The algorithm rebuilds an insertion order for each full and pinned graph, checks its influence and connectivity gates, and uses the ten joint-star comparisons on the indicated merge records. It compares every upward-rounded cap to the entry for the same latent record in Lean. The tail's own 50 weights and the twelve-query acceptance test yield both comparison polynomials. Directed summation gives the tail budgets at the anchor, baseline and final exponents. These computations use the spectral inputs for both prime classes at the historical threshold $2^{54}$. [Graph checks](graph_counts.py) · [Individual repairs](repair.py) · [Aggregation and tail sums](verify.py) · [Spectral data](../high_roots/data/route_a.json)

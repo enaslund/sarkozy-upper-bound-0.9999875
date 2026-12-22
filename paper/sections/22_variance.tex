@@ -546,7 +546,7 @@ $\Delta_{\max}<\upsilon_\times$.
  $n\ge\lfloor L/\log X\rfloor$, and let $R_\ulaw(X)$ and $d_\ulaw(X)^2$ be the
  range ratio and the variance bound of the half marginal of $\Gamma_{p,\ulaw}$ at
  the chamber cut $\vartheta_0$ given by
-\cref{prop:root-chamber,imp:env:coherent-parameter,imp:env:coherent-single-pin} at the endpoint
+\cref{prop:root-chamber,imp:env:finite-coherent-chamber} at the endpoint
  $X$, whose gates hold there (\cref{cert:positive-root-caps}). Then hypothesis
  (A) holds for the half law $\nu_{\mathrm L,\Blk}$ of $\Gamma_{\Blk,\ulaw}$ with
  $M_\Blk\le R_\ulaw(X)^n$, and
@@ -676,12 +676,14 @@ same function, read in the order $(2j,2j+1,2j+2)$, at $\vartheta_0$, $\vartheta_
 and $\vartheta_4$. At $\vartheta_0$ and one prime $p\ge X$ this density is $T_\ulaw\one$
 for the cut operator $T_\ulaw$ of $\Gamma_{p,\ulaw}$ on $L^2(\lambda_{F,p})$
 (\cref{lem:spec:cutkernel}(f)), and
-\cref{prop:root-chamber,imp:env:coherent-parameter,imp:env:coherent-single-pin}
+\cref{prop:root-chamber,imp:env:finite-coherent-chamber}
 give $\sup T_\ulaw\one/\inf T_\ulaw\one\le R_\ulaw(X)$ and
-$\|T_\ulaw\one-\one\|^2\le d_\ulaw(X)^2$; these are the conclusions of
-\cref{lem:tilt-marginals} for the cut kernel of the uniform root, with the range
-ratio $R=R_p$ of (i) and $\delta_0=(\chi^+_p)^{1/2}$, where
-$\chi^+_p=D_{\rm full}^2/L_{\rm low}^2$ is the second bound of (ii). As
+$\|T_\ulaw\one-\one\|^2\le d_\ulaw(X)^2$. For the six individual-square
+pieces \cref{lem:tilt-marginals} uses the uniform-root range ratio
+$R=R_p$ from (i) and $\delta_0=(\chi^+_p)^{1/2}$
+with $\chi^+_p=D_{\rm full}^2/L_{\rm low}^2$ from (ii). For the
+coherent piece the positive floor and the full score and covariance
+estimates give the two bounds in \cref{imp:env:finite-coherent-chamber}. As
 $T_\ulaw\one$ has mean one,
 $\inf T_\ulaw\one\le1\le\sup T_\ulaw\one$, so $R_\ulaw(X)^{-1}\le T_\ulaw\one\le
 R_\ulaw(X)$. On the block the positive root and $\lambda_F$ are products over the
@@ -778,9 +780,10 @@ with $\bar\eta=\E_\lambda\eta$. With $u=d\nu/d\lambda-1$,
  \le\bigl(\chi_X\Var_\lambda(\eta)\bigr)^{1/2}
  \le\bigl(\chi_X\bar\eta(C'-\bar\eta)\bigr)^{1/2},
 \]
-because $\eta^2\le C'\eta$. Since $\E_\nu\eta\ge Y[\Pi^{\rm rt}]/Y\ge l-o(1)$ by
-(C) and (B), and $C'\le C+o(1)$, we get
-$l-o(1)\le\bar\eta+(\chi_X\bar\eta(C-\bar\eta))^{1/2}$. If $\bar\eta<l$, squaring
+because $\eta^2\le C'\eta$. When $\bar\eta<l\le C$, the radical
+with $C$ in place of $C'$ is real. Since $\E_\nu\eta\ge
+Y[\Pi^{\rm rt}]/Y\ge l-o(1)$ by (C) and (B) and $C'\le C+o(1)$,
+we get $l-o(1)\le\bar\eta+(\chi_X\bar\eta(C-\bar\eta))^{1/2}$. Squaring
 gives $(1+\chi_X)\bar\eta^2-(2l+C\chi_X)\bar\eta+l^2\le o(1)$; the discriminant of
 the left side is $\chi_X(4l(C-l)+C^2\chi_X)\ge0$, and its smaller root,
 rationalized, is the third expression in $l_0$, which is at most $l$. So
@@ -802,12 +805,10 @@ construction takes $a_*=a$ and the numbers $L_i$ of \cref{lem:piece-caps}.
 The second expression in $l_0$ never exceeds the third: the smaller root
 $\bar\eta_*$ satisfies $l-\bar\eta_*=(\chi_X\bar\eta_*(C-\bar\eta_*))^{1/2}\le
 \frac C2\sqrt{\chi_X}$. It is kept because the certificate evaluates all three
-expressions, and zero (\cref{cert:variance:fresh}); the certificate also checks
-the condition $0\le l\le C/2$, whereas the lemma needs only $l\le C$ (at the
-final caps $l\le1<C/2$ holds automatically, every piece cap being larger than
-$2$). The pointwise expression $l/M_X$ needs neither the chi-square bound nor the
-variance arguments, and it shows the mechanism, but the final restorations rest
-on the chi-square expressions: at the final caps the bounded-variance expression
+expressions on the branch $l>0$ (\cref{cert:variance:fresh}).
+For $l\le0$ the credit is zero by definition. At the baseline caps
+$l\le1<C/2$ since every piece cap exceeds $2$. The pointwise expression $l/M_X$ needs neither the chi-square bound nor the
+variance arguments. For the baseline restorations the bounded-variance expression
 is the largest at every piece and every pair of pieces (at the first piece about $0.98104$,
 against about $0.98075$ for the one-sided and $0.71382$ for the pointwise
 expression), and on the seven pieces with positive roots $M_i>10^7$.
@@ -1471,10 +1472,11 @@ positive roots $R_\ulaw$ and $d_\ulaw$ are the endpoint bounds of
 are upper bounds
 \begin{equation}\label{eq:variance:pieces}
 \begin{gathered}
- h_i\ge h(X_i),\qquad M_i\ge\bar R(X_i)^{n_i},\qquad
+ M_i\ge\bar R(X_i)^{n_i},\qquad
  \chi_i\ge\bigl(1+\bar\chi(X_i)\bigr)^{n_i}-1\qquad(i\le26),\\
  M_i\ge R_\ulaw(X_i)^{n_i},\qquad
  \chi_i\ge\bigl(1+d_\ulaw(X_i)^2\bigr)^{n_i}-1\qquad(27\le i\le33),\\
+ h_i\ge h(X_i)\qquad(1\le i\le33),\\
  k_{F,i}\ge\kappa_F\bigl(1/X_i,1/\lfloor\sqrt{X_i}\rfloor\bigr),\qquad
  k_{E,i}=\frac3{X_i-3},\qquad
  \varepsilon_i\ge\frac{f_2+h_2}{\lfloor\sqrt{X_i}\rfloor},\qquad
@@ -1513,13 +1515,13 @@ $R_*\ge R_{\rm err}$ be the certified upper bounds of
 
 \paragraph{Fresh restorations and gains.}
 With these data, $\ell_m=\mathcal F(C_m,h_m,M_m,\chi_m)$ is formed for every
-multiset $m$ of pieces of size at most four, and on the pool of size at most six,
+nonempty multiset $m$ of pieces of size at most four, and on the pool of size at most six,
 the selected-only margins $b_F(m)$, $b_E(m)$ are those of
 \eqref{eq:variance:margins}, and the gains are
 \begin{equation}\label{eq:variance:fresh}
- g_F(m),\ g_E(m)\ \ \text{of \eqref{eq:variance:background-gain}}\ \ (|m|\le2),
+ g_F(m),\ g_E(m)\ \ \text{of \eqref{eq:variance:background-gain}}\ \ (1\le |m|\le2),
  \qquad
- g^{\rm sel}_T(m)=\bigl[b_T(m)-R_*\bigr]_+\ \ (T\in\{F,E\},\ |m|\le4).
+ g^{\rm sel}_T(m)=\bigl[b_T(m)-R_*\bigr]_+\ \ (T\in\{F,E\},\ 1\le |m|\le4).
 \end{equation}
 Thus $g_F=g^{\rm sel}_F$, and $g_E(m)$ adds to $g^{\rm sel}_E(m)$ the positive
 backgrounds of degrees one and two and the late-pool terms of degrees three and
@@ -1713,8 +1715,10 @@ common-chamber restoration formulas, background credits of degrees
 one and two, aligned matching credits, and credits of degrees three
 and four are the formulas proved above. Terms pooled over the
 pieces from $2^{31}$ are included only when $b_E(m)\ge R_*$.
-Both assemblies verify $0\le l\le C_m/2$, every gain in $[0,1)$,
-and $k_{F,i},k_{E,i}<1$, then assemble $D_{\rm var}$ using
+The credit uses $l_+=\max(0,1-(C_m-1)h_m)$: a multiset with
+nonpositive raw margin earns zero restoration. On the positive branch
+$l_+=l\le1<C_m/2$. The assemblies use the resulting gains in $[0,1)$
+and $k_{F,i},k_{E,i}<1$ to assemble $D_{\rm var}$ using
 \eqref{eq:variance:dvar}.
 
 \path{research/push_2026_10_25/verify.py} authenticates the preceding

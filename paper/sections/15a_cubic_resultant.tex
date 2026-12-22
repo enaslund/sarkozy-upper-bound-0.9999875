@@ -23,7 +23,7 @@ triples, has norm at most $6p^{-3/2}$.
 
 \begin{proof}
 We first record the polynomial character identity needed for the Gram.
-For a monic squarefree polynomial $D$ of degree $2m$, put
+For a monic squarefree polynomial $D$ of degree $2m$ with $m\ge1$, put
 $\chi_D(f)=\chi(\operatorname{Res}(D,f))$ and
 $S_j(D)=\sum_{f\ {\rm monic},\,\deg f=j}\chi_D(f)$.
 On the finite \'etale algebra $\Fp[X]/D$, use the additive character
@@ -32,16 +32,26 @@ coefficient of $X^{-1}$ at infinity. In the monomial basis
 $X^{2m-1},\ldots,X,1$, ordered by decreasing degree, the matrix of
 $(u,v)\mapsto\operatorname{res}(uv/D)$ has antidiagonal entries $1$
 and zeros below that antidiagonal, so its determinant is
-$(-1)^{m(2m-1)}$. Factoring the algebra into fields and evaluating
-the quadratic Gauss sums gives
+$(-1)^{m(2m-1)}$. In each field factor the restriction of $\psi_D$ is
+nontrivial by nondegeneracy of this pairing, and the quadratic character
+is the quadratic character of its norm. Counting square roots in each
+factor therefore gives
+$\sum_z\chi_D(z)\psi_D(z)=\sum_z\psi_D(z^2)$. Diagonalizing this
+$2m$-variable quadratic form gives
+$\chi((-1)^{m(2m-1)})G^{2m}=p^m$, where the ordinary Gauss sum
+satisfies $G^2=\chi(-1)p$. A change of variables for a unit $b$ yields
 \[
  \sum_z\chi_D(z)\psi_D(bz)=p^m\chi_D(b).
 \]
 This holds also for nonunits $b$: a field factor then has a zero
 multiplicative-character sum. The annihilator of the polynomials
 of degree less than $k$ consists of those of degree less than
-$2m-k$. Summing the displayed Fourier identity over monic degree-$k$
-polynomials, and then over the nonzero leading coefficient, yields
+$2m-k$. Summing the displayed Fourier identity over the coset
+$X^k+\{u:\deg u<k\}$ gives $p^{k-m}\sum_{\deg b<2m-k}
+\chi_D(b)\psi_D(bX^k)$. For $b$ of degree $j$ with leading coefficient
+$c\ne0$, the character $\chi_D(b)$ is unchanged on dividing by $c$.
+The sum of $\psi_D(bX^k)$ over $c\ne0$ is $p-1$ for $j<2m-k-1$
+and $-1$ for $j=2m-k-1$. Hence
 \[
  S_k(D)=p^{k-m}\left((p-1)\sum_{j=0}^{2m-k-2}S_j(D)
                          -S_{2m-k-1}(D)\right),\qquad k<2m.
@@ -132,7 +142,7 @@ proves the last assertion.
 
 As with the four-cycle bound, separate input and output restrictions
 are contractions. A jointly imposed missing-edge mask is a different
-operator and needs its own proof. The complete nine-edge case is used
-in the finite upper comparisons of \cref{prop:upper-soft-nine}.
-Other three-by-three subgraphs there retain matching, path or
-four-cycle witnesses.
+operator and needs its own proof. The finite comparison rule of
+\cref{prop:upper-soft-nine} allows the cubic bound for a complete
+nine-edge component. The sixteen selected records use matching, path
+or four-cycle witnesses and contribute no complete cubic term.

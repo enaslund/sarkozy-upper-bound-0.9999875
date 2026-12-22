@@ -156,8 +156,26 @@ theorem paperQueries_source_eq (j : Chamber) : MainAnchor.paperQueries.source j 
 theorem paperQueries_target_eq (j : Chamber) : MainAnchor.paperQueries.target j = queryTarget j :=
   reservedCut.flip_flip _
 
+/-- At a small prefix prime every query compares the same two chamber labels. -/
+theorem prefixLaw_queryEq_small (hp : p < 2 ^ 16) (hp2 : p ≠ 2) (hp4 : p % 4 ≠ 3) :
+    eventMass (prefixLaw p) (queryEq MainAnchor.paperQueries) = 1 / 2 ^ digitPairs := by
+  rw [prefixLaw, ite_eq_right (not_le.mpr hp), eventMass_eq]
+  rw [← cliqueLaw_coincidence (p := p) digitPairs hp2 hp4
+    (u := querySource 0) (v := queryTarget 0) (by decide)]
+  unfold cliqueLaw affineChamberLaw
+  rw [expect_chamberIidLaw, expect_chamberIidLaw]
+  refine sum_congr rfl fun q _ => congrArg (_ * ·) (sum_congr rfl fun y _ => ?_)
+  have he : queryEq MainAnchor.paperQueries (y ∘ firstChamber) ↔ y 0 = y 2 := by
+    change (∃ j : Chamber, y (firstChamber (MainAnchor.paperQueries.source j)) =
+        y (firstChamber (MainAnchor.paperQueries.target j))) ↔ _
+    simp only [paperQueries_source_eq, paperQueries_target_eq]
+    change (∃ _ : Chamber, y 0 = y 2) ↔ y 0 = y 2
+    simp
+  simp only [he, Function.comp_apply, firstChamber, querySource, queryTarget]
+  by_cases h : y 0 = y 2 <;> simp [h]
+
 /-- **The exception of `𝓔₆` has mass at most `6 · 2^{-𝔪}`** (`lem:frontier:iidlocal`(iv),(v):
-exactly `2^{-𝔪}` for the six-label law, by the union bound here; `thm:density:iid-prefix`(c):
+exactly `2^{-𝔪}` for the six-label law by `prefixLaw_queryEq_small`; `thm:density:iid-prefix`(c):
 `η = 1 - (1 - 2^{-𝔪})⁶ ≤ 6 · 2^{-𝔪}` for the independent-draw law). -/
 theorem prefixLaw_queryEq_le (hp2 : p ≠ 2) (hp4 : p % 4 ≠ 3) :
     eventMass (prefixLaw p) (queryEq MainAnchor.paperQueries) ≤ 6 / 2 ^ digitPairs := by
@@ -180,21 +198,11 @@ theorem prefixLaw_queryEq_le (hp2 : p ≠ 2) (hp4 : p % 4 ≠ 3) :
     rw [this]
     calc prefixEta digitPairs ≤ 6 * (1 / (2 : ℝ) ^ digitPairs) := h6
       _ = 6 / 2 ^ digitPairs := by ring
-  · -- the six-label law: the union bound `cliqueLaw_exception_le`
-    rw [eventMass_eq]
-    have h := cliqueLaw_exception_le (p := p) digitPairs hp2 hp4 (n := 6)
-      (fun k => MainAnchor.paperQueries.source k) (fun k => MainAnchor.paperQueries.target k)
-      (by decide)
-    have h6 : ((6 : ℕ) : ℝ) = 6 := by norm_num
-    rw [h6] at h
-    refine le_trans (le_of_eq (FiniteLaw.expect_congr _ fun z => ?_)) h
-    by_cases hz : queryEq MainAnchor.paperQueries z
-    · have hz' : ∃ k : Fin 6, z (MainAnchor.paperQueries.source k) =
-          z (MainAnchor.paperQueries.target k) := hz
-      simp only [hz, hz', ↓reduceIte]
-    · have hz' : ¬ ∃ k : Fin 6, z (MainAnchor.paperQueries.source k) =
-          z (MainAnchor.paperQueries.target k) := hz
-      simp only [hz, hz', ↓reduceIte]
+  · rename_i hp
+    have small := prefixLaw_queryEq_small p (lt_of_not_ge hp) hp2 hp4
+    rw [prefixLaw, ite_eq_right hp] at small
+    rw [small]
+    exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
 
 /-- `12 · 2^{-𝔪} < 1`. -/
 theorem twelve_div_lt_one : (12 : ℝ) / 2 ^ digitPairs < 1 := by

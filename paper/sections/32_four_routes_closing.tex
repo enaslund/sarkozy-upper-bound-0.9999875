@@ -165,7 +165,7 @@ Fix
  \eps=\frac{a}{72-\vartheta}=\FourRoutesExponent.
 \]
 The $72$ slots, six queries, $33$ middle pieces, cutoff $Q_3=19951586$,
-upper endpoint $P_3=167\cdot2^{40}$, $310$ finite upper bands,
+start of the upper range $P_3=167\cdot2^{40}$, $310$ finite upper bands,
 local coefficient bound $585$, block budget $570$, and external depth
 $64$ remain as specified in the construction. The complete middle
 portfolio is the one specified in
@@ -184,8 +184,9 @@ The middle charge anchor is $a_0=\FourRoutesAnchor$. Its exact
 histograms and analytic prime-counting cells give charges of degrees
 $2,3,4$. Reprice every middle charge by
 $t=e^{2(a-a_0)570}$; this uses the certified maximum block product,
-not an average length. Each upper term retains its own certified
-product-log bound and anchor. Multiply the middle and upper
+not an average length. For the finite upper range use the same blocks
+and cell cardinalities as in \cref{def:record:upper-bands} and price the
+cells directly at $a$. Multiply the middle and upper
 assignments by their normalizing factors, using the new full upper
 reference polynomial, as in
 \cref{lem:four-routes-normalized,lem:four-routes-upper-normalized}.
@@ -194,9 +195,42 @@ coefficient by the corresponding aggregate cap in
 \cref{prop:upper-soft-nine,prop:upper-ss-six,prop:upper-constant-six};
 for LR and RL subtract exactly the rebates in
 \cref{prop:upper-observed-dense}. Every affected charge is then
-resummed. The other upper coefficients retain
-\cref{lem:upper:neumann-refinement}. This changes $S,A,T$ and all
-uses of those totals together.
+resummed. For DR, RD, SR and RS the original (F7) bounds in
+\cref{prop:record:upper} suffice here. These four states contribute to
+degree four. All folded deletions of degree three and all deletions of
+degrees four through seven are included.
+
+Here are the finite upper assignments used in \cref{tab:four-routes-ledger}.
+For $d=3,\ldots,7$ use \cref{eq:record:cell-charge} with $s=d/2$ and
+the selected $a$ on every band. In log coordinates $u=\log x_j$,
+$v=\log x_{j+1}$, put $\alpha=s-1$, $z=\alpha(v-u)$ and
+$f=(1-(1+z)e^{-z})/z$. The chord of the convex function $1/t$
+on $[u,v]$ gives
+\[
+ I_j(s)\le\frac{e^{-\alpha u}}{\alpha}
+    \left(\frac{1-e^{-z}-f}{u}+\frac{f}{v}\right).
+\]
+Keep every cell restart and every positive jump in $g_j$, including the
+initial boundary term. Below $2^{52}$ take
+$n_j=\lfloor L_{\rm band}/v\rfloor$; the nine higher bands use the
+recorded runs. With the normalized coefficients above the resulting
+finite symmetric and skew sums are less than $0.008718625886$ and
+$0.002868387576$, respectively. The calculation in
+\nolinkurl{certificates/root_caps/prices.py} uses outward intervals,
+the $310$ completion records and the twelve state ledgers of each band.
+
+Choose the common finite upper assignments
+\[
+ S_u=0.0087191863880,\qquad A_u=0.0028685652556.
+\]
+These exact rationals allow slack in each channel. To realize the
+assignments, enlarge the finite symmetric and skew envelopes separately
+by positive scalar factors until their respective price sums equal
+$S_u,A_u$ (each sum is positive). Equivalently, evaluate the completed
+series with nonnegative residual coefficients in
+\cref{prop:joint-upper-mean} at these larger arguments. The same pair
+enters $S,A$, the upper part of $T$, the mean allocation and its error.
+Tail and prefix allowances are added separately.
 
 Every restoration is recomputed at $a$ with the density-valid bound
 \begin{equation}\label{eq:four-routes-restoration}
@@ -251,18 +285,33 @@ The construction just specified has
  \Theta<\FourRoutesTheta<1,\qquad
  1-\Theta>2.29\cdot10^{-7}.
 \]
-The reproducible entry point is
-\path{research/epsilon_2026_10_29/verify.py}.
+The companion for this revision provides \texttt{make root-cap-rows} for the
+direct upper prices. The same command evaluates all $18$ entries of
+\cref{tab:four-routes-ledger} from thirteen supplied upstream
+intervals. These are $B,L_0,D,D_{\rm var},R_I$, the three price
+subtotals after removing the finite upper assignments, the resources
+$x,U,V$, the native one-block mean and its first-stage error.
+The calculation uses the same $S_u,A_u$ in every term, including
+$\Delta_u$ and $\mathcal R_u$.
+To recompute these thirteen intervals, run \texttt{make verify}
+in the companion (\path{research/epsilon_2026_10_29/verify.py}).
 Its author assembly and independent complete assembly give intersecting
 outward enclosures with value
-$0.9999997708753344\ldots$.
+$0.99999977086164906\ldots$.
+Using only the displayed entries in \cref{tab:four-routes-ledger}, taking
+upper bounds for positive terms and lower bounds for subtracted terms in
+\eqref{eq:final-joint-closing}, already gives $\Theta<0.99999977088065625$.
 The independent assembly reconstructs all $33$ middle price rows,
 $310$ upper normalizers and comparison polynomials, all restoration
 calls, the chosen-matching reserve, the finite conductor moment,
 the physical resource ratios, and the $192$ shared residual gates.
 It computes \eqref{eq:final-joint-closing} directly. Both assemblies
-use the same completed reference reweighting; its independent local
-review checks $602$ root bounds and $32\,550$ completion inequalities.
+use the same completed reference reweighting. Its independent local
+review checks $602$ root bounds on the $301$ reweighted bands and
+$32\,550=310\cdot105$ completion inequalities over all finite bands.
+The shorter command above takes the grouped nonstar sums as inputs.
+The command \texttt{make root-caps} in \cref{cert:upper-root-caps}
+checks them from the two physical cuts.
 
 The new local checks independently reconstruct all sixteen soft
 comparison graphs and complete character partitions, their exact
@@ -270,8 +319,8 @@ leading matrices, scalar masses, count orders, repairs and tensor
 gates; all fourteen dense law/mixture matrix tests and emission
 rebates; and the complete SS and LC/CL scalar proofs. The exact
 analytic, prefix and density gates hold on $0<a\le91/100000$.
-The local and global records, with source hashes, are in the
-\path{certificates/} and \path{verification/} subdirectories of
+The companion lists the inputs in \path{release-manifest.json}.
+The research archive preserves the original run records under
 \path{research/epsilon_2026_10_29/}. Numerical verification establishes these finite
 assertions; the positive-energy allocation and operator reductions
 are the proofs in the preceding sections.
@@ -282,14 +331,23 @@ The actual reference and its retained marginals satisfy the moment
 catalogue and packet bounds of \cref{sec:density-upgrade} at
 $\vartheta=\FourRoutesDensity$. The new accepting upper laws are
 repaired to those same marginals, so their positive diagonal
-reductions use the same catalogue. All generic selected packets
-have the required unit mixed moment; the stronger weighted
-restoration moments are checked for the actual middle fold laws.
+reductions use the same catalogue. The generic middle, upper and tail
+packets have the moments of \cref{lem:density:packets}. The exceptional
+prefix terms use the separate allowances of \cref{thm:density:iid-prefix}(d).
+The stronger restoration moments hold for the actual middle fold laws
+by \cref{lem:density:strong-F}.
 The first-stage assignments, chosen matching prices, and complete
 upper comparisons are compatible by the preceding construction.
 
-The joint mean proof has strictly positive residual coefficients.
-Consequently its completed positive series has the same robust
+The residual gates in \cref{prop:joint-middle-mean,prop:joint-upper-mean}
+hold with strict slack. Each credited word uses only middle and finite
+upper blocks, from a fixed finite set independent of $N$. Pair its
+mean term with the comparison on the same positive energy before
+inserting the upper prices. The resulting residual is nonnegative and
+at most the unsubtracted comparison charge. Its completed series is
+therefore dominated by the convergent positive comparison series. The
+error $\mathcal R_u$ is charged separately in \eqref{eq:final-joint-closing}.
+This gives the same robust
 inflation and the same two analytic error types as the original
 closing proof. The induction of \cref{thm:density:induction}, in
 its joint form, therefore applies. Its extended analytic domain is

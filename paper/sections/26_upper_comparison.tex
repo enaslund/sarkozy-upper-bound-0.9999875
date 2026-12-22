@@ -3,8 +3,8 @@
 \label{sec:upper-comparison}
 
 \paragraph{What this section proves and how to read it.}
-This section proves (CP4) for upper atoms: of the degree-two and
-degree-three records, $92$ do not force $\mathcal E_6$; $84$ are
+For the baseline comparison law, this section proves (CP4) for upper atoms.
+Of the degree-two and degree-three records, $92$ do not force $\mathcal E_6$; $84$ are
 replaced by \emph{one-way replacements} (called \emph{one-way
 repairs} below: a forcing law with the same actual half marginals
 imposing twelve projected pairs), six by a positive mixture, two
@@ -19,7 +19,10 @@ checked at a band start to every larger prime in the band---its
 catalogue of admissibilities is a list of separate checked
 inequalities, each citable by its display. Inputs:
 \cref{sec:upper-reference}. Outputs: $S_{\rm u}(a),A_{\rm u}(a)$ for
-\cref{sec:closing}.
+\cref{sec:closing}. The final closing uses the six-query laws and
+observed bounds of \cref{subsec:upper-six-refinements} on the affected
+states and prices the cells directly at its own exponent
+(\cref{sec:four-routes-closing}).
 The previous section built, for every block $\Blk$ of class-three primes in
 $[\Pthree,\Pfour)=[167\cdot2^{40},2^{512})$, the all-cut reference $\mu_\Blk$
 (\cref{lem:upper-reference-rp}), its spectral caps and its conditional rows.
@@ -786,7 +789,7 @@ parts (\cref{cor:star-matrix}), and put
  \[
   d_{\rm raw}=\Gamma_Fk_\Delta r+\sum_h\Bigl(E_h+\mathcal R_h+\frac{\eps_hU_h}{1-\eps_h}\Bigr).
  \]
-\item \emph{Block gates:} $c_{\rm new}<\frac12$ and
+\item For the block bound require $c_{\rm new}<\frac12$ and
  $c_{\rm new}^2<\min(s_{\rm new},a_{\rm new})$; for FE and EF also
  $\rho_{\rm old}^2+c_{\rm new}^2<d_{\rm sym}$.
 \end{enumerate}
@@ -955,7 +958,7 @@ the two EL records $G_{02}L$, $G_{12}L$, and the four LE components of
 $h\in\{0,1\}$ (old, new) let
 \begin{itemize}
 \item $\mathcal R_h$ be the nonstar-plus-collision bound of $H_{D_h}$
- (\cref{cor:soft-kernels}), $T_{2,h}$ the sum of the moduli of its two-star
+ on the support specified below (\cref{cor:soft-kernels}(d)), $T_{2,h}$ the sum of the moduli of its two-star
  coefficients and $T_{>,h}=\sum_{|S|\ge3}|c_S|(|S|-1)$ over its higher stars,
  counted before grouping, $\eps_h=T_{2,h}q+T_{>,h}r+\mathcal R_h$ and
  $z_h=1-\eps_h$;
@@ -986,20 +989,26 @@ $\rho_I<1$ and $2F_N<1$.
  the change from $\pi^{\rm old}$, relative to $m_0$, has symmetric part of norm
  at most $d_{\rm s}=e^{\ell_0}(\Gamma k_{\rm s}r+E+2F_N(C_1+u_1))$ and skew part of
  norm at most $d_{\rm a}=e^{\ell_0}(\Gamma k_{\rm a}r+E+2F_N(C_1+u_1))$.
-\item \emph{Block gates:} with $c_0=e^{\ell_0}(C_0+u_0^2)$ and $c_1=c_0+d_{\rm s}+d_{\rm a}$,
- $\max(c_0,c_1)<\frac12$ and $c_0^2+c_1^2<\min(k_{\rm s},k_{\rm a})r$.
+\item For the block bound put $c_0=e^{\ell_0}(C_0+u_0^2)$ and $c_1=c_0+d_{\rm s}+d_{\rm a}$.
+ Require $\max(c_0,c_1)<\frac12$ and $c_0^2+c_1^2<\min(k_{\rm s},k_{\rm a})r$.
 \end{enumerate}
 For the dense EL law of $G_{02}L$ and $G_{12}L$ the exact tests at $\Phat=\pm i$
 give $k_{\rm s}=2.97$, $k_{\rm a}=2.08$ and $k_0=5.606$.
 \end{proposition}
 
 \begin{proof}
-\emph{Kernels and remainders.} $H_{D_h}$ is the soft kernel of
-\cref{cor:soft-kernels} for the cross pairs of the support of $D_h$, with the
-strict-cross mask: it is $\one\otimes\one$ plus its complete star part plus its
-nonstar part minus its collision part, and the last two are bounded by those of
-the Boolean kernel of the support, whose sum is $\mathcal R_h$
-(\cref{cor:soft-kernels}(a),(b)). A two-star has mean $-q$ \eqref{eq:two-root}
+\emph{Kernels and remainders.} For the old law use its $72$ cross pairs.
+For every new LE component use the $74$ pairs $E'$ of
+\cref{prop:le-mixture}, putting coefficient zero on unused pairs.
+For the new EL law use its $78$ pairs. All four calculations use the
+two-sided estimate of \cref{cor:soft-kernels}(d). In the physical chart
+the positive-$\beta$ six-query LE support has $73$ off-diagonal pairs.
+Neither that support nor its twelve-query enlargement is required to be
+transpose invariant. Expanding the strict-cross kernel gives
+$\one\otimes\one$ plus the complete stars plus the nonstar part minus the
+collision part. For the latter two terms $\mathcal R_h$ is the sum of the
+fixed-partition leaf bound and the larger of the two natural coincidence
+bounds, with the row and column incidences of the specified mask. A two-star has mean $-q$ \eqref{eq:two-root}
 and a higher star with $|S|$ leaves a mean of modulus at most $(|S|-1)r$
 (\cref{thm:weil}), so $|Z_{D_h}-1|\le\eps_h$.
 
@@ -1080,6 +1089,27 @@ computational representative here and is itself kept
 (\cref{lem:six-query-retention}).
 \end{proof}
 
+The reader can reconstruct all four partitions with
+\path{certificates/dense_support/verify.py}. For each of the old and new
+masks it builds the compressed partition in column-major pair order,
+checks every refinement, witness, cover, side-specific free degree and
+internal ordering, then sums the two uniform factors of
+\cref{cor:soft-kernels}(d). With $A=p^{-1}\sum_{ij}a_{ij}$ and
+$\Xi=2^{d/2}A$ separately in each orientation, its coincidence bound
+uses $e^\Xi-1-\Xi\le\Xi^2/(2(1-\Xi/3))$ for $0\le\Xi<3$.
+For the two extraction anchors the resulting outward bounds are
+\[
+\begin{array}{c|rrrr}
+ &\mathrm{LE}_{\rm old}&\mathrm{LE}_{\rm new}&
+ \mathrm{EL}_{\rm old}&\mathrm{EL}_{\rm new}\\
+\hline
+10^9\mathcal R_h(2^{47})<&1.902107&2.857115&1.902108&8.827039\\
+10^9\mathcal R_h(2^{48})<&0.950989&1.428461&0.950989&4.413209
+\end{array}
+\]
+The certificates carry the full precision through the repair, using the
+same new LE remainder for each of its four components.
+
 As in \cref{prop:forest-records}, part~(c) here and in
 \cref{prop:le-mixture} is a numerical condition to be checked at
 each application, not proved for arbitrary parameters by the
@@ -1137,9 +1167,9 @@ skew parts of norms at most
 \[
  d_{\rm s}=e^{\ell_0}(\Gamma k_{\rm s}r+E),\qquad d_{\rm a}=e^{\ell_0}(\Gamma k_{\rm a}r+E).
 \]
-\emph{Block gates:} with $c_0=\sum_jw_jc_{0,j}$, where $c_{0,j}$ is the bound
+For the block bound put $c_0=\sum_jw_jc_{0,j}$, where $c_{0,j}$ is the bound
 $e^{\ell_0}(C_{j,0}+u_0^2)$ of \cref{prop:dense-comparison}(c) for the old law, and
-$c_1=c_0+d_{\rm s}+d_{\rm a}$: $\max(c_0,c_1)<\frac12$ and
+$c_1=c_0+d_{\rm s}+d_{\rm a}$. Require $\max(c_0,c_1)<\frac12$ and
 $c_0^2+c_1^2<\min(k_{\rm s},k_{\rm a})r$. For the weight vectors
 $\mathrm I=(\frac15,\frac15,\frac1{10},\frac12)$ and
 $\mathrm{II}=(290450,1,233954,475595)/10^6$ the exact tests give
@@ -1156,10 +1186,9 @@ $\mathcal E_6$, and by \cref{prop:dense-comparison}(a) each repaired component i
 probability coupling of $m_0$ with itself, supported where the raw one is, and
 invariant. A convex combination of such couplings is one. The supports of the
 components are contained in $E'$, and their character coefficients have modulus at
-most one, so the complete nonstar sum and the collision bound of the Boolean kernel
-of $E'$ dominate those of each component term by term (\cref{cor:soft-kernels});
-this is an absolute expansion, not a monotonicity of a signed norm under the
-deletion of edges. The normalizer, the counts, the marginal errors and the repair
+most one. In \cref{cor:soft-kernels}(d) the leaf and collision majorants
+computed on $E'$ therefore apply to each component with zero coefficients
+on its unused pairs. The normalizer, the counts, the marginal errors and the repair
 of each component are its own, as in \cref{prop:dense-comparison}. In one synthesis
 $\mathcal F$ over the union of all supports, with $\|\mathcal F\|^2\le\Gamma$, the
 proof of \cref{prop:dense-comparison}(b) writes the centred change of component $j$
@@ -1177,7 +1206,7 @@ bounds for the old centred norm.
 The proposition is evaluated at the eight endpoints $2^{47}$, $167\cdot2^{40}$,
 $2^{48}$, $2^{49}$, $2^{50}$, $2^{52}$, $2^{56}$ and $2^{60}$, with the extraction
 coefficients of $E'$ certified at $2^{47}$ and $2^{48}$, valid at every larger prime
-(\cref{cor:soft-kernels}), and the collision bounds evaluated at each endpoint. A
+(\cref{cor:soft-kernels}(d)), and the two collision bounds evaluated at each endpoint. A
 band uses the weight vector II only when its complete pair of coefficients is no
 larger than that of I: the $301$ bands below $2^{52}$ use II and the nine from
 $2^{52}$ use I, so no pair of prices is assembled from two different laws. The
@@ -1448,8 +1477,11 @@ own start from $2^{52}$. Each input of a band $[X,Y)$ is evaluated at a point no
 above $X$, for blocks of logarithmic length at most the band's budget
 (\cref{def:record:upper-bands}(c)):
 \begin{itemize}
-\item root caps: at $X$, with the frame witness of the anchor
- (\cref{cert:upper-root-caps});
+\item root caps below $2^{52}$: Route~B at $X$, using the frame witness
+ of the anchor and the graded nonstar coefficients of
+ \cref{cert:upper-root-caps}; from $2^{52}$: Route~A at $X$, using
+ the coarse coefficient floor and both prime classes of
+ \cref{cert:upper-completed-root};
 \item nonroot and observed caps: at $2^{47}$ below $2^{48}$ and at $2^{48}$ above,
  inflated at $X$ and at the band's budget (\cref{cert:upper-band-inputs}(a),(b));
 \item rows: the product-row quantities of \ref{it:record:upper-F3} and
@@ -1550,7 +1582,7 @@ it does not, or deleted. The rest of the subsection sums the
 resulting symmetric and skew prices into $S_{\rm u}$ and
 $A_{\rm u}$, which is hypothesis~(CP4) for upper atoms.
 
-\begin{definition}[The upper comparison law]\label{def:upper-comparison}
+\begin{definition}[The baseline upper comparison law]\label{def:upper-comparison}
 Let $\Blk$ be a block of an upper band (\cref{def:record:upper-bands}), with
 least prime $b$ and $r=b^{-1/2}$, and let $\mu_\Blk=\widetilde\mu_\Blk/P_\mu(r)$
 be its reference (\cref{def:upper-reference}): $\widetilde\mu_\Blk$ is the sum
@@ -1626,8 +1658,8 @@ Let $\Blk$ be a block of an upper band $[X,Y)$, with least prime $b$.
  $\mathcal U_d(a)=e^{2(a-a_{\rm c})l}\,\mathcal U_d(a_{\rm c})$, where
  $\mathcal U_d(a_{\rm c})$ is the bound of \cref{lem:record:block-charge}(i), at
  $s=d/2$, for the band's partition at an exponent $a_{\rm c}\le a$ ($a_{\rm c}=883/10^6$
- for the bands below $2^{52}$, $85941/125000000$ for the inherited partitions from
- $2^{52}$), and $l\ge\max_\Blk\log q_\Blk$ is the recorded bound for the band's block
+ for the bands below $2^{52}$, $0.00068688$ for the original cell charges of
+ the nine inherited partitions from $2^{52}$), and $l\ge\max_\Blk\log q_\Blk$ is the recorded bound for the band's block
  products (\cref{lem:record:repricing}). Then the upper parts of $S$ and $A$ satisfy
  \[
   \sum_{\Blk\ \rm upper}s_\Blk+\sum_{p\ge\Pfour}s_p\le S_{\rm u}(a),\qquad
@@ -1787,8 +1819,10 @@ at $a_{\rm u}=883/10^6$:
  \cref{lem:record:block-charge}(i) for their two-cell partitions;
 \item for the nine bands from $2^{52}$ they are the stored charges of their
  inherited partitions (\cref{def:record:upper-bands}(b)) at $85941/125000000$,
- multiplied by $\exp(2(a_{\rm u}-85941/125000000)l)$; two repricing steps compose to
- one.
+ multiplied by $\exp(2(a_{\rm u}-85941/125000000)l)$. The stored charges at
+ $85941/125000000$ already include one repricing of the cell bound from
+ $0.00068688=72(9.54\cdot10^{-6})$; the two factors multiply to
+ $\exp(2(a_{\rm u}-0.00068688)l)$.
 \end{itemize}
 At $a_{\rm u}$ this gives $S_{\rm bands}(a_{\rm u})<0.013780948065193294$ and
 $A_{\rm bands}(a_{\rm u})<0.006641335659555205$ for the band subtotals (the sums
@@ -1808,8 +1842,10 @@ polynomials $\Pi^{\rm rep}_{\rm s}$, $\Pi^{\rm rep}_{\rm a}$, $\Pi^{\rm del}$
 
 No bound of the form $q_\Blk^{2a}\le e$ is used on upper blocks: every block is
 charged the factor $q_\Blk^{2a}$ once per expanded term, through $S$
-and $A$, and at the final exponent these factors reach about
-$e^{2a\cdot885.436}\approx4.81$. Neither the restoration and variance lemmas of
+and $A$. The largest recorded upper bound for $\log q_\Blk$ is
+$885.43596$ rounded upward to five decimal places. It gives a price
+factor below $4.823$ at the baseline exponent $a=\PushA$ and below
+$4.985$ at the final exponent $a=\FourRoutesA$. Neither the restoration and variance lemmas of
 the middle range nor the positive means use a cap on upper blocks.
 
 \paragraph{Consequences and what to read next.}

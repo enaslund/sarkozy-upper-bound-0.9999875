@@ -9,7 +9,7 @@ public import Sarkozy.Moments.Product
 
 `paper/sections/30_density_moment_upgrade.tex`. The digit-pair law of `def:clique-law`: a digit
 pair is `(A, B)` with `A = a + p k`, `B = b + p k'`, where `(a, b)` is a uniform strict square pair
-of `𝔽_p` (`χ(b - a) = 1`) and `k, k'` are independent uniform digits. We keep the two base-`p`
+of `𝔽_p` (`χ(b - a) = 1`) and conditional on the low pair the two high digits have uniform product law. We keep the two base-`p`
 digits of a label as coordinates: the alphabet is `Digit p = ZMod p × Fin p`, the label
 `x + p y` being `(x, y)`. This is the data `StrictSquarePair p × Fin p × Fin p` of one digit pair
 of `Sarkozy.CliqueData`, and `pairB`, `pairA` are the two labels `cliqueDigit … true` and

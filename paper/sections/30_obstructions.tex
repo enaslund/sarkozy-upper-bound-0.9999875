@@ -2,8 +2,8 @@
 
 \paragraph{What this section is for (not used in the proof).}
 This section records what did not work, where the method stops, and the errors
-the proof had to avoid. Nothing in it is a premise of the main theorem, and no
-proof of Parts~II--V cites it. Each statement is quoted, with its scope, from
+the proof had to avoid. The main theorem uses the constructions and
+estimates in Parts~II--V. Each statement here is quoted, with its scope, from
 the place where it is derived (a section of this paper, the archived manuscripts
 of \cref{subsec:cert:archive}, or a research note), or is checked here by an
 elementary argument (\cref{lem:obs:rejection-covers}, \cref{rem:obs:root-support}(i))
@@ -195,9 +195,11 @@ the accepted query, with arbitrary real weights of total mass one, and let
 $n_{\rm s}$, $n_{\rm a}$ be the symmetric and skew leading norms of the change, in
 units of $r$. Then, for every relative price weight $c\ge1$ on the symmetric part, $c\,n_{\rm s}+n_{\rm a}\ge\sqrt{3/2}$, without
 any positivity. A zero symmetric leading error forces the four sign moments of
-the cross edges into a family with one parameter $\tlaw$, whose skew leading
-norm is $(1+\tlaw^2+(1-\tlaw)^2)^{1/2}$, least at $\tlaw=1/2$; nonnegative weights
-force $\tlaw=0$, pure pairing, with $\sqrt2$; for $0\le\tlaw\le1$ a signed law of the
+the cross edges into a family with one parameter $\tlaw$. The skew norm
+on the distinguished channels is $(1+\tlaw^2+(1-\tlaw)^2)^{1/2}$, least
+at $\tlaw=1/2$. It bounds the full norm from below, with equality for
+the three-component law of \cref{def:record:mixture}. Nonnegative weights
+force $\tlaw=0$, for which the lower bound is $\sqrt2$; for $0\le\tlaw\le1$ a signed law of the
 family has total variation at least $1+\tlaw$, and the three-component law of
 \cref{def:record:mixture} attains it. On the same family the scalar coefficient of the direct Gram of the matching sides in the leading Euclidean model is at least
 $s_\tlaw=(4-2\tlaw+2\tlaw^2+2(1+\tlaw^2)^{1/2})^{1/2}$, with equality for that law
@@ -948,6 +950,25 @@ manuscript. The weighted star-marginal bound of the archived text is used again 
 \cref{lem:graphs:vertex}. The certificate verifies finite assertions and the
 authenticity of their inputs, not the analytic reductions or the external
 theorems (\cref{subsec:cert:model}).
+
+The November review found that the rule printed in the earlier edition
+for the star norm in \cref{cert:upper-root-caps} gives a first LL20 cap
+above the reported value. The October checks of the saved numerical data
+did not detect the change of order in the prose. The present certificate
+specifies the norm and mean orders separately and regenerates its two
+historical nonstar partitions. The two-sided extraction bounds in
+\cref{prop:dense-comparison}, the normalization in
+\cref{def:five-type-datum}, the positive-part margin in the restoration
+certificate, and the direct upper prices in \cref{sec:four-routes-closing}
+also incorporate corrections from that review.
+
+The 21~November revision proves the robustness step in
+\cref{sec:comparison-proof} by first restricting to finitely many
+classes and then bounding the remaining price. It also treats the
+coherent support means on the injective half law and uses the assigned
+piece caps in the joint residual inequalities of \cref{prop:joint-middle-mean}.
+The reproduction record is \path{research/reviews/2026_11_21/audit.md}.
+The earlier reports below describe the readings of their respective editions.
 
 The 30~October revision follows two full source-reading passes by a single
 Codex reviewer. The principal repairs retain the raw total-variation factor

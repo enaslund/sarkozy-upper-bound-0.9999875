@@ -1,0 +1,23 @@
+{
+  "status": "PASS_INDEPENDENT_JOINT_HISTOGRAM_DENSITY_1014587_1000000",
+  "theta": "1014587/1000000",
+  "kappa": "98861/100000",
+  "good_exponent": "1694760/144941",
+  "histogram_rows": 979,
+  "actual_blocks": 12115,
+  "histogram_groups": 526,
+  "cardinality_pieces": 27,
+  "total_gates": 553,
+  "worst_gate": "7811760900169/7812500000000",
+  "error_margin": "2929813/9854130000",
+  "source_sha256": {
+    "research/four_routes_2026_10_26/dense_moments/check_middle_histogram_independently.py": "3c01043794137695a9c7c39fa62010441a2d5601ee281ecd795445b59fc922ae",
+    "research/four_routes_2026_10_26/dense_moments/check_middle_cardinality_independently.py": "7e36b8005dccb24e0d68b3ae0b827d68eab8bb92e3c0eaf7608e95722a1ed734",
+    "research/four_routes_2026_10_26/folded_states/middle_density_histogram.json": "88b35ac5daf2a41d11c9424fe67e28941f563e52a9a4628e9eb7a45ef4ab79dd",
+    "research/push_2026_10_25/global/refined_L570_source.json": "0ad70bfc0c12462c162602a4eb179cd925d3139a125506235bd0feedc5492ba9",
+    "research/advance_2026_10_24/global/final_budget_partitions/exact_block_inputs.json": "f5a7c379a13ab19d6b30661e26dabed892c3d786234254fbd53db71885c1344f",
+    "research/advance_2026_10_24/global/final_budget_partitions/exact_block_histogram.csv": "2b85805d1fd33962e018766248ec0bfbd9c209524689ccf7b04c3a6b9302a667",
+    "research/roadmap_2026_10_18/item06/exact_block_starts.cpp": "0fac0f8d0ee99e92b2aba2633f879fd940c54364b4a7ddd92a2fb87a06f1efa4"
+  },
+  "scope": "Independent regrouping of all authenticated histogram rows and rational log/exp gates. Existing sieve count certificate is a shared premise; no prime partition or scalar price change."
+}

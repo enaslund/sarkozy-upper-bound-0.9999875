@@ -2886,6 +2886,7 @@ public import Sarkozy.MainFinal.Matching
 public import Sarkozy.MainFinal.MiddlePrices
 public import Sarkozy.MainFinal.Structure
 public import Sarkozy.MainFinal.UpperPrices
+public import Sarkozy.MainFinal.FinalUpperAssignments
 public import Sarkozy.MiddleComparison.All
 public import Sarkozy.MiddleComparison.Atom
 public import Sarkozy.MiddleComparison.Block

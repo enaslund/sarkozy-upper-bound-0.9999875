@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "A six-query criterion for a square-difference cardinality bound"
+  description: >-
+    A moment sandwich and six energy inequalities at possible first failures
+    of a density induction imply a power-saving bound on sets of integers
+    with no positive square difference. The saving is 1814179/141970826000.
+    A global upper energy bound and a lower moment bound hold for every
+    admissible set in an interval of length 863660 times a positive scale L,
+    whereas the six local inequalities are required only at a possible first
+    failure. All bounds are explicit hypotheses on real-valued functions.
+  authors: ["Eric Naslund"]
+  responsible_maintainers: ["Eric Naslund"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30"]
+sources:
+  - title: "An Upper Bound Exponent of 0.9999873 for Square-Difference-Free Sets"
+    authors: ["Eric Naslund"]
+    type: "paper"
+    location: "https://github.com/enaslund/sarkozy-upper-bound-0.9999875/blob/master/paper/main.pdf"
+    relationship: "formalizes"
+    note: "Corollary 11.2 gives the joint comparison-and-mean criterion. Section 30 treats the baseline. Section 31, Lemma 32.11 and Theorem 32.12 supply the upgraded density and induction argument. Certificate 33.3 verifies the final numerical closing in the manuscript."
+  - title: "A power saving for square-difference-free sets"
+    authors: ["OpenAI"]
+    type: "paper"
+    location: "https://github.com/openai/math/tree/main/preprints/A-power-saving-for-square-difference-free-sets-September-24-2026"
+    relationship: "background"
+    note: "The September 2026 preprint obtains a power saving and provides background for the reflection and density-to-cardinality arguments."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/Combinatorics/SquareDifference"
+    relationship: "adapts"
+    note: "The companion adapts the square-difference convention and the earlier density-to-cardinality argument. The present criterion uses this manuscript's quantitative induction and six-query closing inequalities."
+status:
+  scope: >-
+    The theorem proves the implication from the stated first-stage, wrapping,
+    signed index, two envelope, and joint inequalities and the two moment
+    bounds to the cardinality estimate. It has a strict contraction
+    assumption on four real constants and explicit decay assumptions on
+    the remainder. Construction of the manuscript's energies and verification
+    of their hypotheses, including finite certificates, are outside this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "GPT Astra 6", "OpenAI Codex (current agent)"]
+      framework: "The companion records Claude-led work and work with OpenAI systems. The present statement was prepared in Codex."
+      tool_setup: "Lean 4, mathlib, interactive prover checks, rewriting, arithmetic tactics, and Lean axiom auditing."
+      prompting_notes: "The author requested work on the conditional theorem and a mathematically readable Palomar statement."
+      cost:
+        wall_time: "The underlying induction and the statement were developed across several sessions. Total elapsed effort was not tracked."
+        spend_usd: "not tracked"
+        hardware: "Local Lean builds and hosted model inference."
+  notes: >-
+    The author credits Claude Opus 5.5 and GPT Astra 6 with the partial Lean
+    formalization. The companion guide identifies its original coordinator as
+    Claude Opus 5.5. Codex prepared this Challenge and Solution. Attribution
+    of individual earlier lemmas to a particular model is unavailable. The
+    manuscript separately credits ChatGPT Pro queries in the research and
+    Muse Wonder-Full 1.0 in writing the paper.
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    The statement abstracts functions on admissible sets from their physical
+    construction. It uses a common vanishing error sequence and a common
+    nonnegative error coefficient across the estimates. It assumes the
+    required contraction strictly; it does not claim the proof of the
+    manuscript's physical contraction or of the unconditional power bound.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "GPT-6.2 Astra, max reasoning, independent audit 1"
+    - "GPT-6.2 Astra, max reasoning, independent audit 2"
+  notes: >-
+    Two independent agent runs reviewed the formal statement, its correspondence
+    with the cited manuscript results, and the scope of the claim. The review
+    involved no independent human sign-off.
+alignment:
+  namespace: "Sarkozy.ClosingCriterion"
+  statements:
+    - source: "Corollary 11.2, Lemma 32.11 and Theorem 32.12, applied to the closing criterion in Section 33"
+      lean: "Sarkozy.ClosingCriterion.cardinality_of_six_query_estimates"
+      module: "ClosingSolution"
+      status: "proved conditional implication"
+      note: "The statement exposes the moment sandwich, six comparison inequalities, and the strict closing inequality in ordinary mathlib terms. The application to the physical constants in Certificate 33.3 is outside this theorem."
+acknowledgements: "The Lean and mathlib developers and the authors of the OpenAI square-difference-free formalization."

@@ -1,6 +1,13 @@
 # What the Lean companion proves and assumes
 
-The main entry point is
+For the exact published exponent, see the current list of hypotheses and the proof on the selected prime partition. The earlier target and route-specific audits below have their own hypotheses. [Published theorem](Supplement/PublishedRetainedMiddle.lean) · [First-failure formulation](Supplement/PublishedResult.lean) · [Current assumptions](PALOMAR.md)
+
+The published cardinality theorem now derives the four-cycle estimate directly for all odd primes. The finite-field inputs imply all selected middle-prime operator estimates, including the final coherent layer. Lean also derives the ordinary and reserved upper row estimates. The two historical witness streams and the signed middle comparison remain explicit hypotheses. The three literature inputs are the curve interface, Ahlgren–Ono and the BMOR progression estimate. [Elementary four-cycle theorem](Supplement/FourCycleElementary.lean) · [Selected middle operators](Supplement/SelectedMiddleAnalyticRemainders.lean)
+
+
+## Earlier conditional theorem for the saving `1/100000`
+
+The earlier theorem is
 [`Sarkozy.BudgetLinks.main_goal_rebased_bl`](Sarkozy/BudgetLinks/Main.lean).
 It concludes `Target.SarkozyBound TargetGoal.epsGoal`, with
 `TargetGoal.epsGoal = 1/100000`. Thus its conclusion is
@@ -26,7 +33,7 @@ The last two are results of the paper whose proofs are assumed in this Lean
 route. Their use should not be mistaken for a formalization of the paper's
 cohomological or representation-theoretic arguments. `Target.TwoVariable` and
 `Target.AhlgrenOno` occur elsewhere in the library but are not hypotheses of
-this principal theorem.
+this earlier theorem.
 
 ## Remaining obligations
 
@@ -57,6 +64,11 @@ and should be read with their own signatures.
 
 ## Checked material
 
+The finite calculation underlying the paper's LL20 and LL22 nonstar coefficients
+can be reproduced with `make root-caps` from the repository root. The Lean
+supplement derives `UpperCapsPaper.NonstarAnchorTables` from an accepted exhaustive forest and integer comparisons on its actual leaf records. It proves the analogous LL22 operator bounds. The default kernel build includes four representative roots and the complete nonstar families on the final two certificate columns. The unrestricted historical instances still require the full finite replay in Lean. [Historical replay scope](Supplement/README.md)
+[Certificate 27.9 verifier](../certificates/root_caps/README.md)
+
 The library includes proofs for the square-difference predicate and its
 preservation, Fourier and reflection arguments, the kernel and comparison
 frameworks, local graph estimates, extraction, density induction, and many
@@ -83,3 +95,15 @@ publication package. The NanoDa run reported no typechecker errors and one
 pretty-printer error; the con-ron verified run accepted its exported
 declarations. Earlier runs with a smaller root list are not used as evidence
 for the final theorem.
+
+## November 18 revision
+
+Route B now bounds the quotient of the physical nonstar norm by `r = 1/√p`
+with `C₂r + C₃r² + C₄r³`. The kernel checks 114 historical coefficient
+prices from the two sets of parity sums, proves the conversion from a valid
+partition to the LL20 physical operator estimate, and checks the two finite
+upper price allowances used for costs and mean credits. Exhaustive replay
+of the historical partitions and the directed cell integrals is external
+to Lean. [Historical sums](Sarkozy/UpperCapsPaper/HistoricalSums.lean) · [Route B](Sarkozy/UpperCapsPaper/NonstarTables.lean) · [Finite allowances](Sarkozy/MainFinal/FinalUpperAssignments.lean) · [Numerical verifier](../certificates/root_caps/README.md)
+
+The first-band star check reconstructs two physical vertex orders on each of LL20 and LL22. It proves the two star bounds and the failure of the incorrect LL20 order. The LL20 physical cap theorem uses the actual complex nonstar operator and derives its first-band bound from the historical partition input. It retains explicit coincidence and spectral inputs. The LL22 physical operator bound is also reduced to valid partition, extraction and parity witnesses at each of the 19 anchors. [LL20 physical cap](Sarkozy/UpperCapsPaper/FirstBandRouteB.lean) · [LL22 historical bounds](Sarkozy/UpperCapsPaper/HistoricalLL22.lean) The earlier `Comparison.paperMain_powerSavingBound` has a stale docstring. Its definition uses density exponent one and gives saving `1814179/142000000000`. The supplement proves the conditional endgame with density exponent `1014587/1000000`, the corresponding wrapping cost, and the exact published saving. Its physical labelling and vertex-error results also apply at every historical root threshold. [Sharp conditional implication](Supplement/RecordInduction.lean) · [Remaining hypotheses](Supplement/README.md)

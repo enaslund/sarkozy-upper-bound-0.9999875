@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FourCycleChallenge",
+  "solution_module": "FourCycleSolution",
+  "theorem_names": [
+    "Sarkozy.ProjectiveFourCycle.four_cycle_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

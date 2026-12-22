@@ -106,7 +106,13 @@ Nonnegative residual coefficients permit exactly the positive
 completion argument of \cref{lem:record:record-expansion}; applying an
 upper price to an isolated negative mean term would not permit it.
 The robustness proof of \cref{lem:record:rec} applies to the combined
-positive series, with the same two kinds of analytic remainder.
+positive series, with the same two kinds of analytic remainder. In
+\cref{eq:final-joint-closing} the middle and upper allocations are first
+subtracted on their common positive energies. The nonnegative residual
+on each such term is bounded above by its coefficient before the
+subtraction. Thus its tail is bounded by the unsubtracted positive
+series in the finite-subfamily argument below. The separately priced
+upper error $\mathcal R_u$ retains its positive sign.
 \end{proof}
 
 \begin{remark}[The trivial value of the mean constant]\label{rem:cp:trivial-mean}
@@ -227,25 +233,41 @@ which is \ref{it:record:E2} minus \ref{it:record:E1}; and the gain
 $\max(0,\ell/\bar C-R_{\rm err})$ of \cref{lem:record:variance-interface}(iii),
 a continuous function of robust bounds. Finally,
 \cref{lem:record:record-expansion}(ii), (iii) combine the bounds of (i) of
-that lemma with the class bounds of (CP5), which are robust uniformly in the
-class by (CP8)(b), through the complete polynomial $\Psi$. The series
-$\sum_\omega b_\omega$ that $\Psi$ dominates has as coefficients $B$, the scalars $c_{\mathcal C}$ and the coefficients of the class bounds; at a $z$-inflated
-counterexample these become functions of $z$ that converge to them uniformly
-over the classes, and we may replace each by its positive part, while the
-errors $o(1)\pi_\omega$ of (CP5) become $\epsilon(z)\pi_\omega$ with one function
-$\epsilon(z)\to0$. Adding to $\Psi$ the positive parts of the changes of the
-$b_\omega$, and $\epsilon(z)(e^{S(x)}\cosh A(x)-1)$, gives a series $\Psi_z$
-with nonnegative coefficients that dominates the inflated bounds. The
-difference $\Psi_z(\hat\pi,\hat y)-\Psi(\hat\pi,\hat y)$ is at most the
-largest change of a coefficient times the sum of the values at $(\hat\pi,\hat
-y)$ of the monomials of the $b_\omega$, plus $\epsilon(z)(e^{\hat S}\cosh\hat
-A-1)$. That sum is finite: the monomials in the prices sum to at most
-$e^{\hat S}\cosh\hat A-1$, since distinct selections have distinct squarefree
-monomials, and those of the class bounds to at most
-$\prod_\Blk(1+\sum_j\hat y_{\Blk,j})$, since each of them contains one auxiliary
-price of each atom of its selection and determines the selection (CP5); this
-product is finite because $\hat y$ has a finite total. So $\Psi_z(\hat\pi,\hat
-y)$ tends to $\Psi(\hat\pi,\hat y)$ as $z\to0$.
+that lemma with the class bounds of (CP5). Fix the upper prices
+$(\hat\pi,\hat y)$. For a class $\mathcal C$ write
+$w_{\mathcal C}=\sum_{\omega\in\mathcal C}\hat\pi_\omega$, where
+$\hat\pi_\omega$ is the product of its upper record prices. These sums
+include selections at all scales. Disjointness of the classes gives
+$\sum_{\mathcal C}w_{\mathcal C}\le W_*:=e^{\hat S}\cosh\hat A-1<\infty$.
+By (CP8)(b) and \cref{def:robust}, at a $z$-inflated counterexample the
+sum of $|I_\omega|/Y$ in each active class is bounded by its uninflated
+class bound plus a common modulus $\eta(z)$, with $\eta(0)=0$ and
+$\eta(z)\to0$. Here $Y>0$. The uninflated bound is at most
+$\sum_{\omega\in\mathcal C}b_\omega(\hat\pi,\hat y)$, since the class
+polynomials have nonnegative coefficients and only selections in
+$\mathcal A_N$ enter at scale $N$. The starting scale and remainder
+bounds are common to all classes.
+
+Use these class estimates for a finite subfamily $F$. For all remaining
+selections use the generic bracket estimate from the proof of
+\cref{lem:record:record-expansion}(ii). Its small-union terms cost at
+most $B(z)\hat\pi_\omega Y$ per selection, with $B(z)=(1+z)B$.
+Its large-union terms together cost at most $c'zY$, uniformly in $F$,
+because they are bounded by the same full sum of nonnegative remainders.
+For selections in no class the uninflated polynomial already includes
+$B\hat\pi_\omega$. For omitted classes its coefficients are nonnegative,
+so one may add their whole generic cost. Taking $B_*$ to bound $B(z)$
+on $[0,z_0]$ gives
+\[
+ \frac{|Y_\nu-Y_\lambda|}{Y}
+ \le \Psi(\hat\pi,\hat y)+(B(z)-B)W_*+c'z+
+       |F|\eta(z)+B_*\sum_{\mathcal C\notin F}w_{\mathcal C}.
+\]
+Take the infimum over finite $F$ on the right and denote the resulting
+error beyond $\Psi(\hat\pi,\hat y)$ by $e(z)$. Given $\delta>0$,
+summability first gives a fixed finite $F$ for which the last term is
+less than $\delta$. For this $F$ the other errors tend to zero with $z$.
+Thus $e(0)=0$ and $e(z)\to0$, as required.
 
 The remainders. By \cref{lem:record:wrap-expansion}, whose proof splits the
 term of an index subset $\mathcal S$ by the set of its wrapping
@@ -388,9 +410,7 @@ $\hat y$,
 \]
 which is hypothesis (i) of \cref{thm:record:criterion}; (CP7) is hypothesis
 (ii). Both hold robustly: the first by \cref{lem:record:rec}(ii), with
-$\mathcal E(z)=\mathcal E+|\Psi_z(\hat\pi,\hat y)-\Psi(\hat\pi,\hat y)|+c'z$,
-where $\Psi_z$ is the inflated series of that proof and $c'$ bounds the
-coefficients of the remainders (\cref{lem:record:rec}(i)), and the second by
+$\mathcal E(z)=\mathcal E+e(z)$ for the error just proved there, and the second by
 (CP8)(b). By \cref{lem:record:rec}(iii) there are $z_0>0$, $\Lsc_1$ and a
 function $\Theta(\cdot)$, continuous at $0$ with
 $\Theta(0)=\max(\Theta,0)<1$, for which (Rec) of
@@ -444,8 +464,9 @@ $2Y_\nu=J_\nu+I_{\nu,\{e\}}$.
 \cref{cor:index-support-frame} with $M_{\rm L}=M_{\rm R}$ the cut matrix of
 $\bigotimes M_{\Blk}$, $\Gamma$ that of $\nu$, and $\mathcal T=2P_e-T_e$, gives
 $|J_\nu|\le V_{\rm L}^{1/2}V_{\rm R}^{1/2}$ with $V_{\rm L}=V_{\bigotimes M}(X)$ and
-$V_{\rm R}=V_{\bigotimes M}(Y)$. By \cref{lem:twointerval} the energy of
-$X^{\Jc}$ under $\bigotimes M_{\Blk}$ is the energy under this measure of a
+$V_{\rm R}=V_{\bigotimes M}(Y)$. Fix $\Jc$ and average the quadratic
+form of $X^{\Jc}_\omega$ over the uniform interval and residue $\omega$.
+By \cref{lem:twointerval} this is the energy under $\bigotimes M_{\Blk}$ of a
 structured slot datum whose changed slots are $u_e$ and $\iota u_e$, each
 with the slot price
 $(\Kint\sq(D_{\Jc_e}))^{a/d}$ and the coarse factor $1$ of a uniform index; by

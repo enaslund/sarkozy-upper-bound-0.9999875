@@ -221,9 +221,9 @@ The bands, the cells and the integers $n_j$ are choices, and any recorded choice
 with $n_j\log x_{j+1}\le L_{\rm band}$ is valid. Below $2^{52}$ the integers $n_j$
 were chosen with $1/(2a\log x_{j+1})$ as a guide; from $2^{52}$ on the
 recorded partitions carry the block
-charges $\mathcal U_d$ of \cref{prop:record:upper}, computed at
-the anchor exponent $85941/125000000$, which the prices then
-reprice (\cref{prop:record:upper}(ii)).
+charges $\mathcal U_d$ of \cref{prop:record:upper}, first evaluated at
+$0.00068688$ and then repriced to $85941/125000000$. The latter
+values are the inputs to the next repricing (\cref{prop:record:upper}(ii)).
 The bands are short below $2^{52}$ because the root caps, which fix the size of all
 the weights, fall fast with $X$ ($d_{\rm L}$ is about $12847$ at $\Pthree$, $6569$
 at $2^{48}$ and $367$ at $2^{52}$), and each band pays the caps of its own start.
@@ -375,8 +375,10 @@ $\operatorname{Diag}_\iota$. Put
 of mass $m_{\mathfrak t}$. The \emph{rows} of the coordinate $c$ at the field
 type $\varphi$ are the objects of the coordinate $c$ of a field law whose other
 coordinate has type $\varphi$; their law is a five-type datum
-(\cref{def:five-type-datum}) whose conditional reference is the law of one outer
-row given the middle row under the $\rm E$ law (\cref{subsec:upper-rows}). At
+(\cref{def:five-type-datum}). Its middle reference $\nu$ is the row-$1$
+marginal of $\rm E$, and $\nu^b$ is the law of an outer row conditional on
+row $1=b$ under $\rm E$. The fold kernel includes the middle density
+$d\nu_{\rm F}/d\nu$ (\cref{subsec:upper-rows}). At
 $\iota$ the half graph of a two-layer graph is its one-layer graph
 (\cref{lem:upper-geometry}(c)); this is why one-layer copies on the reserved
 diagonal can cancel the negative envelopes at $\iota$ (\cref{rem:fold-pairing}).
@@ -461,7 +463,7 @@ $p\equiv3\pmod4$ satisfy (S1). Then hypothesis \ref{it:record:star-H3} of
  total order of $U^+$, with the relative count errors $e_i=e^-_{d^0_i}(n)$ of
  \eqref{eq:graphs:graded}.
 \item $z_\star=r^2(\sum_iK_i+|B_{\rm even}|)$, with the $K_i$ of
- \cref{prop:advance:ordered-star} and $B_{\rm even}$ of \cref{lem:star-mean}
+ \cref{prop:advance:ordered-star} in an independently fixed order and $B_{\rm even}$ of \cref{lem:star-mean}
  for the signs $\chi(\varsigma_{jk})$ of the class $p\equiv3\pmod4$, and
  $Z_\star=2z_\star$.
 \item $N_{\rm ns}=\sum_{k=2}^4C_k(Q)r^k$, where $Q\le p$ is a real number at which
@@ -474,7 +476,8 @@ $p\equiv3\pmod4$ satisfy (S1). Then hypothesis \ref{it:record:star-H3} of
   \cref{def:extraction:records} and \eqref{eq:leaf-factors}, and summed exactly
   over the complete nonstar histogram of the cut, under the monotone-signature gate
   \eqref{eq:monotone-signature}.
- \item At an interpolation point $Q$ (a prime size, not an exponent anchor) they are this sum.
+ \item At an interpolation point $Q$ the certificate rounds the sum upward.
+ The argument $Q$ is a lower bound on the prime $p$ and may be composite.
  \item Between consecutive interpolation points $P_0\le Q<P_1$ the bound is that of
   \cref{lem:logconvex-coefficients}.
  \end{itemize}
@@ -509,7 +512,7 @@ $\Pthree\approx2^{47.38}$; below about $2^{46.34}$ the Route~B criterion
 does not apply to these root cuts.
 
 \begin{lemma}[Monotone endpoint extension]\label{lem:record:monotone-endpoint}
-Fix a root cut, the pivot order, the nonstar partition with its records, the
+Fix a root cut, the pivot orders for the norm and the mean, the nonstar partition with its records, the
 orders of \cref{lem:oct24-collision}, and rationals $s_\star,g_\star$ that satisfy
 \eqref{eq:record:schur} for both signs, for the class $p\equiv3\pmod4$, with the
 numbers of \cref{lem:record:frame-inputs} evaluated at $r_0=p_0^{-1/2}$, where
@@ -642,8 +645,11 @@ $2^{48}$, and $2^b$ on $[2^b,2^{b+1})$ for $b=48,\dots,51$, every frame, star-Gr
 and cross error at $X$ being checked to be at most its anchor value. These give
 $\eps_Z<1$, and $g$ below is an upper bound for $g_{\rm root}$, rounded upward to
 $10^{-8}$, with $gX^{-1/2}<10^{-3}$. By \cref{lem:record:monotone-endpoint} with
-$L'=L_{\rm band}$, the block caps are $d=g\exp(B_{\rm top}L_{\rm band}/(X\log X))$,
-rounded upward to $10^{-6}$; they are the root entries $d_{\rm L}$ (LL20) and
+$L'=L_{\rm band}$, use this rounded $g$ in
+$B_{\rm top}=X\eps_\varrho(X)^2/(1-gX^{-1/2})$.
+Use the full outward enclosure of $B_{\rm top}$ in
+$d=g\exp(B_{\rm top}L_{\rm band}/(X\log X))$, then round $d$ upward to $10^{-6}$.
+These block caps are the root entries $d_{\rm L}$ (LL20) and
 $k_{\rm LL}$ (LL22) of the band. Selected rows (the record holds all $301$):
 \begin{center}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -670,7 +676,39 @@ $\frac{127}{64}2^{51}$ & $577$ & $370.09363192$ & $2.81352\cdot10^{6}$ & $370.09
 \end{tabular}
 \end{center}
 At $2^{52}$ and above the Route~A caps $367,\dots,113$ and $261,\dots,45$
-of \cref{cert:upper-completed-root} are used. The records are:
+of \cref{cert:upper-completed-root} are used.
+
+For $M_\star$, number the $36$ slots of $U^+$ from $0$ in lexicographic order
+of the two chamber coordinates and then the layer. Read each row below from
+least to greatest, taking the last member of the support as its pivot.
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+LL20 & $11,1,28,34,6,31,29,0,30,10,35,7,12,24,25,5,4,26,$\\
+     & $27,8,9,3,2,33,32,16,20,17,14,21,15,22,23,13,19,18$\\
+LL22 & $26,8,12,3,27,30,32,29,9,15,6,17,11,33,18,24,14,35,$\\
+     & $20,5,2,21,23,0,22,34,1,13,25,10,4,19,28,7,16,31$
+\end{tabular}
+\end{center}
+For $z_\star$ use decreasing internal degree, breaking ties by increasing
+index, and set $Z_\star=2z_\star$. Changing the order regroups the same star
+function $h_\star$. By \cref{lem:star-mean} the two applications give the
+norm and mean bounds required by \ref{it:record:star-H3}.
+For example, at $\Pthree$ on LL20,
+$3126.82962<M_\star/r<3126.82963$ and $12714.55076<N_{\rm ns}/r<12714.55077$.
+The resulting $B_{\rm top}<252264338.179839$ gives the first block cap above.
+Using the degree order for $M_\star$ would give $B_{\rm top}>260355881$.
+
+In the companion edition specified in \cref{app:certificates},
+run \texttt{make root-caps} from the repository root to regenerate the two
+partitions and check these bounds.
+The initial classes are indexed by the first present edge and either the first
+disjoint edge or the first further edge in its row and column. Each subsequent
+split decides one free edge in both ways. The verifier checks each split,
+the witness rectangle, its strongly connected components, the covers and
+factor orders at each leaf. The two cuts have $69604434$ and $38652350$
+leaves respectively. Summing the leaf estimates of \cref{cor:extraction-leaf}
+with their multiplicities gives the $19$ anchor triples for each cut.
+The following files record the original calculation.
 \begin{itemize}
 \item the coefficient tables
  \path{research/further_2026_10_25/upper/special_coefficients/LL20_coefficients.json}
@@ -709,8 +747,8 @@ of \cref{cert:upper-completed-root} are used. The records are:
 \paragraph{Where the root cost lies.} At $\Pthree$ the nonstar term
 $N_{\rm ns}/r\approx12715$ is about $99\%$ of $g(\mathrm{LL20})$, while the frame
 coefficient is $g_\star=3193/32$, about $99.8$, and the coincidence term
-$D_{\rm col}/r$ about $18.6$: the root is expensive because of its many
-two-matchings, not because of its frame.
+$D_{\rm col}/r$ about $18.6$. The three-witness term contributes about
+$11932.10$ to $N_{\rm ns}/r$, or $93.85\%$.
 
 \paragraph{Route A from $2^{52}$: the completed root.}
 From $2^{52}$ on, the root caps come from the Route~A criterion
@@ -727,8 +765,8 @@ following are inputs of \cref{thm:spectral-criterion}, with the admissibility th
 it requires.
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Perpendicular inputs.} $N_{\rm ns}=\sum_{k=2}^4C_k(Q)r^k$ with the
- nonstar coefficients of \cref{cor:extraction-leaf}(b) at a fixed $Q\le p_0$ at which
- (S1) holds;
+ upper bounds $C_k(Q)$ for the nonstar coefficients of \cref{cor:extraction-leaf}(b)
+ at a fixed $Q\le p_0$ at which (S1) holds;
  $D_{\rm col}=\min(D_{\rm ord},D_{\rm nat})$, a minimum as in
  \cref{lem:oct24-collision}(e); $M_\star$ the larger over the two classes of the bound of
  \cref{prop:advance:ordered-star}; and $\eps_Z$ the smaller of
@@ -805,23 +843,39 @@ $2^{64}$ & $112.38975257$ & $113$ & $44.77917248$ & $45$\\
 \bottomrule
 \end{tabular}
 \end{center}
-At $2^{64}$ the recorded $g$ is attained by the class-one tests. The
-Route~A caps of LL20 and LL22 are $3458$ and $1123$ at $2^{50}$ and $723$ and $543$ at
-$2^{51}$; they are larger than the class-three caps by Route~B and are not used. The records are the grids
-\path{upper_low_grid.json} ($2^{52}$), \path{upper_low_odd_grid.json} ($2^{53}$),
-\path{upper_odd_grid.json} ($2^{55}$, $2^{57}$) and \path{upper_augmented_grid.json}
-($2^{54}$, $2^{56}$, $2^{58}$, $2^{60}$, $2^{64}$) in
-\path{research/advance_2026_10_17/sparse/}, produced by \path{build_upper_low_grid.py},
-\path{build_upper_low_odd_grid.py}, \path{build_upper_odd_grid.py} and
-\path{build_augmented_grid.py} through \path{augmented_spectral_core.py} and
-\path{conditional_star_rank_spectral.py}; the band map
-\path{research/roadmap_2026_10_18/item15/UPPER_PROVIDER_COVERAGE.json} records which
-grid supplies each band and cut, and \path{replay_upper_psd.py} of the same
-directory recomputes the coefficients and repeats every positivity test by
-fraction-free elimination. The root entries of the nine bands from $2^{52}$ on, in
-\path{research/further_2026_10_25/upper/upper_dense_refined.json}, are these
-integers, and so are those of the tail datum ($113$ and $45$, in
-\path{research/roadmap_2026_10_18/item12/upper_v2_local.json}).
+The coefficient floor $Q$ is the largest member of
+$\{2^{52},2^{54},2^{56},2^{58},2^{60}\}$ at most $X$.
+Each floor uses the physical root partition and the coarse extension errors
+$e_t$. In \eqref{eq:leaf-factors} it replaces each special sum
+$\mathsf S_{\rm m}(s)$ or $\mathsf S_\varrho(s)$ by the corresponding upper bound
+$\max_i\sum_j w_{ij}$, independent of $s$. Thus the vertex factors are
+nondecreasing, and rounding their square roots upward on the $2^{-48}$ grid
+gives coefficient upper bounds by \cref{cor:extraction-leaf}.
+The graded factors used for \cref{cert:upper-root-caps} give a different
+coefficient table at the common threshold $2^{52}$. For both prime classes the centered star norm
+uses the permutation for that cut in \cref{cert:upper-root-caps}, and the mean
+uses decreasing internal degree with ties in increasing index order.
+For example, on LL22 at $Q=2^{54}$ the re-summed table gives
+\[
+ 9\,459\,256\,664.99933 <
+ C_2(Q)+2^{-27}C_3(Q)+2^{-54}C_4(Q)
+ < 9\,459\,256\,665 .
+\]
+Here $C_k(Q)$ are the quantized leaf majorants. Both classes pass the resulting
+matrix tests, including the negative sign in class one. At $2^{64}$ the recorded
+$g$ for each root is attained in class one. Since the same pair $(g,B_{\rm top})$
+bounds each individual prime of either class there, the tensor-product bound
+also applies to a block containing primes of both classes.
+
+The companion edition specified in \cref{app:certificates} supplies the
+ten coarse coefficient tables and the eighteen
+pairs $(g,B_{\rm top})$ with their rational test parameters in
+\path{certificates/high_roots/data/}. Run \texttt{make root-caps} to check
+the tree and sum its signatures at all five floors for both cuts, and
+\texttt{make high-caps} to rebuild the graph, conditional stars, collision
+and neighbourhood bounds, signed matrices and their exact rational tests.
+The latter command checks the $18$ block caps against this table, the nine
+band records and the two root inputs $113,45$ of the separate tail datum.
 \end{certificate}
 
 \subsubsection{Cross-weighted root refinement and the final reference}
@@ -987,22 +1041,22 @@ row quantities---have been evaluated at the band start and pass
 the exact tests named below. The items identify the data file
 and independent review for each kind of input.
 \begin{enumerate}[label=(\alph*)]
-\item \emph{Class-three nonroot caps.} The records are
- \path{research/advance_2026_10_24/upper/lower_p47/class3_caps.json} ($2^{47}$) and
- \path{research/advance_2026_10_24/upper/class3_nonroot_caps.json} ($2^{48}$). Each
- holds the ten cuts with $g$ and $B_{\rm top}$ and $20$ exact PSD tests (two signs
- per cut). They are produced by \path{class3_nonroot.py} and
- \path{extend_lower_caps47.py} of the same directory. The review
- \path{review_class3_nonroot.py} (records \path{class3_nonroot_review.json} and
- \path{lower_p47/class3_review.json}, both
- \texttt{PASS\_INDEPENDENT\_CLASS3\_NONROOT\_UPPER}) rebuilds the matrices from their definitions, checks both signs in the positive-semidefiniteness tests exactly, and recomputes every completion weight of \cref{lem:five-type} for the ten non-principal cuts.
-\item \emph{Observed caps} (\cref{prop:observed-caps}). The records are
- \path{observed_caps.json} and \path{lower_p47/observed_caps.json}; the reviews
- \path{observed_caps_review.json} and \path{lower_p47/observed_review.json}, both
- \texttt{PASS\_INDEPENDENT\_OBSERVED\_MARGINAL\_CAPS}, cover the actual
- projections of the eighteen half labels to the twelve and the six observed
- labels, $4$ PSD tests and $2622$ frame pairs. All these files are in
- \path{research/advance_2026_10_24/upper/}.
+\item \emph{Class-three nonroot caps.} The ten cuts at each of $2^{47}$ and
+ $2^{48}$ are in \path{certificates/high_roots/data/route_a.json}.
+ \texttt{make high-caps} generates their compressed nonstar cylinders,
+ exact bucket weights, graph matrices and error bounds from the physical
+ slots. It checks the two class-three signs for each cut and threshold
+ ($40$ rational tests), recomputes $B_{\rm top}$ and the inflated caps
+ at the $310$ pairs $(X,L_{\rm band})$, and compares them to the selected
+ chamber and layer inputs. The four observed-state exceptions have the
+ separate bounds in part~(b).
+\item \emph{Observed caps} (\cref{prop:observed-caps}).
+ \path{certificates/high_roots/observed.py}, run by \texttt{make high-caps},
+ derives both projections of the eighteen half labels, checks four
+ rational matrix tests, sums the $2622$ visible-frame pairs at each
+ threshold, and bounds the hidden features with the full half law.
+ It checks the $16$ latent identifications and the resulting four
+ reserved-state caps in each of the $310$ band records.
 \item \emph{Rows.} The product-row quantities of \ref{it:record:upper-F3} and
  \ref{it:record:upper-F4} are evaluated at the band's start $X$ with
  $\bar n=L_{\rm band}/\log X$ (field \texttt{field\_primitives} of the band
@@ -1049,10 +1103,15 @@ and independent review for each kind of input.
  \path{research/advance_2026_10_17/sparse/}, built by \path{build_augmented_grid.py}
  with four exact rational tests per cut and threshold (two classes, two signs),
  each of the form \eqref{eq:spectral-test}, and the gates of
- \ref{it:record:upper-F6}. The replays \path{replay_upper_psd.py} and
- \path{replay_upper_local_inputs.py} of \path{research/roadmap_2026_10_18/item15/}
- recompute every cap, the six rows and their Schur coefficients (with $H<103/100$
- asserted for every row), and the integer inputs.
+ \ref{it:record:upper-F6}. In the companion edition specified in
+ \cref{app:certificates}, \texttt{make high-caps}
+ rebuilds both signs for both classes on the ten nonroot cuts at $2^{64}$
+ and on the four layer cuts EL22, FE22, FF22, EE22 used at $2^{54}$
+ ($56$ rational tests). It checks the all-prime block caps against
+ the separate tail datum. The research replay
+ \path{research/roadmap_2026_10_18/item15/replay_upper_local_inputs.py}
+ checks the six rows and their Schur coefficients ($H<103/100$ for
+ every row), and the integer inputs.
 \end{enumerate}
 The searches only chose finite partitions and rational parameters; the proof uses
 the exact tests and the stated formulas.
@@ -1485,9 +1544,11 @@ and the centre-normalization and deleted-label errors are at most
 \]
 One-pin monomials are constant on the leaf allowed set and disappear under centring.
 The direct singleton terms and the size-one components of higher stars lie in the
-singleton subspace, which is orthogonal to all supports of size at least two: sum their
-squared bounds, take one square root, then add the pointwise pair-diagonal and scalar
-empty-support errors. The exact pair-support totals $(\sum_T\mathfrak a_T,\sum_T\mathfrak
+same singleton subspace. Add the direct singleton norm bound (the principal term and
+the two errors in (PR11)) to the norm bound for the singleton components of higher
+stars. Square this sum, add the squared bounds for the mutually orthogonal exact
+supports of size at least two, and take the square root. Finally add the pointwise
+pair-diagonal and scalar empty-support errors. The exact pair-support totals $(\sum_T\mathfrak a_T,\sum_T\mathfrak
 b_T)$ are $(6984,221400)$ and $(6792,213144)$ in the two prime classes, and the leading
 squared higher-support Gram totals are $18048$ and $18240$; both orientations are
 enumerated.
@@ -1533,7 +1594,16 @@ and the global normalizer is an average under the common middle reference; hence
 \[
  \ell_{\rm mid}=\frac{2\Delta}{1-\max(\eps_{\rm F},\eps_{\rm E})}
 \]
-bounds both middle-density log ratios. This linear majorant, rather than a pointwise
+bounds both middle-density log ratios. Explicitly, if $b$ is the middle
+row and $u(b)=Z_{\rm F}(b)/Z_{\rm E}(b)$, the pinned counts before the
+cross factors are common to both laws, so
+\[
+ \frac{d\nu_{\rm F}}{d\nu}(b)=\frac{u(b)}{\int u\,d\nu}.
+\]
+The upper and lower bounds on $u$ give the stated factor of two in
+$\ell_{\rm mid}$. They also give absolute continuity on the matching support
+since $Z_{\rm E}\ge1-\eps_{\rm E}>0$ for every admissible pinning.
+This linear majorant, rather than a pointwise
 logarithmic formula, has the required monotonicity: every coefficient above, after its
 indicated power of $r$ is removed, is admissible (\cref{lem:majorant}). Indeed each is
 built by sums, products, maxima, minima, square roots, exponentials and the maps
@@ -1544,6 +1614,38 @@ $\sqrt{1-I_0}/r$, $N^{\rm ns}_k/r^2$ and $D^{\rm col}_k/r^2$
 $\ell_{\rm E}$; so $\eps_k/r$, $\mathsf M_k/r$, $\Delta/r^2$, $\mathsf M_\Delta/r$,
 $\ell_{\rm mid}/r^2$ and $c_{\rm mar}$ are admissible. For example
 $\mathsf B_s/r=(\kappa+(\nu_\chi/r)^sr^{s-2})^{1/2}$ for $s\ge3$.
+
+\paragraph{A direct check when the other field type is $\rm E$.}
+In $j=1,2$ layers the $z=3j$ middle labels of $\rm FE$ are isolated.
+Its $n_o=6j$ exterior vertices form the bipartite crown with $j$ twins
+per vertex and $6j^2$ arcs. The $\rm EE$ law is uniform on injective
+tuples. For a fixed middle set $B$ let $A(B)$ be the probability that
+a uniform exterior embedding avoids $B$. Thus $m(B)=A(B)/\E_B A(B)$.
+Translation gives $A(B)\ge1-n_oz/p>1/2$. Every insertion into the
+exterior has at most four prescribed signs and excludes at most $12$
+previous labels, so its relative count error is bounded by
+$48p^{-1/2}+240p^{-1}<1/1000$ for $p\ge\Pthree$
+(\cref{lem:extension}). For a prescribed placement of two distinct
+values there is at most one already satisfied edge. Its probability
+is at most $2(1.001)^{n_o-2}(0.999)^{-n_o}p^{-2}<3p^{-2}$.
+The first Bonferroni sum for $A(B)$ is constant by translation.
+The second bounds the oscillation of $A$ by
+$3\binom z2n_o(n_o-1)p^{-2}$. Since $A>1/2$, taking logs
+costs a factor of at most two. This gives $|\log m|<540/p^2$ and
+$11880/p^2$ for one and two layers, including the class-one tail.
+
+For $p\equiv3\pmod4$ the square-affine group is transitive on
+unordered pairs, so the second Bonferroni sum is constant as well.
+Three exterior vertices span at most two edges, and the probability
+of a prescribed triple placement is at most
+$4(1.001)^{n_o-3}(0.999)^{-n_o}p^{-3}<5p^{-3}$.
+The third Bonferroni sum therefore gives
+$|\log m|<10\binom z3 n_o(n_o-1)(n_o-2)p^{-3}$, equal on the right
+to $1200/p^3$ or $264000/p^3$. In these geometries (PR2) has
+$\mathsf J_0\ge2z$ and (PR12) retains
+$\|\mathbf D\|_1\mathsf J_0/p$ with $\|\mathbf D\|_1=6j^2$.
+Consequently the allowance $\ell_{\rm mid}\ge72j^3/p$ used in
+\ref{it:record:upper-F5} covers both estimates.
 
 \subsubsection{Exact-support correlations}\label{subsec:row-anova-correlation}
 The fold row also needs the correlation $\rho_{\rm F}$ of the conditional outer rows in
@@ -1998,8 +2100,10 @@ is a probability measure with uniform one-slot marginals (\cref{lem:marginals}(2
 \emph{Chamber cuts.} Fix a chamber coordinate $c$ and a type $\mathfrak t'$ of the other
 coordinate. The two-layer row data of $c$ at $\mathfrak f(\mathfrak t')$ form a five-type datum
 (\cref{subsec:layer72:upper}), with $\pi_{\rm F}$, $\pi_{\rm E}$ the row laws of the
-$\rm F$ and $\rm E$ field laws, $\Gamma$ and $\nu$ the laws of the rows $0,1$ and of the
-row $0$ under the $\rm E$ law, and $\nu^b$ its conditional law of the row $0$; the merges
+$\rm F$ and $\rm E$ field laws, $\Gamma$ the law of rows $(0,1)$ under $\rm E$,
+$\nu$ the matching marginal of row $1$, and $\nu^b$ the matching law of row $0$
+given row $1=b$. The fold disintegrates relative to these references with its
+full middle density bounded by \ref{it:record:upper-F5}. The merges
 and the constants use only these rows, which is the role of the hidden objects. The
 weights of the slice in $\widetilde\mu_\Blk$ are $w_{\mathfrak t}r^{\deg\mathfrak t}=
 r^{\deg\mathfrak t'}\,a_{\mathfrak s}r^{\deg\mathfrak s}$ ($\mathfrak t_c=\mathfrak s$, $\mathfrak t_{1-c}=\mathfrak t'$,

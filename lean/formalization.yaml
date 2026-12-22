@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "Fourier cancellation for square-difference-free sets"
+  description: >-
+    A square-difference-free subset of the integers exhibits Fourier cancellation
+    between two ordered intervals in suitable residue classes. At ambient length
+    N the formal bound saves a factor of N to the power minus one over 120,
+    uniformly for moduli up to a constant times N to the power one over 20 and
+    frequency denominators up to a cutoff comparable to N to the power one over
+    40. The modulus may contain prime powers.
+  authors: ["Eric Naslund"]
+  responsible_maintainers: ["Eric Naslund"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30", "11P55"]
+sources:
+  - title: "An Upper Bound Exponent of 0.9999873 for Square-Difference-Free Sets"
+    authors: ["Eric Naslund"]
+    type: "paper"
+    location: "https://github.com/enaslund/sarkozy-upper-bound-0.9999875/blob/master/paper/main.pdf"
+    relationship: "formalizes"
+    note: "Proposition 7.3(iii), Corollary 7.4 at beta = 1/20, and the indicator specialization in Section 7. The circle-method proof is in Appendix C."
+  - title: "A power saving for square-difference-free sets"
+    authors: ["OpenAI"]
+    type: "paper"
+    location: "https://github.com/openai/math/tree/main/preprints/A-power-saving-for-square-difference-free-sets-September-24-2026"
+    relationship: "background"
+    note: "The September 2026 preprint develops the square-difference Fourier kernel and its circle-method approximation."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/Combinatorics/SquareDifference"
+    relationship: "adapts"
+    note: "The companion adapts the upstream quadratic exponential sums, sieve and Fourier approximation. It proves the root-class and coefficient comparisons for this estimate and its prescribed exponents. See lean/NOTICES.md."
+status:
+  scope: >-
+    The compared theorem is the indicator version at the paper's fixed exponents.
+    It assumes only the displayed parameter bounds, square-difference-freeness,
+    and the residue and ordering conditions on its inputs. The paper's final
+    cardinality exponent and the later certificate calculations are outside
+    this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "GPT Astra 6", "OpenAI Codex (current agent)"]
+      framework: "The companion records Claude-led work and work with OpenAI systems. The present statement was prepared in Codex."
+      tool_setup: "Lean 4, pinned mathlib, the upstream OpenAI Lean sources, proof tactics and Lean axiom inspection."
+      prompting_notes: "The author requested formalization of the manuscript and preparation of a faithful Palomar statement."
+      cost:
+        wall_time: "Earlier development and preparation of this statement ran in several sessions. Total elapsed effort was not tracked."
+        spend_usd: "not tracked"
+        hardware: "Local Lean builds and hosted model inference."
+  notes: >-
+    The author credits Claude Opus 5.5 and GPT Astra 6 with the partial Lean
+    formalization. The companion guide identifies its original coordinator as
+    Claude Opus 5.5. Codex prepared this Challenge and Solution. Attribution
+    of individual earlier lemmas to a particular model is unavailable. The
+    manuscript separately credits ChatGPT Pro queries in the research and
+    Muse Wonder-Full 1.0 in writing the paper.
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    The manuscript states a uniform estimate for finitely supported complex
+    functions and symbolic admissible exponents. This statement specializes to
+    indicators of two sections of one square-difference-free set and uses
+    beta = kappa = 1/20 and eta = 17/100. The more general theorem is used in
+    the proof. The Lean circle-method argument uses the major arcs from the
+    upstream OpenAI kernel development, with the internal exponent arcExp,
+    to obtain the admissible rates. Appendix C uses eta-arcs. Both routes
+    give the stated uniform estimate.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "GPT-6.2 Astra, max reasoning, independent audit 1"
+    - "GPT-6.2 Astra, max reasoning, independent audit 2"
+  notes: >-
+    Two independent agent runs reviewed the formal statement, its correspondence
+    with the cited manuscript results, and the scope of the claim. The review
+    involved no independent human sign-off.
+alignment:
+  namespace: "Sarkozy.Kernel"
+  statements:
+    - source: "Proposition 7.3(iii) and the indicator specialization of Corollary 7.4"
+      lean: "Sarkozy.Kernel.squareDifferenceFreeKernel"
+      module: "Solution"
+      status: "proved"
+      note: "The normalized indicator transforms have denominator N, the Gauss averages run over units, and the frequency cutoff restricts to squarefree denominators coprime to D."
+acknowledgements: "The mathlib community, the Lean developers, and the authors of the OpenAI square-difference-free formalization."

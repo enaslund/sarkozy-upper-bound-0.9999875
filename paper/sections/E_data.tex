@@ -708,7 +708,11 @@ of \cref{def:record:upper-bands}(e), the band $[2^{64},2^{512})$ of
 \texttt{pieces}, with the tail polynomial \texttt{tail\_comparison}), whose inputs,
 caps and local length $L_{\rm u}$ are listed there; the last row of the table gives instead the prices at
 $a_{\rm u}$, computed from that datum by \cref{lem:tail-prices},
-over the primes $p\ge\Pfour$ beyond the bands.
+over the primes $p\ge\Pfour$ beyond the bands. The $14$ group subtotals
+in each channel use the earlier unnormalized ledgers at $a_{\rm u}$.
+Section~\ref{sec:four-routes-closing} uses the reweighted, normalized
+comparison at its final exponent. In the companion edition specified in
+\cref{app:certificates}, \texttt{make root-cap-rows} replays both calculations.
 
 {\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.92}
 \begin{longtable}{@{}lrrcrrrr@{}}
@@ -1157,14 +1161,18 @@ analytic transfer that depend on $a$ hold on the whole domain $0<a\le9/10000$
 (\path{research/advance_2026_10_24/global/analytic_domain.py}, record
 \path{analytic_domain.json}, with the checker of \cref{cert:record:analytic-stage}):
 the induction slack is $\sigma-a\ge\sigma-9/10000=103/330000$, and at the
-selected exponent $\sigma-a=65195254/201416015625$
+baseline exponent $a=\PushA$, $\sigma-a=65195254/201416015625$
 (\cref{cert:record:frame-data}). The same record checks the prefix gate of
 \cref{cert:record:frame-data}: on the domain the exponent
 $513-\mcl+1024\mcl a$ is at most $-80783/625$ and the price of the
 prefix together with the price of the large-prime tail is less
-than $1.2332\cdot10^{-39}$; at the selected exponent
+than $1.2332\cdot10^{-39}$; at this baseline exponent
 $2^{513-\mcl+1024\mcl a}=2^{-1380939795479/6103515625}<8\cdot10^{-69}$
 (\cref{lem:frontier:iidenergy,rem:prefix-digits}).
+At $a=\FourRoutesA$ the linear slack is instead
+$\sigma-a=20132093/66000000000$. The stronger induction uses
+the density-sensitive slack in \cref{thm:density:induction} and the
+prefix allowance in \cref{thm:density:iid-prefix}(d).
 
 {\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.92}
 \begin{longtable}{@{}lll@{}}

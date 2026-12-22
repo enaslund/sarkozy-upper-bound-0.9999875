@@ -21,9 +21,9 @@ which reuses the middle portfolio and adds the complete upper and
 joint-mean checks in \path{research/epsilon_2026_10_29/}. A
 successful run verifies finite assertions and input identity only;
 it does not verify analytic reductions or external theorems. This appendix says once what such a check
-proves (\cref{subsec:cert:model}); describes the final certificate and lists,
-in the order of the construction, every finite inequality that Parts~II--V use, with
-its checker and its stored record (\cref{subsec:cert:final},
+proves (\cref{subsec:cert:model}); describes the baseline certificate and lists
+its finite obligations in the order of the construction, with their
+checkers and stored records (\cref{subsec:cert:final},
 \cref{tab:cert:finite}); explains how the certificate evaluates $\Theta$
 from the regenerated native source and the upper chain
 (\cref{subsec:cert:evaluation}); lists what the earlier verifiers of the
@@ -34,6 +34,18 @@ The certificates whose content is a list of numbers are collected in
 labels there. No proof in the paper
 uses this appendix except through these certificates and the checks that
 \cref{tab:cert:finite} and \cref{subsec:cert:evaluation} describe.
+
+For the root certificate in this revision, run \texttt{make root-caps}
+from a checkout containing \path{certificates/root_caps/verify.py}.
+The shorter \texttt{make root-cap-rows} starts from the grouped integer
+sums. Revision \texttt{bddc800} of the companion cited in
+\cite{NaslundUpperRepository2026} contains an earlier partition. Its
+outputs cannot be substituted for the historical sums in
+\cref{cert:upper-root-caps}. Run \texttt{make verify} in the companion
+to reproduce the two assemblies of the final closing and check their
+inputs against the printed tables. The companion includes the files
+under \path{research/} needed for this calculation. Other paths in
+this appendix document earlier computations in the research archive.
 
 \subsection{The certificate model and its scope}\label{subsec:cert:model}
 
@@ -58,13 +70,17 @@ in the stated run.
 Rational inputs are exact fractions; integer identities and positive
 semidefiniteness tests are exact. Logarithms, exponentials and square roots
 are enclosed by intervals with outward-rounded endpoints, at the
-precisions fixed in each script and listed next. The closing is evaluated in outward decimal intervals with
+precisions fixed in each script. The baseline closing uses outward decimal intervals with
 $80$ significant digits: the elementary functions are correctly rounded and
 widened by one unit in the last place, and every other operation is rounded in
 the safe direction (the interval class of
 \path{research/handoff_2026_10_23/tools/conditional_scalars.py},
-\texttt{PREC = 80}, which every closing module imports through
-\path{research/push_2026_10_24/tools/prime_envelope.py}). The local constants
+\texttt{PREC = 80}). The independent final assembly also uses rational
+intervals on a $10^{-48}$ grid for its joint allocation
+(\path{research/epsilon_2026_10_29/review_interval.py}).
+The portable calculation of \cref{cert:four-routes-closing} uses
+$140$-digit decimal interval arithmetic
+(\path{certificates/root_caps/interval.py}). The local constants
 of the middle range are enclosed by fractions on the grid $10^{-45}\Z$ (the
 interval class of \path{research/push_2026_10_24/local_law_audit/check_pure_local.py},
 used by \path{low_domain.py} and \path{signed_law.py} of
@@ -73,15 +89,17 @@ rounded up on $10^{-30}\Z$, and the native source records its enclosures by
 exact rational or terminating decimal ends. This is the standard outward-rounded interval model
 \cite{MooreKearfottCloud09,Neumaier90}. A strict inequality $x<y$ passes only
 when the upper endpoint for $x$ is smaller than the lower endpoint for $y$. A
-decimal displayed in the paper is never an input; a decimal that is an input (a
-witness weight, or one of the matching orientation weights
-$(.5803723,.2409463,.1786814,0)$) is an exact terminating rational.
+rounded table entry reports a bound. A decimal specified as a witness
+weight or a common price, such as $S_u,A_u$ in
+\cref{sec:four-routes-closing}, denotes an exact terminating rational.
 
 \paragraph{Evaluation at endpoints.}
-Every coefficient that a program evaluates at the start of a piece or a band,
-or at a grid threshold, is an admissible majorant (\cref{lem:majorant}), so its
-value there bounds its value at every prime and block of the piece. This
-monotonicity is proved in the text; the programs only evaluate, with an upper
+For an admissible majorant (\cref{lem:majorant}), its value at the
+lower end of a piece bounds its value throughout that piece. Reciprocal
+normalizers instead use the far end, as in
+\cref{lem:four-routes-normalized,lem:four-routes-upper-normalized}.
+The graded nonstar prices between anchors use the interpolation in
+\cref{cert:upper-root-caps}. For the baseline majorants one can use an upper
 bound $1/\lfloor\sqrt X\rfloor$ for $r$ and a lower bound for
 $\log X$ in block counts, where $X$ is the piece start, band start
 or grid threshold in question. The lower bounds for $\log X$ are rational: write
@@ -90,16 +108,16 @@ $\log v=2\sum_{j\ge0}((v-1)/(v+1))^{2j+1}/(2j+1)$ for $v=2$ and $v=u$, after $60
 terms in \path{research/continuation_2026_10_24/local/raw_prices.py}
 (\texttt{log\_lower\_integer}, line~39) and after $40$ terms, rounded down, in
 \path{research/roadmap_2026_10_18/item03/independent_closing.py} (line~74, for
-the restoration counts). All terms are positive, so $\log^-X\le\log X$, and the
+the restoration counts). All terms are nonnegative, so $\log^-X\le\log X$, and the
 counts $\lfloor L/\log^-X\rfloor$ are upper bounds for the numbers of primes of
 a block.
 
 \paragraph{Scope.}
-A successful run verifies the finite assertions and the authenticity of
-their inputs, by hashes recorded before and after the run. It does not verify
+A successful run checks the stated finite assertions. The hashes in its
+record identify the input versions to which those checks apply. It does not verify
 the analytic reductions of the paper, the external theorems (among them
 \cref{thm:weil,thm:bmor,thm:ahlgren-ono}, Deligne's theorem, the Katz--Sarnak
-local monodromy, Kassabov's inequality and Peyre's tensorization), or the
+local monodromy and Kassabov's inequality), or the
 correspondence between a statement and the program that checks it; these are
 proved, or argued, in the text. It is not a proof-assistant formalization.
 The October~18 record, whose verifier still supplies the inputs listed in
@@ -123,7 +141,7 @@ describes them and how the constructions were developed.
 
 \subsection{The baseline verifier chain}\label{subsec:cert:final}
 
-The selected certificate is \path{research/push_2026_10_25/verify.py}, with
+The density-linear baseline certificate is \path{research/push_2026_10_25/verify.py}, with
 record \path{research/push_2026_10_25/verification/selected.json} (\texttt{PASS},
 default and full tiers). It retains all $1599$ pins of its predecessor
 \path{research/improvements_2026_10_25/verification/selected.json}
@@ -138,7 +156,7 @@ $\Theta<\PushTheta$. The source anchor is $4442183/5000000000$.
 \begingroup\sloppy
 \paragraph{How it is run.}
 From the repository root, with an interpreter PYTHON importing NumPy and
-SymPy, the command \texttt{PYTHON -B paper/verify.py} runs the selected chain;
+SymPy, the command \texttt{PYTHON -B paper/verify.py} runs the baseline chain;
 \texttt{-{}-full} additionally regenerates its exact arithmetic sources.
 The launcher reconstructs two authenticated temporary trees: the original
 five-stage checkpoint \texttt{further\_2026\_10\_25} at \texttt{8dc0a3fe},
@@ -281,8 +299,9 @@ certificate for the selected exponent.\par
 {\footnotesize\sloppy
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
-\caption{The finite inequalities used in Parts~II--V, in the order of the
-construction, with their checkers.}\label{tab:cert:finite}\\
+\caption{Finite inequalities of the baseline construction and their checkers.
+The additional checks for the selected theorem are given in
+\cref{cert:four-routes-closing}.}\label{tab:cert:finite}\\
 \toprule
 Used in & Finite assertion & Checker\\
 \midrule
@@ -408,7 +427,7 @@ Used in & Finite assertion & Checker\\
  \path{research/improvements_2026_10_25/global/scalar_adapters.py} and checked
  against the author rows by its native reviewer\\
 \cref{cert:variance:fresh,cor:variance:final,prop:background-variance,lem:pool-coupons}
- & restorations at the piece caps, $0\le\ell\le C_m/2$, gains in $[0,1)$,
+ & restorations at the piece caps, $0\le l_+=\max(0,l)\le C_m/2$, gains in $[0,1)$,
  $D_{\rm var}$ & C/\path{envelopes/restoration.py}, \path{background_variance.py},
  \path{coarse_tail_coupons.py}; A/\path{envelopes/beta_restoration.py},
  \path{piece_cap_restoration.py}, \path{beta_higher_variance.py}, inside
@@ -449,14 +468,18 @@ Used in & Finite assertion & Checker\\
  F/\path{upper/special_upper_review.json} (inside F:\,\path{upper}; the rows
  re-summed in the full tier); A/\path{upper/even_extraction_review.json},
  \path{even_roots_review.json}\\
-\cref{lem:upper-completed-root} & the completed-root caps from $2^{52}$
- (\cref{cert:upper-completed-root}) & the grids of
- \path{research/advance_2026_10_17/sparse/} and the output of the replay
- R/\path{item15/replay_upper_psd.py}, authenticated by hash; no tier of the
- chain repeats these tests\\
+\cref{lem:upper-completed-root,cert:upper-completed-root}
+ & the $18$ completed-root entries from $2^{52}$, the finite nonroot caps
+ and the all-prime tail spectral caps
+ & \texttt{make root-caps} sums the five coarse coefficient tables per root
+ on the checked partition; \texttt{make high-caps} rebuilds $128$ selected
+ tests from the four historical grids ($72$ root, $40$ nonroot at $2^{64}$,
+ $16$ repair inputs at $2^{54}$) and $40$ finite class-three nonroot tests
+ at $2^{47},2^{48}$; \path{certificates/high_roots/README.md}\\
 \cref{prop:observed-caps} & the merge and constant caps of the observed
- marginals & A/\path{upper/observed_caps.json}, \path{observed_caps_review.json};
- A/\path{upper/lower_p47/observed_caps.json}, \path{observed_review.json}\\
+ marginals & \texttt{make high-caps};
+ \path{certificates/high_roots/observed.py}, full and observed feature matrices,
+ hidden-feature bounds and four state caps in every band\\
 \cref{cert:upper-band-inputs} & the class-three nonroot caps; the row
  quantities of \ref{it:record:upper-F3}, \ref{it:record:upper-F4} &
  A/\path{upper/class3_nonroot_caps.json}, \path{class3_nonroot_review.json};
@@ -513,7 +536,9 @@ Used in & Finite assertion & Checker\\
  \path{high72_oneway_adapter.py} and \path{high72_oneway_jointstar_adapter.py};
  the coefficients are the field \texttt{tail\_comparison} of
  R/\path{item12/upper_v2_local.json}, compared and re-summed by
- P/\path{tools/check_upper.py}:55--57 (full); no tier recomputes the caps\\
+ P/\path{tools/check_upper.py}:55--57 (full). The standalone
+ \texttt{make tail-repairs} recomputes the $94$ caps and tail polynomials
+ from all $392$ physical records and the four all-prime spectral bounds\\
 \cref{lem:tail-prices} & the tail prices at $a$; a second copy inside $10^{-12}$
  & C/\path{global/closing.py}:141--149 inside F:\,\path{author};
  A/\path{global/analytic_domain.json}\\
@@ -875,7 +900,7 @@ chosen sides of the piece in \cref{prop:signed-sides}(iii).
 
 \begin{certificate}[Positive mean savings]\label{cert:record:means}
 The coupons of \cref{prop:record:mean-credit} are evaluated at the piece caps
-of the selected exponent, for the selections of degree at most four and, on the
+at $a=\PushA$ in the density-linear baseline, for the selections of degree at most four and, on the
 pieces from $2^{31}$, for the selections of degrees five and six pooled there. The
 matching coefficient of the piece $i$ is
 $q_i=w_{{\rm S},i}(s_{E,i}+a_{E,i})$, with the symmetric and skew coefficients

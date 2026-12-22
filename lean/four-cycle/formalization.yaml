@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "The projective four-cycle bound over odd prime fields"
+  description: >-
+    Index a real matrix by ordered pairs of distinct points on the projective line over
+    the field of p elements. Each entry is the quadratic character of the product of
+    the four cross determinants. For every odd prime p, the absolute quadratic form
+    of this matrix is at most 2p times the squared Euclidean norm of the test vector.
+  authors: ["Eric Naslund"]
+  responsible_maintainers: ["Eric Naslund"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11L40"]
+sources:
+  - title: "An Upper Bound Exponent of 0.9999873 for Square-Difference-Free Sets"
+    authors: ["Eric Naslund"]
+    type: "paper"
+    location: "https://github.com/enaslund/sarkozy-upper-bound-0.9999875/blob/master/paper/main.pdf"
+    relationship: "formalizes"
+    note: "Section 15 gives the projective four-cycle matrix and the 2p spectral bound."
+status:
+  scope: >-
+    The complete four-cycle inequality holds for every real test on the full space of
+    ordered distinct projective pairs, including pairs containing the point at infinity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Repository-based Lean development with the pinned Lean 4 and mathlib toolchain."
+      tool_setup: "Lean kernel, Lake, and the independent Lean4Lean export checker."
+      prompting_notes: "The author requested removal of conditional estimates in the square-difference proof."
+      cost:
+        wall_time: "Developed as part of the November 20, 2026 formalization work. This proof's isolated duration was not tracked."
+        spend_usd: "not tracked"
+        hardware: "Local CPU builds and hosted model inference."
+  notes: "Codex prepared the elementary incidence proof and the paired statement and solution."
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    The matrix and bound are those of Section 15. The solution uses interpolation of
+    binary quadratic forms, an incidence Gram identity and a separate estimate of the
+    constant direction. This gives an elementary alternative to the character-table
+    argument in the paper. The comparison target states the equivalent quadratic-form
+    inequality directly.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.2 Astra, independent review alpha", "GPT-6.2 Astra, independent review beta"]
+  notes: >-
+    The two November 20 reviews covered the underlying four-cycle theorem; the paired
+    Challenge and Solution were prepared subsequently. A separate Lean4Lean replay
+    verified the underlying proof. Human review is outstanding.
+alignment:
+  namespace: "Sarkozy.ProjectiveFourCycle"
+  statements:
+    - source: "Section 15, projective four-cycle operator bound"
+      lean: "Sarkozy.ProjectiveFourCycle.four_cycle_bound"
+      module: "FourCycleSolution"
+      status: "proved"
+      note: "The point representatives, four determinants, order of pairs, and unrestricted test vector are explicit in the Challenge."
+acknowledgements: "The Lean, mathlib and Lean4Lean developers."

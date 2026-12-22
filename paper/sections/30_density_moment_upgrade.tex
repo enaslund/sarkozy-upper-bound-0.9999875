@@ -20,7 +20,16 @@ on the finite set $X$. It has \emph{unit mixed $L^r$ norm} if
  \le\prod_{v=1}^d\|f_v\|_{L^r(X)}
 \]
 for all real or complex functions $f_v$, where all norms use uniform
-probability measure. Its \emph{density endpoint} is $d/r$. If $\pi'$ on $X^{d'}$ and $\pi''$ on $X^{d''}$ have unit mixed $L^r$ norm, so does $\pi'\otimes\pi''$, by successive integration; the same holds for convex mixtures and common coordinate permutations. A bound at $r$ also holds at every larger exponent.
+probability measure. We call $d/r$ the \emph{density endpoint} supplied by
+this estimate. For independent laws on $X^d$ and $Y^d$ with this bound,
+their coordinatewise product has the bound on $(X\times Y)^d$, even for
+functions of both labels in each slot. Indeed, fix the $Y$-labels, apply
+the first bound, then apply the second to
+$y\mapsto\|f_v(\cdot,y)\|_{L^r(X)}$. For independent laws on disjoint
+sets of slots, the estimate follows by factoring the integral.
+Convex mixtures on the same alphabet
+and simultaneous permutations of that alphabet preserve the bound.
+A bound at $r$ also holds at every larger exponent.
 \end{definition}
 
 \subsection{Uniform convexity and mixtures on a finite alphabet}
@@ -138,7 +147,7 @@ whenever $j$ is a positive integer satisfying
  j^{j+1}\left(\frac{p+1}{p-1}\right)^{j-1}
  \frac1{(\sqrt p-1)^2}\le1.
 \end{equation}
-The conclusion persists on $\Z/p^2\Z$ when each label is written as $x+py$ with $x,y\in\Fp$, the two $y$-coordinates are independent and uniform, and the pair of $x$-coordinates has either of these laws.
+The conclusion persists on $\Z/p^2\Z$ when each label is written as $x+py$ with $x,y\in\Fp$, the pair of $x$-coordinates has either of these laws, and conditional on that pair the two $y$-coordinates have the uniform product law.
 \end{lemma}
 \begin{proof}
 Relative to uniform probability measure, the centered bilinear form $(f,g)\mapsto\E fg-\E f\E g$ of the pair law has norm at most $L=(p+1)/(p-1)$ on $L^1\times L^1$ and at most $\rho=(\sqrt p+1)/(p-1)=1/(\sqrt p-1)$ on $L^2\times L^2$. The latter is the standard Paley
@@ -221,8 +230,8 @@ $Q\ge2^{2b}$, and the second uses $Q\le2^{2(b+16)}$ and rounds every power
 of two upward. The largest ratio occurs at $b=16$.
 The standalone checker
 \path{research/four_routes_2026_10_26/dense_moments/check_iid72_prefix_moments.py}
-reproduces these tests, the listed interpolation gates and the price
-bounds below using only integer and rational arithmetic; its output is
+reproduces these tests and the listed interpolation gates using integer
+and rational arithmetic. Its output is
 \path{research/four_routes_2026_10_26/dense_moments/iid72_prefix_moment_gates.json}.
 Equations \eqref{eq:density:clique-denominator}--\eqref{eq:density:clique-binomial-gate}
 and \cref{lem:density:typed-mixture} prove the assertion.
@@ -232,8 +241,8 @@ and \cref{lem:density:typed-mixture} prove the assertion.
 Under the digit-pair law of \cref{lem:density:clique36}, fix a map from independent draws from $\{A,B\}$ to the $72$ physical slots under which each draw is used at most twice.
 The resulting law has unit mixed $L^{1200/17}$ norm. The same holds after
 tensoring $m$ independent digit pairs, for any number $m$ of
-digit pairs, and applying any common random square-affine
-permutation of $\Z/p^{2m}\Z$.
+digit pairs, and applying a common random square-affine
+permutation of $\Z/p^{2m}\Z$ chosen independently of the cliques and draws.
 \end{lemma}
 \begin{proof}
 Write $C=\{A,B\}$ for the random two-element clique and $\nu_C$ for the uniform law on $C$.
@@ -279,7 +288,7 @@ the law of \cref{def:clique-law}. Then:
  actual reserved half, and every law obtained by identifying disjoint
  pairs among its independent labels have unit mixed $L^{1200/17}$ norm.
  These statements tensor over selected prefix atoms.
-\item For the six actual queries, let $E_p$ be the restriction of the new reference law $\mu_p$ to the union of their equality events, and put
+\item At a large prefix prime $p\ge2^{16}$, for the six actual queries let $E_p$ be the restriction of the new reference law $\mu_p$ to the union of their equality events, and put
  \[
   \eta=1-(1-2^{-m})^6\le6\cdot2^{-m}.
  \]
@@ -292,6 +301,9 @@ the law of \cref{def:clique-law}. Then:
  \]
  The measure $\nu_p=\mu_p-E_p$ is nonnegative, has mass $1-\eta>0$, and accepts all six
  queries. The symmetric and skew parts of $E_p$ each have operator norm at most $\eta$ between the actual half $L^2$ spaces; no symmetry of $E_p$ is assumed.
+\par At $p<2^{16}$ the six equality events all equal $\{Y_0=Y_2\}$.
+Use $E_p$ of mass $2^{-m}$ as its own symmetric envelope, with
+$M_{\rm L}=M_{\rm R}=\mu_p+E_p$, as in \cref{lem:frontier:iidenergy}(ii).
 \item For $0<a\le91/100000$ and $1<\theta\le51/50$, each of the three
  aggregate prefix allowances $S,A,T$ is less than $2\cdot10^{-13}$,
  including the factor $Q^{\theta-1}$, for alphabet size $Q$, at the unchanged small primes. Thus each is below the bound $10^{-12}$ assigned to it in \cref{def:closing-quantities}.
@@ -299,8 +311,9 @@ the law of \cref{def:clique-law}. Then:
 \end{theorem}
 
 \begin{proof}
-Conditional on the clique and affine map, the $72$ new labels
-are iid. At every reflection cut with two halves of $36$ slots
+At the unchanged small primes the structural assertions in (a) follow
+from \cref{lem:frontier:iidlocal}(i)--(iii). At the modified large primes,
+conditional on the clique and affine map, the $72$ new labels are iid. At every reflection cut with two halves of $36$ slots
 (a balanced reflection) the two halves are independent and have
 the same law, so its cut form is the square of a conditional
 mean.
@@ -314,7 +327,7 @@ square. Hensel lifting then gives the required unit square. This proves
 (a). Part (b) is \cref{lem:density:clique-copies}; the reserved diagonal
 uses $36$ independent labels, each exactly twice.
 
-The query endpoints on the original labels are pairwise
+At the modified large primes the query endpoints are pairwise
 disjoint and each query crosses the reserved binary cut.
 Conditional on the clique and on the labels of the plus half,
 the six labels at the minus endpoints of the six queries are
@@ -351,7 +364,10 @@ norm comparison give, for every positive uniform-marginal law on $72$ slots,
  |\Lambda((f_v)_v)|\le Q^{\theta-1}
                     \prod_v\|f_v\|_{72/\theta}.
 \]
-Apply this only to the terms of the selection expansion (\cref{def:price}) supported at the unchanged primes $p<2^{16}$, where $Q=p^{2m}$. An unselected prefix stays in the RP outside
+At a small prime \cref{lem:frontier:iidlocal}(v) identifies the exception
+as a positive reserved-diagonal measure of mass $2^{-m}$ with uniform
+one-slot marginals after normalization. Apply the displayed inequality
+to this normalized envelope in the terms of the selection expansion (\cref{def:price}) supported at the unchanged primes $p<2^{16}$, where $Q=p^{2m}$. An unselected prefix stays in the RP outside
 reference and pays no such cost. Complete selection of a clique prime
 has the existing conductor price $p^{2ma}$, not $p^{4ma}$.
 Bounding the number of primes by the number of integers gives the common
@@ -363,6 +379,8 @@ upper bound, for each of $S,A,T$,
        <2\cdot10^{-13}<10^{-12}.
 \end{align*}
 The factor $12$ is $6$ for the six equality events times $2$ for bounding the symmetric and skew parts separately. The first term is also less than $2^{-2600}$.
+The price check at $a=91/100000$ is in
+\path{research/epsilon_2026_10_29/check_analytic_domain.py}.
 The new large-prime unit moment leaves only the usual conductor price
 in the second term. This proves (d).
 \end{proof}

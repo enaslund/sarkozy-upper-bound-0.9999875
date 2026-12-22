@@ -1,34 +1,8 @@
 {
-  "format": 1,
-  "date": "2026-11-10",
-  "scope": "Partial conditional companion; the principal conclusion has exponent 0.99999.",
+  "format": 2,
+  "date": "2026-12-22",
+  "scope": "Partial formalization of the published square-difference bound with saving 1814179/141970826000 and its exponent-0.99999 corollary.",
   "toolchain": "leanprover/lean4:v4.35.0-rc3",
-  "source_comparison": {
-    "lean_files_compared": 3632,
-    "noncomment_code_matches_checked_snapshot": true,
-    "comparison": "Comments masked; blank lines and trailing comment whitespace ignored; code line contents and indentation preserved.",
-    "earlier_snapshot_source_hashes_verified": 3634
-  },
-  "publication_checks": {
-    "source_library_build": {
-      "status": "PASS",
-      "jobs": 12588,
-      "cache": "Existing local compiled cache reused."
-    },
-    "public_audit": {
-      "status": "PASS",
-      "declarations": 57449,
-      "headline_roots": 840,
-      "permitted_axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "compiled_library": "The public audit was run against the checked source library. Public proof code matches that library source after comment masking."
-    },
-    "clean_public_source_rebuild_performed": false,
-    "independent_checkers_rerun_for_publication_copy": false
-  },
   "earlier_independent_checks": {
     "date": "2026-11-10",
     "scope": "All 840 Audit.lean headline roots, including BudgetLinks.main_goal_rebased_bl.",
@@ -48,5 +22,251 @@
       "accepted_declarations": 114501,
       "binary_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
     }
+  },
+  "earlier_publication_validation": {
+    "date": "2026-11-10",
+    "source_comparison": {
+      "lean_files_compared": 3632,
+      "noncomment_code_matches_checked_snapshot": true,
+      "comparison": "Comments masked; blank lines and trailing comment whitespace ignored; code line contents and indentation preserved.",
+      "earlier_snapshot_source_hashes_verified": 3634
+    },
+    "publication_checks": {
+      "source_library_build": {
+        "status": "PASS",
+        "jobs": 12588,
+        "cache": "Existing local compiled cache reused."
+      },
+      "public_audit": {
+        "status": "PASS",
+        "declarations": 57449,
+        "headline_roots": 840,
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "compiled_library": "The public audit was run against the checked source library. Public proof code matches that library source after comment masking."
+      },
+      "clean_public_source_rebuild_performed": false,
+      "independent_checkers_rerun_for_publication_copy": false
+    }
+  },
+  "selected_proof_check": {
+    "date": "2026-11-21",
+    "method": "Direct kernel check with autoImplicit disabled and warnings treated as errors, followed by the transitive axiom audit.",
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": {
+      "Sarkozy.RecordInduction.Selected.PublishedBound.cardinality_of_first_failure": {
+        "source": "Supplement/PublishedResult.lean",
+        "source_sha256": "5dde22f6263ec77f8e6227fcdae93b4ec198930110c7e2a6db5e7ccb4fc66bdc"
+      },
+      "Sarkozy.RecordInduction.Selected.PublishedBound.cardinality_of_empty_upper": {
+        "source": "Supplement/PublishedEmptyUpper.lean",
+        "source_sha256": "cb139e896535de06f157cb20a9cc441ec71064595e37184393a960b76b44bd48"
+      },
+      "Sarkozy.RecordInduction.Selected.PublishedBound.cardinality_of_retained_middle": {
+        "source": "Supplement/PublishedRetainedMiddle.lean",
+        "source_sha256": "2476e856d5a3867e35f6b976464b961e49c1845e1bdde2d86e66062a188be39d"
+      }
+    },
+    "paper_specific_hypotheses": [
+      "Both remaining historical certificate intervals (LL20 and LL22).",
+      "The first-failure joint energy inequality on the verified physical laws."
+    ],
+    "literature_hypotheses": [
+      "Curve and sheaf inputs",
+      "Ahlgren–Ono",
+      "Bennett–Martin–O’Bryant–Rechnitzer modulo 4"
+    ],
+    "nonempty_upper_price": "2.473435189384",
+    "sufficient_empty_upper_allowance": "43.579842288831",
+    "sufficient_signed_comparison_allowance_after_retained_credits": "44.579453384831",
+    "independent_parity_sum": {
+      "engine": "Lean4Lean",
+      "accepted_declarations": 26247,
+      "export_sha256": "965896e8baa9a56fe149180b8b6ce2ffab3b9bd1acd3f558decee0f4b079056e",
+      "witness": "finite-upper-higher-parities"
+    },
+    "independent_higher_price": "A separate Lean4Lean run on the complete finite-upper-higher-price export reached a deterministic timeout in an F3 kernel certificate dependency. The standard Lean check and axiom audit passed."
+  },
+  "release_check_2026_11_20": {
+    "date": "2026-11-20",
+    "main_theorem": "Sarkozy.RecordInduction.Selected.PublishedBound.cardinality_of_four_forms",
+    "published_saving": "1814179/141970826000",
+    "histogram_parts_proved": "0–34 (all 35 parts)",
+    "histogram_parts_assumed": "none",
+    "remaining_hypotheses": "Literature, two accepted historical token streams, the remaining physical upper-row inequalities, four signed price tests on the constructed LR/RL laws, and the combined first-failure energy bound at the Table 13 price. See PALOMAR.md.",
+    "commands": {
+      "make lean-check": {
+        "status": "PASS",
+        "lake_jobs": 14915,
+        "supplementary_declarations_audited": 43799,
+        "core_declarations_audited": 57856,
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "make lean-cache-check": {
+        "status": "PASS",
+        "first_party_modules": 5937,
+        "outputs_checked_against_lake_traces": 41559
+      }
+    },
+    "build_method": "Incremental build in the public checkout using the pinned Lake and Lean toolchain. Source-identical cached modules retained their original build traces. Lake checked dependencies and rebuilt changed public inputs. The integrity check rehashed first-party outputs.",
+    "cold_build": false,
+    "external_proof_checkers_rerun": true,
+    "corollary": "Sarkozy.RecordInduction.Selected.PublishedBound.bounds_of_four_forms",
+    "histogram_blocks": 4279913,
+    "histogram_occupied_pairs": 9388,
+    "independent_witnesses": {
+      "certificate-27-9-operators": {
+        "engine": "Lean4Lean",
+        "accepted_declarations": 41136,
+        "executable_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+      },
+      "ordinary-f-joint": {
+        "engine": "Lean4Lean",
+        "accepted_declarations": 42223,
+        "export_sha256": "ef344473fe2e06bfef0f31dddebbc4054aaa4f08419dd52f2d65d478fd7d18c4",
+        "executable_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+      },
+      "reserved-layer-joint": {
+        "engine": "Lean4Lean",
+        "accepted_declarations": 42920,
+        "export_sha256": "8ca16579d1bee86ba9bc25fdb2f32198d022d4bed37e28c3efdc5fee04e64246",
+        "executable_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+      },
+      "histogram-part-zero": {
+        "engine": "Con-Ron",
+        "accepted_declarations": 4637,
+        "export_sha256": "5ef8d78f2fccf93d27b0d8cc4d559e0dd90447cb6f3d5e3e6cd18c78c503930d",
+        "executable_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+      }
+    },
+    "independent_scope": "These checks verify the named exported statements and their dependencies. The full selected-prime cardinality theorem is checked by the standard Lean build."
+  },
+  "source_comparison_2026_11_18": {
+    "lean_files_compared": 3647,
+    "byte_identical": 2200,
+    "equal_after_comment_and_whitespace_comparison": 1447,
+    "other_differences": [],
+    "public_only_lean_files": [],
+    "private_only_lean_files": [],
+    "method": "Compared every Sarkozy library module, the top-level Sarkozy.lean, Audit.lean, ExportNames.lean and lakefile.lean against the matching local research source. Where bytes differed, masked nested block and line comments, preserving code indentation and excluding blank lines and trailing whitespace.",
+    "changed_module_files_with_comment_only_differences": 6,
+    "unresolved_static_Sarkozy_import_names": 0,
+    "date": "2026-11-18"
+  },
+  "publication_checks_2026_11_18": {
+    "changed_public_source_build": {
+      "status": "PASS",
+      "public_base_commit": "bddc800fadcb7efc3397d8a3dfe7a3ce2d7fbe84",
+      "scope": "Every changed or added public Lean source file, including Sarkozy.lean and Audit.lean.",
+      "modules_compiled": 28,
+      "lean_git_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+      "mathlib_git_commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+      "compiler_options": [
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-j2"
+      ],
+      "method": "Invoked the pinned Lean compiler on actual public checkout paths in dependency order. The separate output/search directory excluded every cached artifact belonging to these changed modules. Unchanged project modules were symlinked from the checked local research build cache. Unchanged mathlib, third-party packages and Lean core also used prebuilt imports.",
+      "public_lean_source_sha256": {
+        "Audit": "97b56cb84b780daec5dfc6bebdfc7a9a5a58b87627f4c340a79ca10c0ff4b1ab",
+        "Sarkozy": "157051ca8cc25f7973443cc4afb027919f81904788a92311bf9b1cb0d12bb061",
+        "Sarkozy.BlockRows.UpperJoint": "d34c9df2904942bf06444b7d844d9c9f6ea687e438e61c848f2b3d76f62b8bb6",
+        "Sarkozy.CliqueDeletion.Prefix": "81b7ae75a30fa0f25175e31d5e254ea9cf93dc4d5c3c84841fc052e4176679bd",
+        "Sarkozy.DensityMoments.Clique36": "e61c8ff8148bb1cb929a2850fb407e783262362a13a43aa7850f29b46b3da8ea",
+        "Sarkozy.ExtractionK.All": "e94deeba693a3e93e200ffab4f978f6d91f394ab135e39741cc6a242d253781c",
+        "Sarkozy.ExtractionK.TwoSided": "e09ae26d7304517ede242f4efee97e7f8be301f898c7705854203b6354203290",
+        "Sarkozy.FiveType.Datum": "40a154941742c4d4493682285a66fbeb519caa1a6f770f23a82ae7678b097baf",
+        "Sarkozy.MainFinal.FinalUpperAssignments": "1c2583de83662561cda7f11d5f37978726d4f4e4e695953356c536b02a2abd17",
+        "Sarkozy.SecondOrder.DirectStarInputs": "d89cff024df0398b2cc85ea036d04259fcebae246f0a41f8bd1fbd463c5173ca",
+        "Sarkozy.UpperCapsPaper.All": "69c4343451a712cba0ad4f0a98fe9f4034c769dd656f49e9fda5b81861539a33",
+        "Sarkozy.UpperCapsPaper.FirstBandRouteB": "a8b854f35e7e4e3dbb058c85c4a4a000fe9823e564a08728cca55b3f615e4556",
+        "Sarkozy.UpperCapsPaper.HistoricalGraphPrices": "e6b7035460efd3d83fcaf8124b62b138ddcc4e1d21922c9bc59fdff5f50a27f3",
+        "Sarkozy.UpperCapsPaper.HistoricalLL22": "2d94cff9cbc47ab26417c28ba3b3d298901d02af97caf10a17a2693a31550070",
+        "Sarkozy.UpperCapsPaper.HistoricalSums": "703bc07b9bedf49372f52fe252834087895f10943368187d81ab960395194ee7",
+        "Sarkozy.UpperCapsPaper.NonstarTables": "e324b1460978145ceb456b8c82dc8082b099fe96271ee48dbcbf8e7e72983569",
+        "Sarkozy.UpperCapsPaper.RouteA": "e1a1779ec76644bd4a10cb1c9f2bda54efaa98050b006ee961fe1ce897e34b0c",
+        "Sarkozy.UpperCapsPaper.RouteB": "63617b9b18786c8a4f70a03e8ce8a5f43b6afa18d4fd8a91f29b8b865e7de21a",
+        "Sarkozy.UpperCapsPaper.StarPivotBounds": "859366185656e2e0a1e04dd66cd4e631ffbf84a4bbbc6597950f6bbdbf2a6814",
+        "Sarkozy.UpperCapsPaper.StarPivotCertificate": "b61285dfecbb0686058c744efbd6399c644fbbee3ff37a9af2b3c10a11e90857",
+        "Sarkozy.UpperCapsPaper.StarPivotChecked": "627976460f44e8df5f95c3d5f9dc62d72a4fd310c2ee626aef14e995100768f4",
+        "Sarkozy.UpperCapsPaper.StarPivotEnumeration": "f5be4a559de719d76b53a7898f9c35727f2b0d689c9a0cba010436af98a6c2fa",
+        "Sarkozy.UpperCapsPaper.StarPivotOrders": "187246758692e1c4b6bff44dc6b86a5a91bd738d1b7865a8647140db08ad6de8",
+        "Sarkozy.UpperCapsPaper.StarPivotPhysical": "eccc917b22967ac226d8b9935bb12ee12b7af8c82095b50a09a0dfc542f4b816",
+        "Sarkozy.UpperCapsPaper.StarPivotReconstruction": "55411ae80d892e9f259a261a95bd0f601777610132cffd913b13270e59bd0961",
+        "Sarkozy.UpperCapsPaper.StarPivotRows": "4dacfe13ccc2f3a46ce0fd786aacb311a8c147dca79eef4c4756902d22b712d5",
+        "Sarkozy.UpperCapsPaper.StarPivotSupports": "64dddab9e019a3a34fe7299e9910efa35b1ac704c94a5781621848f6f01ed724",
+        "Sarkozy.UpperComparison.DenseLaws": "5138f2b8a42a6f83e8e1c2458d6a53416849b839aae8353b8ddb2d74c65416bf"
+      },
+      "public_include_str_inputs_sha256": {
+        "certificates/root_caps/data/LL20_sums.json": "ae4f59930d633f0b7174e0c790692637e1475ebc185fe8324c9a37437d0d8161",
+        "certificates/root_caps/data/anchors.json": "c1434a4a987463ea631193a92e8945af250f4f38edc98cfb78355c07585d920d",
+        "certificates/root_caps/data/LL22_sums.json": "bbd5b3e91322ac315a540ae457c9a5043610dbdb82307b4499df46c57484cb86"
+      }
+    },
+    "public_audit": {
+      "status": "PASS",
+      "declarations": 57854,
+      "headline_roots": 857,
+      "headline_print_commands": 859,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compiled_library": "Fresh public changed modules and prebuilt unchanged modules as described above. The source Audit.lean enumerates the entire Sarkozy namespace and prints the axiom dependencies of the listed headline declarations.",
+      "output_sha256": "c2dfd7beb75cb94136e24321ccf82b7030d20efd3d8b9af9056390c2658048a1"
+    },
+    "clean_public_source_rebuild_performed": false,
+    "independent_checkers_rerun_for_this_revision": false,
+    "date": "2026-11-18"
+  },
+  "source_comparison": {
+    "date": "2026-12-22",
+    "lean_files_compared": 6516,
+    "byte_identical": 5069,
+    "equal_after_comment_and_whitespace_comparison": 1447,
+    "other_differences": [],
+    "method": "Compared the top-level Lean sources and every .lean file in Sarkozy, Supplement and PrimeCertificates with the November 21 research revision. When bytes differed, compared code after masking nested block comments and line comments, removing blank lines and trimming trailing whitespace. The toolchain, Lake dependency revisions and all three selected theorem source hashes match."
+  },
+  "latest_release_check": {
+    "date": "2026-11-21",
+    "main_theorem": "Sarkozy.RecordInduction.Selected.PublishedBound.cardinality_of_retained_middle",
+    "published_saving": "1814179/141970826000",
+    "histogram_parts_proved": "0–34 (all 35 parts)",
+    "histogram_parts_assumed": "none",
+    "histogram_blocks": 4279913,
+    "histogram_occupied_pairs": 9388,
+    "remaining_hypotheses": "Literature, HistoricalCertificates (an accepted LL20 stream and an accepted LL22 stream), and RetainedMiddleComparison (the signed middle-prime energy estimate). See Supplement/PublishedRetainedMiddle.lean and PALOMAR.md.",
+    "commands": {
+      "make lean-check": {
+        "status": "PASS",
+        "lake_jobs": 15499,
+        "supplementary_declarations_audited": 47909,
+        "core_declarations_audited": 57857,
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "make lean-cache-check": {
+        "status": "PASS",
+        "first_party_modules": 6512,
+        "outputs_checked_against_lake_traces": 45576
+      }
+    },
+    "build_method": "Recorded Lake build, axiom audits and cache check in the November 21 research checkout. The release source comparison is recorded separately.",
+    "compressed_build_log_sha256": "f1b28ddcd525ae20dd974b688441ec99a7ceec9ae89bbf558e5a37d8ddf40e7f"
   }
 }

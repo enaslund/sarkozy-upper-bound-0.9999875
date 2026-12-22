@@ -170,11 +170,23 @@ $m_I=\E\prod_{i\in I}\psi_i$. The exact partition identity is
 \end{align*}
 where the multiplicities are $6,3,4,1$ and $D_4$ retains four
 distinct auxiliary labels. This identity includes every root-hit hole.
-For any of the five traces $v,t_1,\ldots,t_4$, and any nonempty
-XOR of at most three of their supports, the row and column second
-moments are at most $q$, by Paley orthogonality and the raw pair
-Gram. Hence a product of two such traces has absolute Schur norm
-at most $q$. Also
+For any nonempty support in the four private labels, its trace has
+row and column second moments at most $q$. Indeed, fix the two labels
+of one half and write $A(s)$ for their character factors. If the
+support uses no label of the other half, its trace is $0$ or $-q$.
+One moving label gives the Paley transform of $A$, with squared norm
+at most $q\|A\|_2^2$. For two independent moving labels $c,d$, put
+$T(c,d)=\E_s A(s)\chi(c-s)\chi(d-s)$. Two applications of character
+orthogonality give
+\[
+ \E_{c,d}|T(c,d)|^2
+ =q(1-2q)\E_s|A(s)|^2+q^2|\E_s A(s)|^2\le q(1-q).
+\]
+Conditioning on $c\ne d$ costs at most $(1-q)^{-1}$. This applies
+to the five traces $v,t_1,\ldots,t_4$ and to every nonempty symmetric
+difference of their supports. By Cauchy--Schwarz the product of two
+such traces has absolute row and column sums at most $q$ in probability
+normalization. Also
 \[
  \|P_0(\tau\tau')P_0\|\le2q^{3/2}/h+16q^2/h.
 \]

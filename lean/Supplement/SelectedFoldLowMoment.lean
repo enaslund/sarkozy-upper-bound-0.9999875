@@ -1,0 +1,91 @@
+module
+
+public import Supplement.SelectedFoldLowGamma
+public import Supplement.SelectedReservedLowMaskMoment
+
+/-! Two physical matching cells contribute at most 8/5 off the diagonal. -/
+@[expose] public section
+namespace Sarkozy.RecordInduction.UpperPrime.JointRows.Twin.MatchLow
+open Finset Sarkozy.Labellings Sarkozy.FiveType Sarkozy.JointRows Sarkozy.JointRows.StarOps
+open LayerFold (Flat)
+variable {p : ℕ} [Fact p.Prime]
+
+theorem cell_moment (hp : 10^14≤p) (h3 : p%4=3) (W : WeilBound (ZMod p)) (moving : Target.MovingRoot) {b : Flat p}
+    (hb : Function.Injective b) (s j : Bool) (k : Fin 2) {t : ZMod p} (ht : t∈region b) :
+    ∑v∈(Q b j).erase t,(gam (sites hp W hb (site s k)) t v)^2 ≤ 4/5 := by
+  let ν := sites hp W hb (site s k)
+  let F := score b s t
+  let α := (p:ℝ)/(4*((Q b s).card:ℝ))
+  have pos : 0<((Q b s).card:ℝ) := Nat.cast_pos.mpr (positive hp W hb (site s 0)).card_pos
+  have pp : 0<(p:ℝ) := Nat.cast_pos.mpr (Fact.out : p.Prime).pos
+  have a0 : 0≤α := by positivity
+  have a1 : α≤1001/1000 := by
+    rw [div_le_iff₀ (by positivity : 0<4*((Q b s).card:ℝ))]
+    have h := size hp W hb (site s 0)
+    linarith only [h,pos]
+  have t0 := outside ht
+  have no (l : Fin 2) : y b s l≠t := fun e=>t0 (e ▸ root_mem b s l)
+  have raw := trace_energy hp h3 W moving b hb j (w p s) (pm (p:=p) s) _ _ t (roots_diff hb s) (no 0) (no 1)
+  have restricted : ∑v∈(Q b j).erase t,F v^2≤7554/10000 :=
+    (sum_le_sum_of_subset_of_nonneg (erase_subset t _) (fun v _ _=>sq_nonneg _)).trans raw
+  have point (v : ZMod p) (hv : v∈(Q b j).erase t) :
+      (gam ν t v)^2 ≤ 103/100*(F v)^2+101*(40/(p:ℝ))^2 := by
+    let x := gam ν t v
+    let e := x-α*F v
+    have v0 : v∉M b := (mem_filter.mp (mem_of_mem_erase hv)).2.1
+    have ap : |e|≤40/(p:ℝ) := gamma_approx hp h3 W hb s k t v t0 v0 (ne_of_mem_erase hv).symm
+    have e2 := pow_le_pow_left₀ (abs_nonneg e) ap 2
+    rw [sq_abs] at e2
+    have f2 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ a0 a1 2) (sq_nonneg (F v))
+    have q : x=α*F v+e := by dsimp only [e];ring
+    change x^2≤_
+    rw [q]
+    nlinarith only [sq_nonneg (α*F v-100*e),f2,e2,sq_nonneg (F v)]
+  have sum := sum_le_sum point
+  simp only [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul] at sum
+  have size : (((Q b j).erase t).card:ℝ)≤p := by exact_mod_cast (card_le_univ _).trans_eq (ZMod.card p)
+  have E := mul_le_mul_of_nonneg_right size (show 0≤101*(40/(p:ℝ))^2 by positivity)
+  have err : (p:ℝ)*(101*(40/(p:ℝ))^2)≤1/1000 := by
+    rw [show (p:ℝ)*(101*(40/(p:ℝ))^2)=161600/(p:ℝ) by field_simp;ring,div_le_iff₀ pp]
+    linarith only [show (10:ℝ)^14≤p by exact_mod_cast hp]
+  change ∑v∈(Q b j).erase t,(gam ν t v)^2≤_
+  linarith only [sum,restricted,E,err]
+
+theorem off_region (hp : 10^14≤p) (h3 : p%4=3) (W : WeilBound (ZMod p)) (moving : Target.MovingRoot)
+    {b : Flat p} (hb : Function.Injective b) (s : Bool) (k : Fin 2) {t : ZMod p} (ht : t∈region b) :
+    ∑v∈(region b).erase t,(gam (sites hp W hb (site s k)) t v)^2 ≤ 8/5 := by
+  let f (v : ZMod p) := (gam (sites hp W hb (site s k)) t v)^2
+  change ∑v∈(region b).erase t,f v≤_
+  let A := (Q b false).erase t
+  let B := (Q b true).erase t
+  have h1 : ∑v∈A,f v≤4/5 := cell_moment hp h3 W moving hb s false k ht
+  have h2 : ∑v∈B,f v≤4/5 := cell_moment hp h3 W moving hb s true k ht
+  have z : 0≤∑v∈A∩B,f v := sum_nonneg fun i _=>sq_nonneg _
+  have eq : (∑v∈A∪B,f v)+(∑v∈A∩B,f v)=(∑v∈A,f v)+(∑v∈B,f v) := sum_union_inter
+  rw [erase_union_distrib]
+  change ∑v∈A∪B,f v≤_
+  linarith only [h1,h2,z,eq]
+
+theorem region_row (hp : 10^14≤p) (h3 : p%4=3) (W : WeilBound (ZMod p)) (moving : Target.MovingRoot)
+    {b : Flat p} (hb : Function.Injective b) (s : Bool) {t : ZMod p} (ht : t∈region b) :
+    ∑v∈region b,|gam (sites hp W hb (site s 0)) t v*gam (sites hp W hb (site s 1)) t v| ≤ 13/5 := by
+  let a := gam (sites hp W hb (site s 0)) t
+  let c := gam (sites hp W hb (site s 1)) t
+  have H := off_region hp h3 W moving hb s 0 ht
+  have N := off_region hp h3 W moving hb s 1 ht
+  change ∑v∈(region b).erase t,a v^2≤_ at H
+  change ∑v∈(region b).erase t,c v^2≤_ at N
+  have cross (v : ZMod p) : |a v*c v|≤(a v^2+c v^2)/2 := by
+    rw [abs_mul];nlinarith only [sq_nonneg (|a v|-|c v|),sq_abs (a v),sq_abs (c v)]
+  have tot := sum_le_sum (s:=(region b).erase t) (fun v _=>cross v)
+  rw [←Finset.sum_div,sum_add_distrib] at tot
+  have diag : |a t*c t|≤1 := by
+    have h := mul_le_mul (gam_self_le_one (sites hp W hb (site s 0)) t) (gam_self_le_one (sites hp W hb (site s 1)) t)
+      (gam_self_nonneg _ _) (by norm_num)
+    rw [abs_of_nonneg (mul_nonneg (gam_self_nonneg _ _) (gam_self_nonneg _ _))]
+    exact h.trans_eq (by ring)
+  have full := sum_erase_add (region b) (fun v=>|a v*c v|) ht
+  change ∑v∈region b,|a v*c v|≤_
+  linarith only [H,N,tot,diag,full]
+
+end Sarkozy.RecordInduction.UpperPrime.JointRows.Twin.MatchLow

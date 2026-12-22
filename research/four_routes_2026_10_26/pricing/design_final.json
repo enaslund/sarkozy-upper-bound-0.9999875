@@ -1,0 +1,90 @@
+{
+  "Q": 19951586,
+  "P3": 183618441838592,
+  "local_budget": "585",
+  "source_a": "8896611739/10000000000000",
+  "upper_a": "883/1000000",
+  "prefix_copies": 8192,
+  "slots": 72,
+  "queries": 6,
+  "orientation": [
+    0,
+    0,
+    0
+  ],
+  "law_parameter": "127/500",
+  "beta": "1",
+  "status": "CANDIDATE_FINAL_REANCHOR_UPPER_NEUMANN",
+  "a": "8896611739/10000000000000",
+  "epsilon": "177906287/14197200000000",
+  "K": 892297,
+  "theta_upper": "0.99999999997327",
+  "actual_budget": "570",
+  "external_depth": 64,
+  "external_law": "finite_prime_power_nonzero_square",
+  "chamber_provider": "physical_pair_interpolation",
+  "tilt_parameters": "../improvements_2026_10_25/global/physical_parameters.json",
+  "inputs": {
+    "source": "final_L570_source.json",
+    "evidence": "final_L570_charges.json",
+    "parent": "final_parent.json",
+    "upper": "../folded_states/upper_neumann_refined.json",
+    "envelopes": "../../further_2026_10_25/envelopes/exact_background_pairs.json"
+  },
+  "input_sha256": {
+    "source": "d43bfeb5815fc34026e103e5afaf217269927b971b9d5710a9595bb0ef740337",
+    "evidence": "559f4b7763b70d300ce8845bdb5c3256dc40f1ff68585503a03ab31d2fe657d7",
+    "parent": "30bc1e129caa021295c61e00ca1217fa6f25d6172139c7a5414bdf1f1fb173ba",
+    "upper": "614ed5e3a2fe8dba4125296c7db686faaed8e388747f9423ecdc77cdd80e1865",
+    "envelopes": "6eb2ce2a0c332e689118cc8183bef97652a7e3fa17fbc97236c26501c0591caf"
+  },
+  "root_band_laws": [
+    {
+      "X": 1073741824,
+      "family": "average_three_pair_squares",
+      "parameter": "711/4096"
+    },
+    {
+      "X": 2147483648,
+      "family": "average_three_pair_squares",
+      "parameter": "1021/4096"
+    },
+    {
+      "X": 4294967296,
+      "family": "average_three_pair_squares",
+      "parameter": "1455/4096"
+    },
+    {
+      "X": 17179869184,
+      "family": "average_three_pair_squares",
+      "parameter": "833/1024"
+    },
+    {
+      "X": 68719476736,
+      "family": "average_three_pair_squares",
+      "parameter": "3851/4096"
+    },
+    {
+      "X": 1099511627776,
+      "family": "average_three_pair_squares",
+      "parameter": "4049/4096"
+    },
+    {
+      "X": 35184372088832,
+      "family": "coherent_39_square",
+      "parameter": "67/40"
+    }
+  ],
+  "baseline_epsilon": "1110464567/88750000000000",
+  "scope": "Matching full certificate required. Exact arithmetic reanchoring of the unchanged physical laws; all prior proof pins retained. New fractional raw-map and higher-moment lemmas are separate interim results.",
+  "coherent39_extension": {
+    "bands": [
+      35184372088832
+    ],
+    "layer_provider": "research/improvements_2026_10_25/local/finite_coherent_39_general_layer.py",
+    "parameter": "67/40",
+    "chamber_provider": "research/improvements_2026_10_25/envelopes/finite_coherent39_pin_refinement.py",
+    "single_pin_refinement": true
+  },
+  "density_exponent": "507/500"
+}

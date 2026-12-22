@@ -1,0 +1,29 @@
+{
+  "status": "PASS_EXACT_FINITE_TRIANGLE_PRODUCTS",
+  "endpoint": {
+    "minimum_prime": 4294967296,
+    "common_frame_coefficient": 182,
+    "invariant_mean_frame_coefficient": 16,
+    "pair_product_remainder_coefficient": 10,
+    "pair_singleton_product_coefficient": 13,
+    "coordinate_pair_coefficient": 3,
+    "total_product_cap": 2,
+    "rational_endpoint_gates": 16
+  },
+  "dictionary": {
+    "traces": 39,
+    "score_arms": 15,
+    "active_arms": 27,
+    "maximum_support": 4
+  },
+  "actual_triangle_product_gates": 22302,
+  "diagonal_gram_entries": 179,
+  "source_sha256": {
+    "research/improvements_2026_10_25/analytic/check_finite_triangle_products.py": "1e23ca3b57e405a98f821b147d5598bc84f429ea2445811f3eb495beb05186cc",
+    "research/improvements_2026_10_25/analytic/FINITE_TRIANGLE_PRODUCTS.md": "a1b913807f5478e75b822f12fd48f88ccbf79643ae06de232332fdbe6fcdb938",
+    "research/improvements_2026_10_25/local/check_coherent_39_all_cuts.py": "2e13ad6a98454e6e190beb7894da995e60f5d8248b3a6bd14757d7b363f5e051",
+    "research/improvements_2026_10_25/local/check_coherent_51_chambers.py": "5f76a0ed19822efb71ead1d2d5f2d99f7a026de97943fcc5854d931e3c949214",
+    "research/advance_2026_10_24/upper/GENERAL_STAR_FRAME.md": "33af255f6cbfc761cb3f6258ac5265754c5a446e2d3604bd990c8af1da61b8cf",
+    "research/further_2026_10_25/local/L21_PAIR_SQUARE_TILT.md": "0f20c3b20e0974fce11714dc4b32057f391101afaa92f8a42f6aa0248e0b5471"
+  }
+}

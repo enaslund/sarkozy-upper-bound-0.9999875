@@ -15,13 +15,37 @@ S\'ark\"ozy \cite{Sarkozy78} proved that $s(N)=o(N)$. The quantitative
 bounds were subsequently improved by Pintz--Steiger--Szemer\'edi
 \cite{PSS88} and Bloom--Maynard \cite{BloomMaynard}. Green and Sawhney
 \cite{GreenSawhney} then showed that
-$s(N)\ll N\exp(-c_0\sqrt{\log N})$ for an absolute $c_0>0$, which
-saves more than every fixed power of $\log N$ but less than a fixed
-power of $N$. OpenAI \cite{OpenAI} then gave the first power saving,
-proving that for some absolute $\eps>0$ we have
-$s(N)\le CN^{1-\eps}$.
+$s(N)\ll N\exp(-c_0\sqrt{\log N})$ for an absolute $c_0>0$.
+Using nonnegative cosine polynomials on square frequencies, Fan and Lott
+proved $s(N)\ll N\exp(-c\sqrt{\log N\log\log N})$. They also proved
+that this scale is sharp, up to constants in the exponent, for the
+constant term of such a polynomial normalized to equal one at the origin
+\cite[Corollary~1.2 and Theorem~1.3]{FanLottSquares}.
+OpenAI \cite{OpenAI} obtained the first fixed power saving
+$s(N)\le C N^{1-\eps}$ for squares. Fan and Lott's initial submission
+also announced a power saving for cubes. Fan, Lott, Magyar, Matolcsi
+and Ruzsa proved the cubic bound $O_\delta(N^{59/60+\delta})$
+for every $\delta>0$ \cite{FanEtAlCubes}. For differences that are sums
+of two squares, Fan and Lott obtained $O_\delta(N^{7/8+\delta})$
+\cite{FanLottTwoSquares}.
 
-For the parameter choices displayed in OpenAI's paper, we calculate
+For a nonconstant polynomial $h\in\mathbb Z[x]$, the existence of a
+root modulo every positive integer is the intersectivity condition.
+Kamae and Mend\`es France \cite{KamaeMendesFrance} proved the qualitative
+density theorem for this class; Lucier \cite{LucierIntersective} gave a
+quantitative form. Hamel, Lyall and Rice \cite{HamelLyallRice} extended
+the Pintz--Steiger--Szemer\'edi bound to intersective quadratics, and Rice
+\cite{RiceIntersective} extended it to every intersective polynomial.
+Arala \cite{AralaIntersective} obtained the Bloom--Maynard refinement in
+this generality. For each fixed intersective $h$ of degree
+at least two and each $0<\mu<1/2$, Adajar et al.\ \cite{AdajarEtAl} proved an upper bound
+$N\exp(-c_{h,\mu}(\log N)^\mu)$ for sets avoiding nonzero differences
+in $h(\mathbb N)$. OpenAI's general polynomial manuscript
+\cite{OpenAIPolynomials} gives a power saving depending only on the
+degree for intersective polynomials with positive leading coefficient.
+
+For the parameter choices and good-residue lower bound displayed in OpenAI's paper,
+our asymptotic calculation gives
 (\cref{app:openai-constant})
 \[
   \eps\approx10^{-10^{10^{5782.77}}},\qquad\text{in the sense that}\qquad
@@ -54,7 +78,7 @@ exponents near $0.7334$, and Krachun \cite{Krachun} gave an
 exponent exceeding $3/4$. The strongest lower-bound construction
 is Naslund's, with exponent $0.7580758$
 \cite{NaslundHexagon2026}; its finite certificates are formalized
-in Lean \cite{NaslundPalomar2026}.
+in Lean \cite{NaslundPalomar2026}. See also \href{https://teorth.github.io/optimizationproblems/constants/4b.html}{entry~$C_{4b}$ of \emph{Optimization Constants in Mathematics}}.
 
 The shape of the argument is as follows: let $\alpha=|A|/N$ be the density and let $Y$ be the
 $72$-point Fourier average defined in \cref{subsec:intro:method}
@@ -191,11 +215,11 @@ induction hypothesis.
 At a least counterexample we change the reference law $\mu$ into a
 law that forces six specified pairs of slots, called
 \emph{queries}, to receive labels differing by a square class at
-every prime. For such a law the average is negligible compared
+every prime coordinate. When one such pair is placed in consecutive
+intervals in increasing order, the average is negligible compared
 with $Y$: roughly, it counts pairs of elements of $A$ at square
 distance, and $A$ has none. Making this precise is the kernel
-estimate of Step~3 below; it is the only place where the hypothesis
-that $A$ is square-difference-free is used directly.
+estimate of Step~3 below.
 
 The change of law is made in two stages, $\mu\to\lambda\to\nu$.
 The \emph{first-stage law} $\lambda$ is obtained from $\mu$ by a
@@ -393,7 +417,7 @@ nonnegative coefficients are evaluated at upper prices.
 
 The five steps are: (1)~a $72$-fold average at least $\alpha^{72}$;
 (2)~rescaling to shorter progressions with square step;
-(3)~the kernel estimate, the only use of no square differences;
+(3)~the kernel estimate for sets with no square differences;
 (4)~local distributions, by prime range; (5)~summing the error
 bounds and completing the induction.
 
@@ -449,17 +473,14 @@ induction keeps the full density factor: from
 $\alpha^{72}\le Y\le C\Lsc^{-a}\alpha$ one obtains $\alpha\le C'N^{-a/71}$,
 which is the conversion $\eps=a/71$ (\cref{thm:record:lineardensity}).
 
-\emph{Step 3. The kernel estimate: the only use of no square differences.}
-Suppose two slots are placed in adjacent intervals and, at every
+\emph{Step 3. The kernel estimate.}
+Suppose two slots are placed in adjacent intervals in increasing order and, at every
 prime, their labels are forced to differ by a square class. Then the
 corresponding Fourier average is negligible: roughly, it counts
 pairs from $A$ at square distance, and $A$ has none. Making this
 precise is a circle-method calculation with a kernel supported on
-squares, for Fourier frequencies up to $N^{1/20}$
-(\cref{sec:kernel,app:kernel20}). This is the only step that
-directly uses the defining property of $A$. Everything else in the
-proof is about arranging, at small price, that six such forced
-pairs occur.
+positive squares, for Fourier frequencies of conductor up to $H=N^{1/40}$
+and moduli up to $N^{1/20}$ (\cref{sec:kernel,app:kernel20}).
 
 \emph{Step 4. Local distributions, by prime range.}
 No single elementary estimate is efficient for every prime, and the class
@@ -730,7 +751,8 @@ estimated with the actual folded laws and their mixed moments,
 as in \cref{prop:density:production}.
 
 \item[A kernel for larger cutoffs]
-The actual-square kernel is proved for Fourier cutoffs up to $N^{1/20}$
+The actual-square kernel is proved for Fourier conductors up to $H=N^{1/40}$
+at lift cutoff $Q=N^{1/20}$
 and for prime-power moduli (\cref{app:kernel20}), so that the class-one
 primes can carry labels modulo $p^{2\mcl}$.
 
@@ -1034,7 +1056,7 @@ $T$ & dominator price total (in $e^T$) & $<0.60760$\\
 $R_I$ & conductor factor of one index, $\Kint=\PushK$ & $<1.24714$\\
 $J$ & coupled term $Be^T(R_I/2)^6$ & $<0.25177$\\
 $W$ & wrapping bound & $<3.8345\cdot10^{-5}$\\
-$m$ & mean constant (trivial value $1$) & $>1.58994$\\
+$m$ & mean constant (elementary credit $1-L_0$) & $>1.58994$\\
 $\Theta$ & closing number \eqref{eq:intro:closing} & $<\PushTheta$\\
 \bottomrule
 \end{tabular}
@@ -1046,14 +1068,21 @@ $\Theta<\PushTheta$ (baseline), so that
 $1-\Theta>2.673\cdot10^{-11}$. In round numbers,
 $(63/64)(L_0+\mathcal E)$ contributes about $0.758$, $J$ about $0.251$
 and $W$ about $4\cdot10^{-5}$, and $(1-m)/64$ about $-0.0092$. The
-exponent $a$ is chosen so that $\Theta<1$ holds. Every price grows
-with $a$ through $q_{\Blk}^{2a}$, so a larger $a$ needs smaller local
-bounds. The displayed point is feasible; no optimality is claimed. The construction
+exponent $a$ is chosen so that $\Theta<1$ holds. At fixed block laws, the rescaling factor grows
+with $a$ as $q_{\Blk}^{2a}$ for a squarefree block and as $p^{e_pa}$
+for a clique prime. The displayed point is feasible; no optimality is claimed. The construction
 itself is specified in \cref{sec:design} (\cref{def:record:parameters}), and
 \cref{tab:hypotheses} lists, for each hypothesis of Theorem~C, the
 statement of Part~V that verifies it.
 
 \subsection{Proof inputs and verification}\label{subsec:intro:status}
+The Lean theorem \path{cardinality_of_retained_middle} proves \cref{thm:main}
+assuming the stated literature results, a passing integer witness for each
+of LL20 and LL22, and the signed middle-prime energy bound of
+\cref{prop:joint-middle-mean,sec:four-routes-closing}. Both finite checks
+have been run exhaustively outside the proof kernel. The companion guide
+\path{lean/PALOMAR.md} gives the exact hypotheses, and \cref{cert:upper-root-caps}
+gives the vertex orders and the command \texttt{make root-caps} for this revision.
 
 The proof has three kinds of input, and the paper keeps them separate.
 

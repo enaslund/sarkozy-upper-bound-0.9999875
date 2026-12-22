@@ -131,7 +131,7 @@ formal degree is the exponent of $r$ in the graded weight of
 The geometry of these patterns is the following finite check. The root graph
 of the middle reference, with one or two layers, is the \emph{rotation lift}
 $G_{\rm L}$ below; with two layers its uniform law is the twelve-label root of
-\cref{sec:middle-reference}, and on the three late middle pieces the root is a
+\cref{sec:middle-reference}, and on the seven late middle pieces the root is a
 positive reweighting of this law, with the same support and the same
 symmetries (\cref{sec:positive-roots}).
 
@@ -297,15 +297,14 @@ which identifies its actual half marginal at the reserved cut.
 \subsection{The five-type completion}\label{subsec:five-type}
 
 A labelling law is made positive at a chamber cut in steps of one order of
-$r=p^{-1/2}$ each. Relative to the diagonal of its own half law, its cut
-operator is bounded below by $-\delta$ with $\delta$ of order $r$ (the
-\emph{root envelope}, from the spectral caps). In the graph-law
-applications that diagonal is supplied by the aligned fold
-(\cref{lem:record:fold-identification}(b),(c)): a copy of the half law
-placed symmetrically, which is fixed by the cut and positive there. In
-\cref{lem:five-type} this is the general root-envelope hypothesis
-$\Pi_{\rm L}\succeq_{\vartheta_0}-\delta\,\Pi_{F_0}$, with $\Pi_{F_0}$
-built from $\pi_{\rm F}$. The aligned fold at one cut is a nonaligned
+$r=p^{-1/2}$ each. The spectral caps supply the \emph{root envelope}
+$\Pi_{\rm L}\succeq_{\vartheta_0}-\delta\,\Pi_{F_0}$ of \cref{lem:five-type},
+with $\delta$ of order $r$. Here the aligned fold $\Pi_{F_0}$ places a
+copy of the reference law $\pi_{\rm F}$ on the diagonal, where it is
+fixed by the cut and positive (\cref{lem:record:fold-identification}(b),(c)).
+In the middle construction $\pi_{\rm F}$ is the uniform law of the
+induced half graph. The root's own marginal can differ from this law.
+The aligned fold at one cut is a nonaligned
 fold at the others, where its form couples the two corners
 $\mathcal U,\mathcal V$; this coupling is dominated by the matchings up to the kernel
 errors $e_{\rm F},e_{\rm E}$ of \cref{lem:five-type}(b); those errors, and
@@ -320,7 +319,7 @@ has total degree $3+1=2+2$ in the graded weights.
 A \emph{five-type datum} on a finite set $\mathfrak X$ consists of
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item a probability measure $\nu$ on $\mathfrak X$, the law of the middle
- object $\omega_1$ in (iii) and (iv) below (the \emph{middle law}), and,
+ object $\omega_1$ of the matching law in (iii) (the \emph{middle reference}), and,
  for each $b\in\supp\nu$, a probability measure $\nu^b$ on $\mathfrak X$ (the
  \emph{conditional reference});
 \item a symmetric probability measure $\Gamma$ on $\mathfrak X^2$ with
@@ -339,7 +338,10 @@ A \emph{five-type datum} on a finite set $\mathfrak X$ consists of
 \item a probability measure $\pi_{\rm L}$ on $\mathfrak X^{\Z/6\Z}$ invariant
  under $\mathcal G_6$;
 \end{enumerate}
-with nonnegative kernels $T_{\rm E}^b,T_{\rm F}^b$. A kernel $T$ is the
+with nonnegative kernels $T_{\rm E}^b,T_{\rm F}^b$. In (iv) the middle
+marginal is $m(b)\nu(db)$, where
+$m(b)=\int T_{\rm F}^b(x,y)\,d\nu^b(x)d\nu^b(y)$.
+A kernel $T$ is the
 operator $Th(x)=\int T(x,y)h(y)\,\nu^b(dy)$ on $L^2(\nu^b)$; norms, inner
 products, means and the projection $\Jproj$ onto the constants refer to
 $L^2(\nu^b)$. The \emph{components} of the datum are
@@ -894,7 +896,7 @@ $\iota$ is its one-layer graph, so the copy that cancels a component's negative
 envelope is the one-layer version of the same component, and the one-layer
 versions are made positive at the chamber cuts by their own completion
 inequalities. The paired law need not be the half law of the component. On the
-three late middle pieces the two-layer root is a positive reweighting of the
+seven late middle pieces the two-layer root is a positive reweighting of the
 uniform root, and its layer cut is capped against the diagonal copy of the
 uniform one-layer root, which the completion supplies
 (\cref{sec:positive-roots}); the reserved merges and constants of the upper

@@ -20,7 +20,10 @@ marginal is `m₀ = g₀μ = (1 + u₀)μ`.
 * `cor:soft-kernels` and `cor:star-matrix`: on centred functions the raw kernel `H_{D_h}` has the
   form `Lead_h + Rem_h`, where `Lead_h = r 𝓕 M_h(Φ̂) 𝓕^*` is its doubly centred complete star part,
   with `‖Lead_h‖ ≤ Γ k_h r`, `‖Sym(Lead₁ - Lead₀)‖ ≤ Γ k_s r`, `‖Skew(Lead₁ - Lead₀)‖ ≤ Γ k_a r`,
-  and `‖Rem_h‖ ≤ ℛ_h` (the nonstar and collision parts);
+  and `‖Rem_h‖ ≤ ℛ_h` (the nonstar and collision parts). For the physical dense masks,
+  `ExtractionK.sk_dense_nonstar_leaf` bounds each valid recorded leaf and
+  `ExtractionK.sk_soft_collision_two_sided` bounds the collision operator.
+  `certificates/dense_support/verify.py` checks the finite records and their numerical sum;
 * the two-root identity and `thm:weil`: `|Z_{D_h} - 1| ≤ ε_h < 1/2`;
 * `lem:wt:stars` (paragraph "Marginals"): `‖g_{1,L} - 1‖, ‖g_{1,R} - 1‖ ≤ u₁`;
 * `lem:tr:repair`(g): multipliers `f`, `g` with `‖f‖_∞, ‖g‖_∞ ≤ F_N` such that `K₁'` has both half

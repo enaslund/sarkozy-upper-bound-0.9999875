@@ -51,7 +51,7 @@ coefficient of the trivial
 character: $\E F_A=\alpha$.
 
 \paragraph{Slots, cuts and reflection positivity.}
-Let $V$ be a finite set of \emph{slots}, $d=|V|$. For a finite signed
+Let $V$ be a nonempty finite set of \emph{slots}, $d=|V|$. For a finite signed
 measure $\kappa$ on the labellings $z=(z_v)_{v\in V}\in G_N^V$ and real
 functions $g_v$ on $G_N$ put
 \[
@@ -86,7 +86,7 @@ $h\colon V\to\R^{G_N}$ of functions to slots (\cref{lem:holder:one-cut}),
 \end{equation}
 where $\Lambda_\kappa(h)=\Lambda_\kappa((h(v))_v)$: a mixed average is at most the
 geometric mean of the two averages in which one half has been copied onto
-the other. A sequence of cuts $\vartheta^1,\dots,\vartheta^T$ with signs
+the other. A nonempty sequence of cuts $\vartheta^1,\dots,\vartheta^T$ with signs
 $s_t\in\{\pm\}$ is \emph{sorting} if the composition
 $\phi^{\vartheta^T}_{s_T}\circ\dots\circ\phi^{\vartheta^1}_{s_1}$ of its folds is
 constant (\cref{def:sorting}).
@@ -163,7 +163,9 @@ baseline $\Kint=\PushK$; the improved stage uses
 $\Kint=\FourRoutesK$), and fix a price exponent $a$ with
 $0<a<\sigma=1/825$,
 where $\sigma$ is the error exponent of the analytic stage
-(\cref{def:record:analytic-stage}). The proof shows that for a suitable
+(\cref{def:record:analytic-stage}). Assume at this $a$ the recurrence and strict
+closing condition $\Theta(0)<1$ of \cref{thm:record:lineardensity}.
+Then for a suitable
 $C_0\ge1$
 \[
  \Yf(\Lsc,A)\le C_0\Lsc^{-a}\alpha
@@ -456,11 +458,13 @@ Then, with the conductor moment $R_I$ of \eqref{eq:mech:RI},
 \emph{Sketch of the proof.} By \eqref{eq:mech:signed}, $2Y_\nu=J_\nu+I_\nu$. The
 brackets of (H2) tensorize over the atoms (\cref{lem:record:block-gram}), and
 \eqref{eq:mech:index-support}, with $\Gamma$ the cut matrix of $\nu$ at $\iota$ and
-$\mathcal T=2P-T$, gives $|J_\nu|\le V_{\rm L}^{1/2}V_{\rm R}^{1/2}$. By (H2) and the
-slot prices of \cref{subsec:mech:index}, each of the depth-conditioned energies
-$V_{\rm L}$ and $V_{\rm R}$ (the energies after conditioning on
-the random conductor depths $\Jc$) is at most $(BR_I+o(1))Y$, the conductors being held fixed and averaged over $\Jc$
-only at the end. In $I_\nu$ the part with $b\ne\Kint$ is $o(1)Y$ by the kernel
+$\mathcal T=2P-T$, gives $|J_\nu|\le V_{\rm L}^{1/2}V_{\rm R}^{1/2}$.
+At fixed depths $\Jc$, average the quadratic form over the uniform
+interval and residue. By (H2) and the two slot prices of
+\cref{subsec:mech:index}, the result on either side is at most
+$(B+o(1))(\Kint\sq(D_\Jc))^{2a/72}Y$. Averaging this bound over $\Jc$
+gives $V_{\rm L},V_{\rm R}\le(BR_I+o(1))Y$.
+In $I_\nu$ the part with $b\ne\Kint$ is $o(1)Y$ by the kernel
 (\cref{subsec:mech:kernel}). The wrap $b=\Kint$ has probability $1/\Kint$, and
 \eqref{eq:mech:index-support} on the residue coordinates bounds it by energies
 at the fixed intervals $I_\Kint$ and $I_1$, which cost the density factor
